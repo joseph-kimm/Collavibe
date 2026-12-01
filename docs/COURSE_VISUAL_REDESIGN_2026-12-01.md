@@ -21,9 +21,13 @@ The user requested a visual course website instead of one long teaching-plan pag
 
 ## Validation
 
-- TypeScript check and full suite: 194 passing tests in 30 files, including lesson link/escaping checks and scoped frame-policy tests.
+- TypeScript check and full suite: 195 passing tests in 30 files, including lesson link/escaping checks and scoped frame-policy tests.
 - Chrome: all eight sessions show one lesson at a time; diagrams, dropdown, section links, assignment links, browser Back and filters exercised.
 - Both CS50 embeds load the correct video player; transcript and external alternatives remain visible.
 - At 390px all eight lesson views have no horizontal overflow; 320px API lesson has no overflow or broken fragment links. Keyboard Enter opens a lesson section.
 - Local disposable QA account: inline login, unsaved assignment text survives brief navigation and Back, then a private draft saves successfully. No QA data was added to production.
 - Preview and production are checked separately before completion. Provider playback may still be subject to the viewer's network or browser restrictions; source links and transcripts remain available.
+
+## Production cache correction
+
+The first live visit reused an older course document even though the fresh URL showed the new deployment. The serverless `sendFile` response carried a synthetic October 2018 Last-Modified timestamp. Course HTML now uses no-store and no file-mtime validators; conditional-request regression coverage checks this explicitly. Static JS/CSS still use Vercel content-based validation.

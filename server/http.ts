@@ -1,6 +1,7 @@
 import { profilePatchSchema } from "../src/profile.js";
 import { safeReturnTo } from "../public/auth-return.js";
 import path from "node:path";
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import { z } from "zod";
@@ -343,7 +344,12 @@ app.get("/login", (req, res) => {
   const target = safeReturnTo(typeof req.query.returnTo === "string" ? req.query.returnTo : "");
   res.redirect(302, req.query.setupTeam === "1" ? "/?setupTeam=1&returnTo=" + encodeURIComponent(target) : target || "/#account");
 });
-app.get("/course", (_req, res) => res.sendFile(path.join(publicDirectory, "course.html")));
+// Serverless bundles normalize file mtimes. Do not let If-Modified-Since
+// validate an older course document against that synthetic timestamp.
+app.get("/course", async (_req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.type("html").send(await readFile(path.join(publicDirectory, "course.html"), "utf8"));
+});
 app.get("/examples", (_req, res) => res.sendFile(path.join(publicDirectory, "examples.html")));
 app.get("/forum", (_req, res) => res.sendFile(path.join(publicDirectory, "forum.html")));
 app.get("/blog", (_req, res) => res.sendFile(path.join(publicDirectory, "blog.html")));

@@ -86,6 +86,14 @@ describe("Streamable HTTP transport", () => {
     expect(forumResponse.headers.get("content-security-policy")).toContain("frame-src 'none';");
   });
 
+  it("does not reuse an old course shell based on serverless file timestamps", async () => {
+    const response = await fetch(baseUrl + "/course", { headers: { "If-Modified-Since": "Sat, 20 Oct 2018 01:46:40 GMT", "If-None-Match": 'W/"old-course-version"' } });
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(response.headers.get("last-modified")).toBeNull();
+    expect(await response.text()).toContain('id="session-select"');
+  });
+
   it("initializes independent clients and persists shared state", async () => {
     const clientOne = new Client({ name: "http-one", version: "1.0.0" });
     const clientTwo = new Client({ name: "http-two", version: "1.0.0" });
