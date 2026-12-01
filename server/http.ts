@@ -36,7 +36,9 @@ app.use((req, res, next) => {
   // Only the public teaching starter can contact its two fixed, no-key data
   // services. Account, cohort and workspace pages remain same-origin only.
   const courseApiOrigins = req.path.startsWith("/course-kit/api-starter/") ? " https://api.open-meteo.com https://air-quality-api.open-meteo.com" : "";
-  res.setHeader("Content-Security-Policy", `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'${courseApiOrigins}; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`);
+  // Videos load only after an explicit click, only on the public course page.
+  const courseFrames = req.path === "/course" ? "https://www.youtube-nocookie.com" : "'none'";
+  res.setHeader("Content-Security-Policy", `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'${courseApiOrigins}; font-src 'self'; frame-src ${courseFrames}; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`);
   // Recording still requires an explicit button, participant-consent checkbox,
   // and the browser's permission. No third-party frame gets microphone access.
   res.setHeader("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");

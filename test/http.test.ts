@@ -77,6 +77,15 @@ describe("Streamable HTTP transport", () => {
     expect(html).toContain('id="feature-form"');
   });
 
+  it("allows only the course video provider on the course page, without widening workspace frames", async () => {
+    const courseResponse = await fetch(baseUrl + "/course");
+    expect(courseResponse.headers.get("content-security-policy")).toContain("frame-src https://www.youtube-nocookie.com;");
+    const workspaceResponse = await fetch(baseUrl);
+    expect(workspaceResponse.headers.get("content-security-policy")).toContain("frame-src 'none';");
+    const forumResponse = await fetch(baseUrl + "/course/community");
+    expect(forumResponse.headers.get("content-security-policy")).toContain("frame-src 'none';");
+  });
+
   it("initializes independent clients and persists shared state", async () => {
     const clientOne = new Client({ name: "http-one", version: "1.0.0" });
     const clientTwo = new Client({ name: "http-two", version: "1.0.0" });

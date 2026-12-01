@@ -1,38 +1,34 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content="Eight sessions of building with AI: a personal portfolio, three small-group apps and a final team project. Detailed guides, assignments, examples and resources."/><title>Vibecode 101 · Collavibe</title><link rel="preload" href="/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="/styles.css"/><link rel="stylesheet" href="/design.css"/><link rel="stylesheet" href="/collaboration.css"/><link rel="stylesheet" href="/course.css"/></head>
-<body class="course-reader"><a class="skip-link" href="#course-main">Skip to course</a><header class="public-header"><a class="brand" href="/">Collavibe</a><span>Vibecode 101</span><a href="#course-account">Your course account</a></header>
+<link rel="stylesheet" href="/styles.css"/><link rel="stylesheet" href="/design.css"/><link rel="stylesheet" href="/collaboration.css"/><link rel="stylesheet" href="/course.css"/><link rel="stylesheet" href="/course-workspace.css"/></head>
+<body class="course-reader"><a class="skip-link" href="#course-main">Skip to course</a><header class="public-header course-header"><a class="brand" href="/">Collavibe</a><a class="course-brand" href="#overview">Vibecode 101</a><nav aria-label="Course quick links"><a href="/course/community">Cohort forum</a><a href="#course-account">My course</a><button type="button" id="course-menu" aria-expanded="false" aria-controls="course-navigation">Menu</button></nav></header>
 <div class="course-layout">
-<nav class="course-navigation no-print" aria-label="Course sections">
-  <p>Course</p>
-  <a href="#overview">Overview</a><a href="#schedule">Schedule</a><a href="#sessions">Weekly lessons</a><a href="#assignments">Assignments</a>
-  <p>Cohort</p>
-  <a href="#course-account">Your course and work</a><a href="/course/community">Cohort forum</a><a href="/forum">Public forum</a><a href="/blog">Public blog</a><a href="/examples">Example projects</a><a href="#learner-portfolio">Your portfolio</a><a href="#stories">Public stories</a>
-  <p>Reference</p>
-  <a href="#api-lab">APIs and databases</a><a href="#collavibe-workflow">Using Collavibe</a><a href="#project-examples">Project examples</a><a href="#toolkit">Templates</a><a href="#resources">Resources</a><a href="#instructor">Facilitator guide</a><a href="#glossary">Glossary</a>
+<nav class="course-navigation no-print" id="course-navigation" aria-label="Course navigation">
+  <a href="#overview" class="nav-home">Course home</a>
+  <p>Learn</p><div id="course-session-nav"></div>
+  <p>Your course</p><a href="#assignments">Assignments</a><a href="#schedule">Schedule</a><a href="#resources">Resource library</a><a href="#course-account">My work &amp; account</a><a href="#learner-portfolio">My portfolio</a>
+  <details class="nav-reference"><summary>More resources</summary><a href="#api-lab">API &amp; database toolkit</a><a href="#collavibe-workflow">Using Collavibe</a><a href="#project-examples">Project examples</a><a href="#toolkit">Templates</a><a href="#glossary">Glossary</a><a href="#stories">Community stories</a><a href="#instructor">Teaching guide</a></details>
+  <a class="nav-download" href="/course-kit/Vibecode%20101%20-%20Course%20Handbook.pdf">Download handbook ↗</a>
 </nav>
-<main id="course-main" class="public-main course-main">
-<div class="course-introduction">
-  <p class="overline">Eight sessions · Sixteen class hours</p>
-  <h1>Vibecode 101</h1>
-  <p class="course-lede">Build an app with AI. Learn to explain the choices you made.</p>
-  <p id="course-description"></p>
-  <div class="course-links no-print">
-    <a class="button primary" href="#sessions">Explore the lessons</a>
-    <a href="/course-kit/Vibecode%20101%20-%20Course%20Handbook.pdf">Download handbook (PDF)</a>
-  </div>
-  <p class="course-intro-note" id="course-status" role="status">Loading course…</p>
-  <details class="course-downloads no-print"><summary>More formats</summary><div class="course-links"><a href="/api/course/handbook">Editable handbook</a><button class="button quiet" id="print-course" type="button">Print this page</button></div></details>
+<main id="course-main" class="public-main course-main" tabindex="-1">
+<div class="course-location no-print"><a href="#overview" id="back-course">← Course home</a><span id="course-location-label">Overview</span><label class="session-picker"><span class="sr-only">Choose a session</span><select id="session-select" aria-label="Choose a session"><option value="">Jump to a session</option></select></label></div>
+<div class="course-introduction" data-course-view="overview">
+  <p class="overline">A course in building with AI</p><h1>Vibecode 101</h1>
+  <p class="course-lede">Your ideas. Working apps.</p><p>Learn to direct a coding agent, connect real data, and build with other people. No programming experience needed.</p>
+  <div class="course-links"><a class="button primary" href="#session-1">Start with Session 1 <span aria-hidden="true">↗</span></a><a href="#sessions">Explore all sessions</a></div>
+  <div id="course-journey"></div>
+  <p id="course-status" class="course-intro-note" role="status">Loading course…</p>
+  <div hidden><p id="course-description"></p><p id="course-plan-note"></p><button id="print-course" type="button">Print</button></div>
 </div>
-<section id="overview"><p class="overline">The course</p><h2>Build something you care about.</h2><div id="course-overview"></div><details class="course-detail"><summary>About this teaching plan</summary><p id="course-plan-note"></p></details></section>
+<section id="overview" data-course-view="overview"><div class="section-heading"><div><p class="overline">From a first page to a team project</p><h2>Eight sessions. Five projects.</h2></div><a href="#assignments">View assignments ↗</a></div><div id="course-home-sessions"></div><details class="course-detail"><summary>About the course &amp; getting set up</summary><div id="course-overview"></div></details></section>
 <section id="schedule"><h2>Schedule and deadlines</h2><p id="course-schedule-note"></p><div id="course-schedule-list"></div><div id="course-cohort-schedule"></div></section>
-<section id="sessions"><p class="overline">The eight sessions</p><h2>Your workshop, session by session.</h2><p>Each session has a focused guide: what to understand, a demonstration, a suggested class flow, project instructions and selected resources. Use the session links to jump straight to your week.</p><nav id="session-jump" class="session-jump no-print" aria-label="Jump to a session"></nav><div id="course-sessions"></div></section>
+<section id="sessions"><p class="overline">The eight sessions</p><h2>Your workshop, session by session.</h2><p>Choose your session for preparation, activities, project instructions and resources.</p><nav id="session-jump" class="session-jump no-print" aria-label="Jump to a session"></nav></section><div id="course-sessions"></div>
 <section id="assignments"><h2>Assignments</h2><p>One solo portfolio, three apps in rotating pairs or trios, then a final team project. The planning brief supports the existing-app analysis. Suggested checks help you explain your work; exact submission dates are set by your organizer.</p><div id="course-assignments"></div></section>
 <section id="api-lab"><h2>Two APIs, one useful question.</h2><p>Use the directory to discover ideas, then verify the provider documentation. The guided starter has live requests, synthetic offline data, and controls for partial failure. It is a starting point to revise, not a finished assignment to submit unchanged.</p><div class="course-links"><a class="button" href="/course-kit/api-starter/" target="_blank" rel="noopener noreferrer">Try the starter app</a><a class="button quiet" href="/course-kit/course-kit.zip">Download the course kit</a></div><div id="course-api-pairs"></div><h3>Database options for Session 3</h3><p>Choose one database that fits your app. These are alternatives, not a required stack.</p><div id="course-database-options"></div><h3>Optional storage and access labs</h3><p>Use the local storage explanation to inspect the idea, then the SQL lab for real database-policy evidence. The SQL script uses fictional records and rolls back its work.</p><div class="course-links"><a class="button quiet" href="/course-kit/storage-lab/" target="_blank" rel="noopener noreferrer">Open the storage lab</a><a class="button quiet" href="/course-kit/database-lab.sql" download>Download the SQL lab</a></div></section>
 <section id="collavibe-workflow"><p class="overline">From Session 3</p><h2>Work with Collavibe in your agent.</h2><p>Start with shared context. End with a useful handoff. Your coding agent supplies the summary; Collavibe does not automatically read your entire chat.</p><div id="course-workflow"></div></section>
 <section id="project-examples"><h2>Existing projects to learn from</h2><div id="course-examples"></div></section>
-<section id="toolkit"><h2>Templates you can actually use.</h2><p>Adapt these to your own project. Personal reflections should describe your own thinking, not an agent's invented account of it.</p><div id="course-templates"></div></section>
-<section id="resources"><h2>Watch, read, and try.</h2><p>Primary resources from the tool creators and teaching organizations. Suggested short excerpts are specified within each session’s preparation. The rest is reference material, not an extra pile of homework.</p><label class="course-resource-search no-print">Find a resource<input id="resource-search" type="search" placeholder="API, video, GitHub, security…"/></label><p id="resource-search-status" role="status"></p><div id="course-resources"></div></section>
+<section id="toolkit"><h2>Project templates</h2><p>Adapt these to your own project. Personal reflections should describe your own thinking, not an agent's invented account of it.</p><div id="course-templates"></div></section>
+<section id="resources"><h2>Resource library</h2><p>Primary resources from the tool creators and teaching organizations. Suggested short excerpts are specified within each session’s preparation. The rest is reference material, not an extra pile of homework.</p><label class="course-resource-search no-print">Find a resource<input id="resource-search" type="search" placeholder="API, video, GitHub, security…"/></label><p id="resource-search-status" role="status"></p><div class="resource-filters" role="group" aria-label="Filter resources by type"><button type="button" data-resource-filter="all" aria-pressed="true">All</button><button type="button" data-resource-filter="watch" aria-pressed="false">Watch</button><button type="button" data-resource-filter="read" aria-pressed="false">Read &amp; reference</button><button type="button" data-resource-filter="try" aria-pressed="false">Try &amp; explore</button></div><div id="course-resources"></div></section>
 <section id="course-account" class="no-print"><h2>Your course and work</h2><div id="course-account-content"></div><div id="course-delivery"></div><details class="course-detail"><summary>Your private learner intake</summary><div id="course-intake"></div><div id="course-organizer"></div></details></section>
 <section id="community" class="no-print">
   <h2>Participate with your cohort</h2>
@@ -48,4 +44,4 @@
 <section id="stories"><h2>Public stories</h2><p>Read first-hand accounts of building, revising, and working together. Authors choose which stories to publish.</p><div id="course-stories"></div><div id="course-story-editor" class="no-print"></div></section>
 <section id="instructor"><h2>Facilitator guide</h2><details class="course-detail"><summary>Prepare and run this course</summary><div id="course-facilitator"></div><h3>Learning theory in the design</h3><div id="course-theories"></div></details></section>
 <section id="glossary"><h2>A small glossary</h2><div id="course-glossary"></div></section>
-<footer class="course-footer"><p>Teaching edition 2.0 · Confirm cohort dates, access, and audience arrangements before teaching.</p><a href="#course-main">Back to the top</a></footer></main></div><script type="module" src="/course.js"></script></body></html>
+<footer class="course-footer"><a href="#overview">Vibecode 101 · Course home</a><a href="/course-kit/course-kit.zip">Download course kit</a></footer></main></div><script type="module" src="/course.js"></script><noscript><p class="course-noscript">The interactive course needs JavaScript. <a href="/course-kit/Vibecode%20101%20-%20Course%20Handbook.pdf">Read the complete PDF handbook instead.</a></p></noscript></body></html>
