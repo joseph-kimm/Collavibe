@@ -91,7 +91,7 @@ describe("Streamable HTTP transport", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(response.headers.get("last-modified")).toBeNull();
-    expect(await response.text()).toContain('id="session-select"');
+    expect(await response.text()).toContain('id="course-learn"');
   });
 
   it("initializes independent clients and persists shared state", async () => {

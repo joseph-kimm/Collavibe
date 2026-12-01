@@ -6,12 +6,9 @@ export function mountCourseNavigation(course) {
   const main=document.getElementById('course-main');
   const nav=document.getElementById('course-navigation');
   const menu=document.getElementById('course-menu');
-  const select=document.getElementById('session-select');
   document.getElementById('course-session-nav').innerHTML=course.sessions.map(s=>`<a href="#session-${s.number}"><span>${String(s.number).padStart(2,'0')}</span>${e(s.title)}</a>`).join('');
-  select.insertAdjacentHTML('beforeend',course.sessions.map(s=>`<option value="session-${s.number}">${s.number}. ${e(s.title)}</option>`).join(''));
-  select.addEventListener('change',()=>{if(select.value)location.hash=select.value;});
   menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open);});
-  nav.addEventListener('keydown',event=>{if(event.key==='Escape'){menu.setAttribute('aria-expanded','false');nav.classList.remove('is-open');menu.focus();}});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){menu.setAttribute('aria-expanded','false');nav.classList.remove('is-open');menu.focus();}});
   nav.addEventListener('click',event=>{const link=event.target.closest('a');if(!link)return;menu.setAttribute('aria-expanded','false');nav.classList.remove('is-open');if(link.hash===location.hash)route(event);});
   document.addEventListener('click',event=>{if(!nav.contains(event.target)&&!menu.contains(event.target)){menu.setAttribute('aria-expanded','false');nav.classList.remove('is-open');}});
   const views=[...main.querySelectorAll(':scope > section, :scope > .course-introduction, #course-sessions > article')];
@@ -33,8 +30,8 @@ export function mountCourseNavigation(course) {
     document.getElementById('course-location-label').textContent=viewId==='overview'?'Overview':title;
     document.getElementById('back-course').hidden=viewId==='overview';
     document.title=(sessionNumber?course.sessions[Number(sessionNumber)-1].title:viewId==='overview'?'Vibecode 101':title)+' · Collavibe';
-    select.value=sessionNumber?'session-'+sessionNumber:'';
     nav.querySelectorAll('a').forEach(link=>{if(link.hash==='#'+viewId)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
+    nav.querySelectorAll('.nav-group').forEach(group=>{const active=Boolean(group.querySelector('[aria-current="page"]'));group.classList.toggle('has-current',active);if(active)group.open=true;});
     menu.setAttribute('aria-expanded','false');nav.classList.remove('is-open');
     const heading=view.querySelector('h1,h2');
     if(heading)heading.setAttribute('tabindex','-1');
