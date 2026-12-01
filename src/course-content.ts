@@ -1,101 +1,495 @@
-import { resources } from "./course-resources.js";
-import { assignments } from "./course-assignments.js";
+import {resources} from "./course-resources.js";
+import {assignments} from "./course-assignments.js";
+import {sessions} from "./course-sessions.js";
 
-// Single source for the website, handbook, assignment briefs and schedule.
+// Shared by the curriculum, calendar, assignment briefs and handbook.
 export const course = {
-  id:"vibecode-101",version:"1.1",title:"Vibecode 101",subtitle:"Build an app with AI. Learn to explain the choices you made.",
-  participation: {
-    introduction: "Use the cohort forum to learn from peers’ actual build experiences. Keep a personal project portfolio as you go, so the final showcase draws on work you have already documented.",
-    milestones: [
-      "Week 1. Start your portfolio with the first prototype. Share one thing that changed after a user tried it.",
-      "Week 2. Post a firsthand question or comparison about an API, prompt, or tool. Include what you tried, the context, and a result. Reply to a peer with a concrete observation or question.",
-      "Week 3. Add the two-API and data projects to your portfolio. Compare a deployment or access-rule trade-off with a peer. State the date and conditions when discussing cost or performance.",
-      "Week 4. Share a team update with one decision, one test result, and one request for feedback. Link evidence the cohort is allowed to see.",
-      "Week 5. Add your final team project and explain your own contribution. Submit a short demo and include a portfolio summary with your private final work.",
+  resources, assignments, sessions,
+  "id": "vibecode-101",
+  "version": "2.0",
+  "title": "Vibecode 101",
+  "subtitle": "Build an app with AI. Learn to explain the choices you made.",
+  "participation": {
+    "introduction": "Post about your own building experience: what you built, what you learned, advice for another builder, or what you are stuck on. Posts are expected as practice in communicating, with no penalty or required number of replies. Respond when you have a useful experience or question to add.",
+    "milestones": [
+      "Session 1: begin your personal portfolio website. Explain who it represents and one design choice.",
+      "Session 2: add the two-API group project and your role; note what was difficult about coordinating separate agents.",
+      "Session 3: add the database app. Compare what the map and handoff made easier, and what still needed a conversation.",
+      "Session 4: add the AI app. Explain a model limitation and a decision your group kept for itself.",
+      "Sessions 5–7: share final-project decisions, progress and requests for feedback. Compare tools using your own results and context.",
+      "Session 8: add the final team project and describe your contribution. Choose what to share beyond the cohort."
     ],
-    formats: "Use text, captioned video, or an illustrated walkthrough for project explanations. A 1–2-minute final demo should show one journey and one decision. A written walkthrough with screenshots is an equivalent option. Keep the portfolio private for course completion or publish a reviewed version. LinkedIn and other external posts are optional.",
+    "formats": "Keep a portfolio covering all five projects: one solo portfolio build, three small-group apps and the final team app. Explain the problem, tools, choices and evidence in writing, diagrams or captioned video. Small-project presentations are voluntary; every final team presents. LinkedIn posts and public stories are encouraged options, not required publications."
   },
-  description:"A five-week, in-person course for adults with an idea and little or no programming experience. Direct an AI coding agent, build three small individual projects, and work in a team to finish one useful app. Understand and stand behind what you build, without memorizing programming syntax.",
-  access:"Ten class hours, plus about eight to ten hours of preparation and project work. Bring a laptop and internet access. The organizer must confirm access to one supported coding agent or a paired alternative before enrollment. Sponsored access is a plan, not a promise. No paid API or billing card is required for the core assignments.",
-  audience:"Adults 18+ who can use a browser, manage basic files, and describe an app idea in English. No programming prerequisite. This version is designed for 8–12 learners and at most four final-project teams. Bring your own examples and tell the organizer what support would help.",
-  scheduleNote:"Five weekly, 120-minute meetings. Actual dates, time, and location stay unset until an organizer configures a cohort. Assignments 1–3 are due at 6 pm the day before the next class, the charter at Session 4's start, and the final revision 72 hours after Session 5 ends. Class times and other deadlines use the cohort timezone. The final demo-ready candidate is due 24 hours before Session 5. Agree extensions when needed; there are no automatic late penalties.",
-  principles:["You choose the user, scope, and success checks; the agent helps implement them.","Show testing evidence, including what failed. A convincing screen is not proof.","Write a short account of your own reasoning, not a full chat archive.","Share context without ranking people. No grades, timers, line counts, or contribution scores.","Public sharing is optional. Private demos and written explanations are valid alternatives."],
-  outcomes:[
-    {id:"scope",text:"Turn a real need into one small journey and observable success checks.",assignments:["first-build","group-plan","final-project"]},
-    {id:"architecture",text:"Explain how a browser, server, API, and database fit together in your app.",assignments:["two-api","reliable-data","final-project"]},
-    {id:"data",text:"Check sources and combine datasets without hiding missing values, uncertain matches, or limitations.",assignments:["two-api"]},
-    {id:"trust",text:"Test persistence and access rules, and keep server credentials out of public code.",assignments:["reliable-data","final-project"]},
-    {id:"agent",text:"Plan with an agent, inspect a change, test it, and explain the decisions you kept for yourself.",assignments:["first-build","final-project"]},
-    {id:"collaboration",text:"Use branches, reviews, tickets, and handoffs so a teammate can continue without your chat.",assignments:["group-plan","final-project"]},
-    {id:"communication",text:"Demonstrate a result, explain a revision, and respond thoughtfully to feedback.",assignments:["first-build","two-api","final-project"]},
+  "description": "An eight-week, in-person workshop for adults with an app idea and little or no programming experience. Build a personal portfolio, make three apps in rotating small groups, then develop and present a final team project. The agent writes code; you decide what to build and learn enough to evaluate it.",
+  "access": "Eight weekly two-hour meetings: 16 class hours, plus preparation and project work between sessions. Bring a computer and internet access. The course design includes sponsored coding-agent access; the organizer must confirm the actual arrangement before enrollment.",
+  "audience": "Adults 18+ from varied backgrounds, comfortable describing an idea in English. No programming prerequisite. The planned cohort has 20–24 learners. Small projects use new randomly assigned pairs or trios; final teams are self-selected, usually about four people.",
+  "scheduleNote": "Follow the eight-session sequence below. Cohort dates and submission deadlines are not yet set. The organizer can enter eight real dates and optional assignment deadlines in Your course. Timing within each class and preparation budgets are suggested teaching guides, not additional requirements agreed by the authors.",
+  "principles": [
+    "You choose the user, scope, and success checks; the agent helps implement them.",
+    "Show testing evidence, including what failed. A convincing screen is not proof.",
+    "Write a short account of your own reasoning, not a full chat archive.",
+    "Share context without ranking people. No grades, timers, line counts, or contribution scores.",
+    "Public sharing is optional. Private demos and written explanations are valid alternatives."
   ],
-  tools:[
-    {name:"One coding agent",purpose:"Codex is the reference workflow; Claude Code or another supported agent is fine. Keep approval controls on. Use a course-only folder, not a folder full of personal files.",resource:"codex"},
-    {name:"Browser tools",purpose:"Inspect the screen and one network request. Ask for help; terminal commands are not a prerequisite.",resource:"network"},
-    {name:"GitHub",purpose:"Save recoverable checkpoints, branches, and reviewed changes. Private repositories are allowed; everyone uses their own account.",resource:"git"},
-    {name:"Supabase / Postgres lab",purpose:"Learn tables and access policies using fake records in a disposable database. The SQL lab and browser explanation support learners without a cloud project.",resource:"database"},
-    {name:"Vercel or a local run",purpose:"Test a preview URL on another device. Local run instructions and a backup demo are accepted when hosting access is unavailable.",resource:"deploy"},
-    {name:"Collavibe",purpose:"Use a project team for actual group building. Your course cohort may be a different team; private intake and submissions go to its organizer.",resource:"mcp-video"},
+  "outcomes": [
+    {
+      "id": "confidence",
+      "text": "Build with confidence: turn an idea you care about into a working application by directing an AI coding agent.",
+      "assignments": [
+        "first-build",
+        "two-api",
+        "reliable-data",
+        "ai-build",
+        "final-project"
+      ]
+    },
+    {
+      "id": "understanding",
+      "text": "Understand your application: explain its main parts well enough to evaluate the agent’s work and stay in charge of decisions.",
+      "assignments": [
+        "first-build",
+        "two-api",
+        "reliable-data",
+        "ai-build",
+        "final-project"
+      ]
+    },
+    {
+      "id": "design",
+      "text": "Design deliberately: choose the intended users, problem, features and interactions instead of accepting the agent’s first proposal.",
+      "assignments": [
+        "first-build",
+        "group-plan",
+        "final-project"
+      ]
+    },
+    {
+      "id": "collaboration",
+      "text": "Collaborate: divide work, maintain a shared understanding and integrate contributions into one product.",
+      "assignments": [
+        "two-api",
+        "reliable-data",
+        "ai-build",
+        "group-plan",
+        "final-project"
+      ]
+    },
+    {
+      "id": "communication",
+      "text": "Communicate: explain and justify your choices to teammates, users and other audiences.",
+      "assignments": [
+        "first-build",
+        "two-api",
+        "reliable-data",
+        "ai-build",
+        "group-plan",
+        "final-project"
+      ]
+    }
   ],
-  setup:["Confirm laptop, browser, agent access, and a way to run a web project before Session 1. Offer a setup clinic or a working paired environment without sharing passwords.","Create a course-only folder. Ask the agent what it can read and change, and keep unrelated files outside it.","Create or join the organizer's course team and complete the private intake. Keep passwords and agent keys out of submissions.","Prepare fictional test data. No real user emails, health information, payment details, or student records are needed.","Check captions/transcripts and reading alternatives. Bring a written question if watching a video is not suitable."],
-  policies:[
-    {title:"Using AI",text:"Use the agent for implementation, explanations, and test ideas. You choose the scope, confirm consequential actions, inspect results, and write your reflection. State which help you used. An AI draft does not establish understanding or successful testing."},
-    {title:"Costs and access",text:"Use guided no-key APIs and the agent arrangement confirmed by the organizer. Do not enter a billing card or buy a plan for an assignment. If a limit blocks work, use the labeled offline/local route and ask for support."},
-    {title:"Privacy and security",text:"Use fake data, restrict access, and keep server secrets off the client and out of Git. If a credential is exposed, stop using it, notify the organizer, and revoke/rotate it with the account owner. Deleting one screenshot does not revoke a key."},
-    {title:"Participation and absence",text:"Use a spoken, written, diagram, or demo role to explain your thinking. If you miss class, use its activity brief and arrange a short partner/organizer walkthrough. Agree a revised deadline; never fabricate attendance or peer feedback."},
-    {title:"Feedback and completion",text:"This is a formative, ungraded course. The organizer uses each brief's observable criteria and gives a concrete next step: keep revising or ready. Revise and resubmit. There is no automatic AI grading or public ranking."},
-    {title:"Sharing",text:"The showcase can stay within the class. Get agreement before recording, inviting an external audience, publishing a story, or sharing someone else's work. Public portfolios require an explicit preview and publication decision."},
+  "tools": [
+    {
+      "name": "One coding agent",
+      "purpose": "Use the coding agent arranged by the course. Codex is the reference example; another capable coding agent can work. Learn to give context, inspect its plan and check the result.",
+      "resource": "codex"
+    },
+    {
+      "name": "GitHub",
+      "purpose": "Think of it as version history for code. The agent saves checkpoints and helps integrate work; advanced Git commands are not a learning prerequisite.",
+      "resource": "git"
+    },
+    {
+      "name": "Vercel",
+      "purpose": "The standard deployment route from Session 1. Let the agent handle deployment, then open and test the resulting website yourself.",
+      "resource": "deploy"
+    },
+    {
+      "name": "Public APIs",
+      "purpose": "In Session 2, choose two services around your interests. Read each provider’s documentation before relying on a directory entry.",
+      "resource": "api-list"
+    },
+    {
+      "name": "A database",
+      "purpose": "In Session 3, choose an appropriate store for a small app. Supabase, Firestore and SQLite are options, not three tools you must learn.",
+      "resource": "database"
+    },
+    {
+      "name": "Collavibe, from Session 3",
+      "purpose": "Connect the project team and repository. Begin a work session in your agent, build normally, then ask the agent to sync a factual handoff.",
+      "resource": "collavibe-guide"
+    }
   ],
-  feedbackGuide:[{level:"Keep revising",meaning:"An important criterion lacks evidence or the main task fails. Name the missing test/decision and agree a manageable revision."},{level:"Ready",meaning:"The task and required evidence are present, limits are honest, and the learner can explain a key decision. Optional features are not required."},{level:"Extend if useful",meaning:"The core is ready. Improve accessibility or investigate a deeper trade-off without expanding everyone else's workload."}],
-  resources,assignments,
-  apiPairs:[
-    {id:"conditions",title:"Weather + air conditions",difficulty:"Guided route",user:"Someone comparing conditions in a city before planning their day.",first:"weather",second:"air",connection:"Query two Open-Meteo services for matching coordinates and compatible times. Weather and air quality are independent datasets even though they share a provider.",scope:"Start with fixed Philadelphia coordinates and one current result from each. A city search is optional; geocoding does not replace the second substantive API.",pitfall:"A model is not a personal sensor or medical recommendation. Show sources, units, and time; do not label a location universally safe.",fallback:"The starter includes synthetic fixtures and partial-failure controls. They are explicitly not live readings."},
-    {id:"books",title:"Book discovery + available editions",difficulty:"Independent route",user:"A reader exploring a title and related public-domain editions.",first:"open-library",second:"gutendex",connection:"Search the same title/author in Open Library and Gutendex. Keep result sets distinct unless title, author, and edition evidence justify a match.",scope:"A user-triggered search, a small result limit, and links to provider records. No bulk download or scraping.",pitfall:"Similar titles can be different works. Covers are not identifiers and copyright availability differs by jurisdiction.",fallback:"Use a small attributed example response with its capture date, or fictional records marked as teaching data."},
-    {id:"own",title:"Choose your own pair",difficulty:"Organizer check required",user:"A person and question you can describe clearly.",first:"api-list",second:"api-list",connection:"Find two candidates in the directory, then verify both through provider docs. Explain which field, time, or context relates the results.",scope:"Read-only HTTPS requests, small results, appropriate terms, no required payment, and no sensitive data. Show one sample request per service before building.",pitfall:"Free, public, no-key, CORS-enabled, and openly licensed are different claims. Verify each instead of trusting the directory or an AI answer.",fallback:"Choose the guided route when access, licensing, browser support, or reliability cannot be established in time."},
+  "setup": [
+    "Complete the private intake about your experience, interests, goals and support needs. Instructors use it to choose relevant examples and support; small-project groups are still random.",
+    "Bring an app you like and an idea you care about. Bring a résumé or a short biography for your portfolio, with private contact details removed.",
+    "Confirm computer, browser, coding-agent, GitHub and Vercel access with the organizer. Ask for setup help before class if needed; never share account passwords.",
+    "Use a dedicated project folder. Keep private files and credentials out of prompts, repositories and demonstrations.",
+    "Choose text or video preparation according to what helps you learn. The short excerpts below are enough; entire documentation sites are not homework."
   ],
-  sessions:[
-    {number:1,title:"Direct the agent and test a first build",outcome:"A prototype, a clear user brief, and a tested revision.",assignmentIds:["first-build"],resources:["agent-video","codex","web"],
-      preparation:[{resourceId:"agent-video",minutes:10,task:"Watch 31:30–41:50 or use the reading alternative. Name an action you would want the agent to ask about first."},{resourceId:"codex",minutes:15,task:"Confirm access and open a course-only folder. Tell the organizer if setup is blocked; do not buy a plan to keep up."},{resourceId:null,minutes:5,task:"Complete intake and bring one everyday app frustration."}],
-      agenda:[{minutes:10,task:"Welcome, ideas, and working agreements",guide:"Ask for a problem each person cares about. Explain private-by-default work, no rankings, and how to ask for help.",output:"One user/problem sentence."},{minutes:15,task:"Model Plan → Build → Check",guide:"Build a tiny checklist, narrate a scope choice, test an empty input, inspect the change, and show a recovery checkpoint.",output:"A shared example of evidence."},{minutes:10,task:"Compare four-sentence briefs",guide:"A partner asks who the user is and how success will be checked. Remove one unnecessary feature.",output:"Person, problem, interaction, check."},{minutes:30,task:"Build one working interaction",guide:"Learners direct their agents. Help someone explain the request before helping them add features.",output:"A running prototype."},{minutes:10,task:"Break",guide:"Pause screens and offer a quiet check-in.",output:"A real break."},{minutes:20,task:"Partner test and revision",guide:"Testers attempt the task without coaching. Observe, then change one thing.",output:"An observed problem and a revision."},{minutes:15,task:"One-minute demonstrations",guide:"Allow twelve one-minute demos plus transitions. Discuss what testing revealed, not whose app looks best.",output:"An example and a question to borrow."},{minutes:10,task:"Exit note and Assignment 1",guide:"Learners explain a choice and uncertainty in their own words. Check that everyone can save and run the work.",output:"A checkpoint and feasible home plan."}],
-      activity:"Build for a need from your own life. Keep the first version small enough to test in a minute. The agent may write all the code, but you should know what the main files do and why you chose this interaction.",prompts:["What did I decide before the agent built anything?","What did testing reveal that the first screen did not?"],facilitator:"If setup takes over, pair learners with a working course environment and arrange a clinic. This is not a terminal installation contest.",exitCheck:"Show the interaction and name a test that changed it.",between:"Finish Assignment 1 (75 minutes). Prepare for Session 2 (30 minutes)."},
-    {number:2,title:"Connect two APIs and question the data",outcome:"A two-source prototype with a justified connection and deliberate failure behavior.",assignmentIds:["two-api"],resources:["http-video","web","api-list","weather","air","network"],
-      preparation:[{resourceId:"http-video",minutes:15,task:"Watch the HTTP short or read its transcript. Distinguish a request, response, and error status; no memorization quiz."},{resourceId:"web",minutes:10,task:"Trace browser → server/API → response for one click in your prototype."},{resourceId:"api-list",minutes:5,task:"Bring a data-source idea or choose the guided pair. Do not sign up for a paid service."}],
-      agenda:[{minutes:25,task:"Show Assignment 1 and a tested revision",guide:"Twelve learners get 90 seconds each; use seven minutes for patterns and questions. Smaller groups have more dialogue.",output:"A revision and its evidence."},{minutes:15,task:"Trace one API call",guide:"Use a fixed location and inspect the Network response. Point to the fields shown on screen, then trigger a failure.",output:"A request-to-screen sketch."},{minutes:15,task:"Check two providers before building",guide:"Inspect docs for fields, terms, authentication, limits, and browser support. A directory listing is not verification.",output:"Two API checks and one question."},{minutes:10,task:"Break",guide:"Pause requests as well as screens.",output:"A real break."},{minutes:30,task:"Build a meaningful combination",guide:"Use the starter or a chosen pair. Align coordinates/time, or explain why results should remain separate.",output:"A first two-source display."},{minutes:15,task:"Test partial failure and interpretation",guide:"Make one provider unavailable. Ask a partner what the display means, then correct a misleading label.",output:"A failure behavior and revised label."},{minutes:10,task:"Debrief and Assignment 2",guide:"Explain why the second dataset helps. Reduce scope when the relationship is unclear.",output:"A home plan for five checks."}],
-      activity:"Answer one question better than either dataset alone. In the guided route, compare weather and air conditions at the same place/time. For another pair, test the relationship instead of inventing a join.",prompts:["What does each measurement represent?","What stays useful when one service fails?"],facilitator:"Keep labeled fixtures ready. An outage is a reliability problem to investigate, not permission to pretend sample data is live.",exitCheck:"Explain the sources, their relationship, and a partial failure.",between:"Finish Assignment 2 (105 minutes). Prepare for Session 3 (25 minutes)."},
-    {number:3,title:"Save data, restrict access, and deploy honestly",outcome:"A small data model, access-test evidence, and an accurate persistence/deployment claim.",assignmentIds:["reliable-data","group-plan"],resources:["database-video","database","rls","secrets","deploy"],
-      preparation:[{resourceId:"database-video",minutes:10,task:"Watch the first ten minutes of Querying or read the opening transcript. Bring a saved-items table sketch."},{resourceId:"rls",minutes:8,task:"Read the introduction with your agent. Write who should read and change each row."},{resourceId:"secrets",minutes:7,task:"Distinguish a server secret from a publishable identifier. Bring a question, never a real key."}],
-      agenda:[{minutes:30,task:"Demonstrate the two-API apps",guide:"Twelve learners get two minutes each, with six minutes for transitions/discussion. Show a response-to-screen explanation and a failed request.",output:"Integration and data reasoning."},{minutes:15,task:"Model a saved item and access rule",guide:"Contrast browser storage, server storage, authentication, and authorization using fake users.",output:"A table and own-row rule."},{minutes:15,task:"Design before generating SQL",guide:"Pairs choose fields and predict three access results. Ask for SQL after the rule is clear.",output:"A model and predicted outcomes."},{minutes:10,task:"Break",guide:"Offer a slower worked example if needed.",output:"A real break."},{minutes:25,task:"Run the database policy lab",guide:"Use disposable SQL or inspect the browser simulation. Compare own-user, other-user, and logged-out results. Distinguish real Postgres evidence from a simulation.",output:"An honest access-test record."},{minutes:15,task:"Preview deployment and check secrets",guide:"Deploy a safe course project or demonstrate locally. Test the URL on another device. Distinguish preview and production.",output:"A tested environment and checkpoint."},{minutes:10,task:"Form teams and brief the tasks",guide:"Use interests/support needs to form teams. Explain the 30-minute charter and individual reliability exercise.",output:"Partners and a bounded problem."}],
-      activity:"The agent can write SQL and deployment code. You remain responsible for the model, access rules, and evidence. A hidden button is not authorization. A local-only result is valid when labeled accurately.",prompts:["Who can read this row regardless of the screen?","What exactly did my persistence test establish?"],facilitator:"Use only disposable data or the rolled-back SQL lab. Never disable security in an existing project for a demonstration. The browser simulator does not prove a real database policy works.",exitCheck:"Predict and explain one allowed and one denied request.",between:"Finish Assignment 3 (90 minutes) and the team charter (30 minutes). Prepare for Session 4 (25 minutes)."},
-    {number:4,title:"Build together without losing context",outcome:"An approved scope, parallel work, a review, and usable handoffs.",assignmentIds:["group-plan","final-project"],resources:["git-video","git","mcp-video"],
-      preparation:[{resourceId:"git-video",minutes:10,task:"Watch/read the GitHub explanation. Find the branch and latest commit in your repository."},{resourceId:"git",minutes:10,task:"Try the browser Hello World branch/pull-request exercise. Explain where review happens."},{resourceId:null,minutes:5,task:"Open Connect agent in the intended project team. Ask for help if the client cannot connect; never share a teammate's key."}],
-      agenda:[{minutes:15,task:"Reliability demonstrations in pairs",guide:"Each person shows a saved item and one access test in 60–90 seconds. Debrief recurring problems as a class.",output:"A corrected misconception."},{minutes:15,task:"Team pitches and scope checks",guide:"Four two-minute pitches plus seven minutes for feedback. Approve a small scope before parallel building.",output:"One journey, three checks, three to five tasks."},{minutes:15,task:"Model MCP and code review",guide:"Read a handoff, choose work with the human, inspect a diff, and save a factual summary. Show proposed versus assigned tickets.",output:"A shared workflow."},{minutes:10,task:"Break",guide:"Check every member's access; a copied structured handoff is the fallback.",output:"A real break."},{minutes:40,task:"Build through separate sessions",guide:"Split interaction, data, or tests. Rotate explanation and review so one experienced learner does not become everyone's keyboard.",output:"Compatible pieces with handoffs."},{minutes:15,task:"Review and integrate one change",guide:"Read the handoff and inspect test evidence before merging. Resolve one shared assumption explicitly.",output:"A reviewed integration or clear unresolved dependency."},{minutes:10,task:"Journal and candidate plan",guide:"Write personal notes, review agent suggestions, and agree the smallest demo-ready version.",output:"A feasible group plan."}],
-      activity:"A teammate should be able to continue from your handoff: change, reason, branch/checkpoint, actual checks, risks, next action. The handoff is not a full transcript or an effort score.",prompts:["Which assumption did our separate agents need to share?","Can my teammate continue without my chat?"],facilitator:"Notice support needs through dialogue and review, not contribution counts. A blocked MCP client can use a copied handoff in the team discussion; record the limitation honestly.",exitCheck:"A teammate explains and tests another person's change.",between:"Budget about 150 minutes per learner for the final work/package plus 20 minutes of preparation. The demo-ready candidate is due 24 hours before Session 5. Keep optional features out until the journey works."},
-    {number:5,title:"Test the whole app and explain the process",outcome:"A tested demonstration, useful feedback, and a final revision.",assignmentIds:["final-project"],resources:["accessibility","deploy","secrets"],
-      preparation:[{resourceId:"accessibility",minutes:10,task:"Try keyboard, focus, labels, and text resize. Record actual checks, not a compliance claim."},{resourceId:null,minutes:10,task:"Rehearse the five-minute demo, agree everyone's role, and save backup screenshots/video. Confirm audience and recording agreement."}],
-      agenda:[{minutes:10,task:"Triage integration risks",guide:"Read handoffs and choose the failure most likely to block the demo. No new features.",output:"A stabilization plan."},{minutes:25,task:"Integrate and stabilize",guide:"Run the shared journey and fix one important problem. Keep a known working checkpoint.",output:"A shared release candidate."},{minutes:15,task:"Run the acceptance matrix",guide:"Check empty data, a failed dependency, keyboard, narrow layout, and unauthorized access where relevant.",output:"Actual results and honest limits."},{minutes:10,task:"Break and audience setup",guide:"Confirm audience, accessibility arrangements, and consent. No surprise recording.",output:"A ready showcase."},{minutes:40,task:"Four-team showcase",guide:"Each team gets five minutes to demo/explain and three for questions. Use eight minutes for transitions/shared synthesis.",output:"Product, decisions, and useful feedback."},{minutes:15,task:"Choose a revision and reflect",guide:"Compare one test count with a peer observation using the usage-evidence worksheet. Choose one revision and name a test that could change your decision. Each person records their own reasoning.",output:"A final revision and reflection."},{minutes:5,task:"Confirm the finish line",guide:"The final package is due 72 hours after this class ends. Check the exact cohort deadline. Offer private, written, and demo alternatives to public sharing.",output:"An agreed submission plan."}],
-      activity:"Show the useful result and how you arrived there. Compare one interaction with an existing app and explain the trade-off for your user. Include a reproducible failure and what you tried next. Stories and public portfolios are optional after review.",prompts:["What changed because someone used or questioned our app?","What can I explain now that I could not explain before?"],facilitator:"The standard timetable supports four teams. Arrange a longer/parallel showcase for more teams before advertising the course; never compress access accommodations or questions.",exitCheck:"Every learner explains one choice and names the next test.",between:"Finish one reasoned revision, submit the group package, and add each person's reflection by the agreed deadline. Public sharing is a separate consent decision."},
+  "policies": [
+    {
+      "title": "Using AI",
+      "text": "Use the agent for implementation, explanations, and test ideas. You choose the scope, confirm consequential actions, inspect results, and write your reflection. State which help you used. An AI draft does not establish understanding or successful testing."
+    },
+    {
+      "title": "Privacy and security",
+      "text": "Use fake data, restrict access, and keep server secrets off the client and out of Git. If a credential is exposed, stop using it, notify the organizer, and revoke/rotate it with the account owner. Deleting one screenshot does not revoke a key."
+    },
+    {
+      "title": "Participation and absence",
+      "text": "Use a spoken, written, diagram, or demo role to explain your thinking. If you miss class, use its activity brief and arrange a short partner/organizer walkthrough. Agree a revised deadline; never fabricate attendance or peer feedback."
+    },
+    {
+      "title": "Sharing",
+      "text": "The showcase can stay within the class. Get agreement before recording, inviting an external audience, publishing a story, or sharing someone else's work. Public portfolios require an explicit preview and publication decision."
+    },
+    {
+      "title": "Feedback, not contribution scores",
+      "text": "Use demonstrations, explanations, peer conversations and the suggested checks in each brief to understand progress. Collavibe does not grade effort. There is no required number of commits, prompts, hours logged or forum replies."
+    },
+    {
+      "title": "Tool access and costs",
+      "text": "The planned course sponsors coding-agent access. Instructors confirm API credits, provider accounts and hosting arrangements before teaching. Do not assume a chat subscription includes API usage; use the approved course arrangement and a labeled fallback if access fails."
+    }
   ],
-  toolkit:[
-    {id:"usage-evidence",title:"Use feedback and usage evidence",text:"Week 5 practice example. In a fictional test of a study planner, 12 participants started a task. Nine saved a plan and only four found the edit action. One participant said, ‘I thought I had to make a new plan.’\n1. Explain what the counts tell you and what they leave uncertain. Report the denominator and the test conditions.\n2. Compare the same edit task in an existing app. Note one difference that might help your user.\n3. Choose one revision and say what evidence would change your mind. Retest the task with two consenting peers. Record outcomes without names.\nUse synthetic counts when you lack permission or a suitable sample. A click count alone does not explain why someone struggled."},
-    {id:"tool-budget",title:"Plan around tool limits",text:"Before building, identify the coding-agent plan you can use, its usage meter, and any API or hosting limits. Check the provider’s current terms and date your notes. Tokens, requests, and subscription limits can be different measures. Pick one stop condition and one offline or no-key fallback. Ask your organizer before any paid step."},
-    {id:"peer-tool-comparison",title:"Peer tool comparison",text:"What I was trying to build:\nTool, model, or hosting plan I used (and date):\nOne thing I tested and the result:\nA trade-off or cost I actually observed:\nWhere this comparison might not apply:\nOne question for a peer:"},
-    {id:"portfolio-project",title:"Project portfolio entry",text:"Project and who it helps:\nTools I used and my role:\nOne decision, an alternative, and why I chose it:\nWhat I checked or changed after feedback:\nOptional project link or captioned demo link:\nWhat I have permission to share:"},
-    {id:"short-project-demo",title:"90-second project demo",text:"0:00–0:20 Introduce the user and problem.\n0:20–0:55 Show the main journey with fictional data.\n0:55–1:20 Explain one decision and evidence from a test.\n1:20–1:30 Name a limitation or next step.\nAdd captions or a transcript, or provide the same walkthrough in text with screenshots."},
-    {id:"build-brief",title:"Four-sentence brief",text:"The person is…\nThey struggle with…\nThe one action this app supports is…\nI will know it works when…"},
-    {id:"agent-plan",title:"Plan → Build → Check",text:"Build [one interaction] for [person]. First explain the smallest plan, files/services you would change, and checks to run. Wait for my choice. Use fictional data and no paid services. After a small change, show what changed and what you actually tested. Ask before publishing, spending money, using credentials, or changing unrelated work."},
-    {id:"api-check",title:"Two-source API check",text:"User question:\nProvider + official docs:\nEndpoint and sample query:\nFields, units, timezone/date, missing values:\nAuthentication, free-use terms, attribution, limits:\nBrowser CORS or fixed server route:\nRelationship to the other dataset:\nTimeout, empty data, partial failure:\nDate checked:"},
-    {id:"test-matrix",title:"Acceptance matrix",text:"Case | Expected | Actual | Evidence / next change\nMain journey | … | … | …\nEmpty input / results | … | … | …\nMissing field / failed dependency | … | … | …\nOwn / other / logged-out access | … | … | …\nKeyboard and focus | … | … | …\nPhone layout / larger text | … | … | …"},
-    {id:"charter",title:"Team charter",text:"People and participation roles:\nUser/problem and two anonymized observations:\nOne journey and three success checks:\nOut of scope:\nRepository/project team access:\nThree to five tasks, owners, dependencies, done checks:\nBranch/review/merge agreement:\nCommunication, absence, support:\nData, cost/limits, fallback:\nShowcase roles and sharing agreement:"},
-    {id:"handoff",title:"Useful handoff",text:"What changed and why:\nFeature/ticket, branch/commit:\nChecks actually run and results:\nRisks and shared assumptions:\nReady for review versus only proposed:\nNext useful action:\nExclude secrets, full conversations, and unverified claims."},
-    {id:"peer-test",title:"Short user test",text:"Ask permission. Describe the task, not the solution.\nPlease try to [goal] and say what you expect.\nObserve without coaching.\nWhat happened and what confused the person?\nWhat will change, and why?\nKeep an anonymous note. No private details or recording without agreement."},
-    {id:"showcase",title:"Five-minute demo",text:"0:00–0:40 Person and problem\n0:40–2:40 One working journey\n2:40–3:30 Architecture and data\n3:30–4:30 A decision, failure, and revision\n4:30–5:00 Limitations and next test\nThen three minutes of questions. Everyone contributes through an agreed accessible role."},
+  "feedbackGuide": [
+    {
+      "level": "Keep revising",
+      "meaning": "An important criterion lacks evidence or the main task fails. Name the missing test/decision and agree a manageable revision."
+    },
+    {
+      "level": "Ready",
+      "meaning": "The task and required evidence are present, limits are honest, and the learner can explain a key decision. Optional features are not required."
+    },
+    {
+      "level": "Extend if useful",
+      "meaning": "The core is ready. Improve accessibility or investigate a deeper trade-off without expanding everyone else's workload."
+    }
   ],
-  glossary:[["Coding agent","AI that uses tools to inspect or change a project. You choose the direction and verify the result."],["Frontend / backend","The browser interface versus server-side behavior and data access."],["API","A documented way for software to request data or an action from a service."],["JSON","A common text format for structured data. Inspect fields and values, not just the screen."],["Database","Structured storage with rules about reading and changing records."],["Authentication / authorization","Establishing which user acts versus deciding what they may access."],["Row Level Security","Database policies that restrict which rows a caller can read or change."],["Repository / commit","Tracked project history and a named checkpoint of changes."],["Branch / pull request","A separate line of work and a proposed integration for review."],["Deployment","A running version in a specific environment. Preview and production differ."],["MCP","A protocol for calling a service's declared tools, not automatic access to every file/chat."],["Handoff","A short factual record that lets another person continue."],["Fixture","Saved or synthetic data for testing. Label it so it is not mistaken for current live data."]],
-  instructor:{
-    model:"Default: 8–12 adult beginners, one facilitator, and a helper or planned clinic. At most four final teams of two or three fit the standard showcase.",
-    preflight:["Confirm real dates/timezone, venue/meeting access, cohort size, and support arrangements before advertising.","Confirm agent/device/browser/GitHub access and provider/hosting limits without requiring a billing card.","Test endpoints, offline fixtures, SQL lab, MCP setup, and backup demos on the teaching network.","Set cohort dates in Your course and inspect every displayed class/deadline. No cohort dates are implied by the planning schedule.","Prepare blank, working, and deliberately failing examples. Remove credentials and personal information from projected screens.","Agree any guest audience, recording, or public sharing and arrange a private alternative."],
-    support:[{problem:"A learner cannot explain the request",response:"Return to person/problem/action/check. Ask them to predict the result before prompting again."},{problem:"The agent expands the scope",response:"Stop and restore the smallest agreed plan. Limit changes to one testable interaction."},{problem:"An API fails or is browser-blocked",response:"Inspect the response and provider docs once, then use labeled fixtures or the guided pair. Do not fake a live success."},{problem:"An access rule blocks the demo",response:"Check caller and policy with fictional records. Keep security on; never put a service key in the frontend."},{problem:"One person dominates the group",response:"Rotate explanation, testing, review, and implementation. Offer support instead of ranking counts."},{problem:"Someone misses class or needs another format",response:"Use text/activity alternatives, a walkthrough, and an agreed deadline. Do not equate attendance with understanding."},{problem:"The plan will not fit",response:"Keep one journey and three checks. Remove features while retaining tests and collaboration evidence."}],
-    feedback:"After each submission, name one piece of evidence, one decision to discuss, and one next test. Use the brief's criteria. Ask for a short explanation when understanding is unclear; never infer it from an AI score or commit count.",
-    rationale:"Worked examples, supported individual builds, and peer testing precede shared responsibility. The API task makes interpretation visible; the policy lab separates security claims from screens. Group work starts after a common vocabulary and small-project workflow exist. Reflections and handoffs support explanation and coordination, not surveillance.",
+  "apiPairs": [
+    {
+      "id": "weather-music",
+      "title": "Weather → music",
+      "difficulty": "Existing project · additional account setup",
+      "user": "A listener wants a playlist that responds to the weather in their city.",
+      "first": "weather-project",
+      "second": "spotify",
+      "connection": "Shayan’s Weather-Based Taylor Swift Playlist Generator combines OpenWeatherMap weather with Spotify. The builder chooses a weather-to-mood rule, then uses the music service to find songs and create a playlist. The connection is a product decision, not a natural law about what people should listen to.",
+      "scope": "For a first app, show the city, weather and a short song list. Playlist creation can be an extension if the group has the necessary account access. Read the repository as a design example; it contains a notebook, not a verified live website.",
+      "pitfall": "The historical setup instructions may be outdated. Spotify authentication, development access and endpoint availability need checking in current documentation. A music embed or hard-coded list alone is not a second API.",
+      "fallback": "Use the repository walkthrough to discuss the idea. If Spotify access is unavailable, choose another API pair; do not describe a prerecorded response as a live integration."
+    },
+    {
+      "id": "conditions",
+      "title": "Weather + air conditions",
+      "difficulty": "Guided route",
+      "user": "Someone comparing conditions in a city before planning their day.",
+      "first": "weather",
+      "second": "air",
+      "connection": "Query two Open-Meteo services for matching coordinates and compatible times. Weather and air quality are independent datasets even though they share a provider.",
+      "scope": "Start with fixed Philadelphia coordinates and one current result from each. A city search is optional; geocoding does not replace the second substantive API.",
+      "pitfall": "A model is not a personal sensor or medical recommendation. Show sources, units, and time; do not label a location universally safe.",
+      "fallback": "The starter includes synthetic fixtures and partial-failure controls. They are explicitly not live readings."
+    },
+    {
+      "id": "books",
+      "title": "Book discovery + available editions",
+      "difficulty": "Independent route",
+      "user": "A reader exploring a title and related public-domain editions.",
+      "first": "open-library",
+      "second": "gutendex",
+      "connection": "Search the same title/author in Open Library and Gutendex. Keep result sets distinct unless title, author, and edition evidence justify a match.",
+      "scope": "A user-triggered search, a small result limit, and links to provider records. No bulk download or scraping.",
+      "pitfall": "Similar titles can be different works. Covers are not identifiers and copyright availability differs by jurisdiction.",
+      "fallback": "Use a small attributed example response with its capture date, or fictional records marked as teaching data."
+    },
+    {
+      "id": "own",
+      "title": "Choose your own pair",
+      "difficulty": "Organizer check required",
+      "user": "A person and question you can describe clearly.",
+      "first": "api-list",
+      "second": "api-list",
+      "connection": "Find two candidates in the directory, then verify both through provider docs. Explain which field, time, or context relates the results.",
+      "scope": "Read-only HTTPS requests, small results, appropriate terms, no required payment, and no sensitive data. Show one sample request per service before building.",
+      "pitfall": "Free, public, no-key, CORS-enabled, and openly licensed are different claims. Verify each instead of trusting the directory or an AI answer.",
+      "fallback": "Choose the guided route when access, licensing, browser support, or reliability cannot be established in time."
+    }
+  ],
+  "toolkit": [
+    {
+      "id": "usage-evidence",
+      "title": "Use feedback and usage evidence",
+      "text": "Optional Session 7 practice example. In a fictional test of a study planner, 12 participants started a task. Nine saved a plan and only four found the edit action. One participant said, ‘I thought I had to make a new plan.’\n1. Explain what the counts tell you and what they leave uncertain. Report the denominator and the test conditions.\n2. Compare the same edit task in an existing app. Note one difference that might help your user.\n3. Choose one revision and say what evidence would change your mind. Retest the task with two consenting peers. Record outcomes without names.\nUse synthetic counts when you lack permission or a suitable sample. A click count alone does not explain why someone struggled."
+    },
+    {
+      "id": "tool-budget",
+      "title": "Plan around tool limits",
+      "text": "Before building, identify the coding-agent plan you can use, its usage meter, and any API or hosting limits. Check the provider’s current terms and date your notes. Tokens, requests, and subscription limits can be different measures. Pick one stop condition and one offline or no-key fallback. Ask your organizer before any paid step."
+    },
+    {
+      "id": "peer-tool-comparison",
+      "title": "Peer tool comparison",
+      "text": "What I was trying to build:\nTool, model, or hosting plan I used (and date):\nOne thing I tested and the result:\nA trade-off or cost I actually observed:\nWhere this comparison might not apply:\nOne question for a peer:"
+    },
+    {
+      "id": "portfolio-project",
+      "title": "Project portfolio entry",
+      "text": "Project and who it helps:\nTools I used and my role:\nOne decision, an alternative, and why I chose it:\nWhat I checked or changed after feedback:\nOptional project link or captioned demo link:\nWhat I have permission to share:"
+    },
+    {
+      "id": "short-project-demo",
+      "title": "Optional short-project share",
+      "text": "Introduce the user and purpose.\nShow the main result.\nExplain one decision, surprise or failure.\nInvite a question.\nSmall-project sharing is by volunteers; an instructor also shares their own build."
+    },
+    {
+      "id": "build-brief",
+      "title": "Four-sentence brief",
+      "text": "The person is…\nThey struggle with…\nThe one action this app supports is…\nI will know it works when…"
+    },
+    {
+      "id": "agent-plan",
+      "title": "Plan → Build → Check",
+      "text": "Build [one interaction] for [person]. First explain the smallest plan, files/services you would change, and checks to run. Wait for my choice. Use fictional data and no paid services. After a small change, show what changed and what you actually tested. Ask before publishing, spending money, using credentials, or changing unrelated work."
+    },
+    {
+      "id": "api-check",
+      "title": "Two-source API check",
+      "text": "User question:\nProvider + official docs:\nEndpoint and sample query:\nFields, units, timezone/date, missing values:\nAuthentication, free-use terms, attribution, limits:\nBrowser CORS or fixed server route:\nRelationship to the other dataset:\nTimeout, empty data, partial failure:\nDate checked:"
+    },
+    {
+      "id": "test-matrix",
+      "title": "Acceptance matrix",
+      "text": "Case | Expected | Actual | Evidence / next change\nMain journey | … | … | …\nEmpty input / results | … | … | …\nMissing field / failed dependency | … | … | …\nOwn / other / logged-out access | … | … | …\nKeyboard and focus | … | … | …\nPhone layout / larger text | … | … | …"
+    },
+    {
+      "id": "charter",
+      "title": "Team planning notes",
+      "text": "People, interests and ways to contribute:\nIntended user and problem:\nOne main journey and what would make it useful:\nExisting app to analyze before Session 6:\nWhat we will do differently and why:\nWork to start, owners and dependencies:\nRepository access and review agreement:\nCommunication and support needs:\nData sources, costs and known limits:"
+    },
+    {
+      "id": "handoff",
+      "title": "Useful handoff",
+      "text": "What changed and why:\nFeature/ticket, branch/commit:\nChecks actually run and results:\nRisks and shared assumptions:\nReady for review versus only proposed:\nNext useful action:\nExclude secrets, full conversations, and unverified claims."
+    },
+    {
+      "id": "peer-test",
+      "title": "Short user test",
+      "text": "Ask permission. Describe the task, not the solution.\nPlease try to [goal] and say what you expect.\nObserve without coaching.\nWhat happened and what confused the person?\nWhat will change, and why?\nKeep an anonymous note. No private details or recording without agreement."
+    },
+    {
+      "id": "showcase",
+      "title": "Final presentation outline",
+      "text": "Who the app is for and what problem it addresses.\nA demonstration of one working journey.\nHow the main parts connect.\nOne product decision and an alternative you considered.\nWhat changed during the build and what you checked.\nHow the team coordinated and what remains unfinished.\nSuggested slot: 8 minutes presenting plus 5 minutes of questions; instructors confirm the running order."
+    },
+    {
+      "id": "app-analysis",
+      "title": "Existing-app analysis",
+      "text": "Existing app and link:\nWho it is for and what problem it solves:\nWalk through one relevant user journey:\nFeatures that matter for that journey:\nOne design choice we would keep, change or avoid:\nOur intended users and why they might choose our version:\nWhat we are assuming and still need to learn:\nOur current prototype and next step:"
+    },
+    {
+      "id": "forum-experience",
+      "title": "Share a building experience",
+      "text": "What I was trying to make:\nWhat I tried, with the tool/version and context if relevant:\nWhat happened:\nWhat I learned, would recommend or am still stuck on:\nA link or screenshot I have permission to share:"
+    }
+  ],
+  "glossary": [
+    [
+      "Coding agent",
+      "AI that uses tools to inspect or change a project. You choose the direction and verify the result."
+    ],
+    [
+      "Frontend / backend",
+      "The browser interface versus server-side behavior and data access."
+    ],
+    [
+      "API",
+      "A documented way for software to request data or an action from a service."
+    ],
+    [
+      "JSON",
+      "A common text format for structured data. Inspect fields and values, not just the screen."
+    ],
+    [
+      "Database",
+      "Structured storage with rules about reading and changing records."
+    ],
+    [
+      "Authentication / authorization",
+      "Establishing which user acts versus deciding what they may access."
+    ],
+    [
+      "Row Level Security",
+      "Database policies that restrict which rows a caller can read or change."
+    ],
+    [
+      "Repository / commit",
+      "Tracked project history and a named checkpoint of changes."
+    ],
+    [
+      "Branch / pull request",
+      "A separate line of work and a proposed integration for review."
+    ],
+    [
+      "Deployment",
+      "A running version in a specific environment. Preview and production differ."
+    ],
+    [
+      "MCP",
+      "A protocol for calling a service's declared tools, not automatic access to every file/chat."
+    ],
+    [
+      "Handoff",
+      "A short factual record that lets another person continue."
+    ],
+    [
+      "Fixture",
+      "Saved or synthetic data for testing. Label it so it is not mistaken for current live data."
+    ]
+  ],
+  "instructor": {
+    "model": "Plan for 20–24 adult beginners, rotating random groups of 2–3 for Sessions 2–4, then self-selected final teams of about 4. Arrange enough instructor support for varied experience. Eight weekly meetings are two hours each.",
+    "preflight": [
+      "Confirm eight class dates, venue, timezone, access arrangements and any actual submission deadlines. None are implied by the relative milestones.",
+      "Confirm sponsored coding-agent access and an instructor-supported API arrangement for Session 4. Prepare a backup demonstration for network or quota failures.",
+      "Choose example apps after reading learner interests. Random small-group allocation remains separate from the intake survey.",
+      "Decide the level of hands-on API/database work and whether a shared dataset is helpful. A guided screen demonstration is an option; programming syntax is not the learning goal.",
+      "Build an instructor example for each project, including a mistake or revision to discuss. Provide whiteboards or a digital sketch alternative.",
+      "Check provider documentation, limits and links before class. Use fictional data and keep credentials off projected screens.",
+      "Arrange six presentation slots for a typical 24-person cohort, then adjust if team numbers differ. Confirm accessible roles and any outside audience or recording separately."
+    ],
+    "support": [
+      {
+        "problem": "A learner cannot explain the request",
+        "response": "Return to person/problem/action/check. Ask them to predict the result before prompting again."
+      },
+      {
+        "problem": "The agent expands the scope",
+        "response": "Stop and restore the smallest agreed plan. Limit changes to one testable interaction."
+      },
+      {
+        "problem": "An API fails or is browser-blocked",
+        "response": "Inspect the response and provider docs once, then use labeled fixtures or the guided pair. Do not fake a live success."
+      },
+      {
+        "problem": "An access rule blocks the demo",
+        "response": "Check caller and policy with fictional records. Keep security on; never put a service key in the frontend."
+      },
+      {
+        "problem": "One person dominates the group",
+        "response": "Rotate explanation, testing, review, and implementation. Offer support instead of ranking counts."
+      },
+      {
+        "problem": "Someone misses class or needs another format",
+        "response": "Use text/activity alternatives, a walkthrough, and an agreed deadline. Do not equate attendance with understanding."
+      },
+      {
+        "problem": "The plan will not fit",
+        "response": "Keep one journey and three checks. Remove features while retaining tests and collaboration evidence."
+      }
+    ],
+    "feedback": "Ask learners to trace one part of their app, explain a decision and show a result. Use the suggested evidence checks to guide feedback, not as an invented grade scheme. Let learners identify where AI made a choice they did not notice. Never infer learning or effort from commit counts.",
+    "rationale": "The sequence follows the updated eight-session workshop plan. Start with a personally meaningful portfolio, then APIs, databases and AI integration in three different small groups. Debrief the first collaboration before introducing Collavibe in Session 3. Session 5 is primarily team formation; existing-app analysis is homework shared in Session 6. Sessions 6–7 protect build time; Session 8 is a separate final showcase."
   },
-};
+  "planNote": "The session sequence, projects, grouping and Session 3 introduction of Collavibe follow the updated workshop plan. Timed agendas, resource excerpts and example app ideas below make that plan teachable; they are suggested routes, not extra compulsory topics. The depth of hands-on API/database work and any shared Session 3 dataset remain for instructors to decide.",
+  "databaseOptions": [
+    {
+      "name": "Supabase / Postgres",
+      "resource": "database",
+      "model": "Tables, rows and relationships",
+      "fit": "A shared reading list, event sign-ups or a small inventory app where records relate to one another.",
+      "try": "Create one small table, add a fictional record, read it in the app, edit it and reload. Inspect the same record in the dashboard.",
+      "tradeoff": "Hosted database and authentication can support a shared app. Access policies still need to match who may read or edit. Use a new course project; check the current plan limits."
+    },
+    {
+      "name": "Cloud Firestore",
+      "resource": "firestore",
+      "model": "Collections of documents",
+      "fit": "A shared project board or notes app where each item is a small document.",
+      "try": "Add a document, fetch it into the app and change one field. Explain the collection/document structure in a sketch.",
+      "tradeoff": "A different model from relational tables. Configure security rules before sharing; permissive test mode is not a finished access policy. Check quotas and billing conditions."
+    },
+    {
+      "name": "SQLite",
+      "resource": "sqlite",
+      "model": "A database stored in a file",
+      "fit": "A small local prototype that needs real tables without a hosted database account.",
+      "try": "Save and query a few fictional records through a local backend. Close and reopen the app to test persistence.",
+      "tradeoff": "Good for a local learning route. A local database file does not automatically become a shared, durable cloud database when a frontend is deployed to Vercel. Choose hosted storage for that requirement."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Weather-Based Taylor Swift Playlist Generator",
+      "url": "https://github.com/shayanahmad7/Weather-Mood-TaylorSwift-Playlist",
+      "label": "Repository / notebook",
+      "description": "An existing project by Shayan Ahmad, Ian Chen and Jessica Yu. Read the README to follow city → weather → chosen mood rule → songs → playlist. A live deployment was not verified. Use it to discuss the connection between two APIs, not as a current setup guide.",
+      "session": 2
+    }
+  ],
+  "collavibeWorkflow": [
+    {
+      "title": "Connect once, from Session 3",
+      "text": "Create or join the project team, connect its GitHub repository and use Connect agent. Each person signs in through their own account. Confirm the team returned by the agent; connecting a repository on the website alone does not switch an existing MCP connection."
+    },
+    {
+      "title": "Start a work session",
+      "text": "Tell the agent: “Start a Collavibe session for this repository. Read the shared context and show me relevant work.” It inspects Git, records a starting checkpoint and calls start_collaboration_session. You choose an existing feature or describe a new one."
+    },
+    {
+      "title": "Build and discuss normally",
+      "text": "A work session can include many prompts, changes, tests and commits. The agent implements; you make product decisions and coordinate with teammates. Use the shared map, comments and reviewed tickets when dependencies change."
+    },
+    {
+      "title": "Finish and sync",
+      "text": "Tell the agent: “Sync this Collavibe session. Summarize what changed, why, what we tested and what remains.” It sends a concise handoff and exact Git commit range through sync_collaboration_session. This does not itself commit or push code."
+    },
+    {
+      "title": "Read the handoff together",
+      "text": "Open the project map and session entry. Check the summary, contributor, decisions and commit links. Correct an inaccurate summary with the agent. Write your own learning journal and respond to teammates; the agent should not invent your reflection."
+    }
+  ],
+  "theories": [
+    {
+      "name": "Activity theory",
+      "connection": "Session 2 exposes coordination problems before Session 3 introduces a new tool. Discuss how Collavibe changes communication and division of work. This is a limited design connection, not a claim that an eight-week course reproduces a full expansive-learning intervention.",
+      "source": "Greeno & Engeström (2014); Kain & Wardle (2010)"
+    },
+    {
+      "name": "Computer-supported collaborative learning",
+      "connection": "Maps, handoffs, journals with replies and human-reviewed tickets support a shared understanding. Teams still need to talk about their decisions; a tool alone does not establish collaboration.",
+      "source": "Yoon et al. (2020); Penuel et al. (2026)"
+    },
+    {
+      "name": "Constructionism",
+      "connection": "Build meaningful, shareable artifacts. Learners make and explain design choices while the agent handles implementation. A working AI-generated artifact alone is not evidence of learning.",
+      "source": "Papert & Harel (1991); Kafai (2006); Peppler et al. (2025)"
+    },
+    {
+      "name": "Andragogy",
+      "connection": "Use adult learners’ goals and experience to choose relevant examples. Ask why a concept matters for their own app and offer targeted help as they build.",
+      "source": "Chametzky (2018)"
+    },
+    {
+      "name": "Funds of identity",
+      "connection": "The first portfolio expresses the learner’s interests, experiences and aspirations. Later project choices can grow from those interests.",
+      "source": "Esteban-Guitart (2021)"
+    },
+    {
+      "name": "Human in the loop",
+      "connection": "Keep goal-setting, product choices and evaluation with learners. Ask what they delegated and what they can now explain, rather than inferring understanding from output quality.",
+      "source": "Cardona et al. (2023); Mills et al. (2024); Zhou et al. (2023); Järvelä et al. (2025)"
+    },
+    {
+      "name": "Social capital and professional learning networks",
+      "connection": "Rotating groups, instructor builds, the experience forum and later AI updates help learners find people and expertise they can return to.",
+      "source": "Yoon et al. (2020); Willet (2024)"
+    },
+    {
+      "name": "Dialogic learning",
+      "connection": "Presentations and existing-app analysis give people something concrete to question, compare and explain. Respond to another person’s reasoning instead of only displaying a result.",
+      "source": "Reisman et al. (2018); Liu et al. (2026)"
+    }
+  ]
+}

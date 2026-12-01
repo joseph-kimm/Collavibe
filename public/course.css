@@ -147,3 +147,30 @@
 .course-main :is(input,select,textarea) { font-size:var(--text-base); }
 .forum-intro h1 { font-size:clamp(36px,4.5vw,56px);line-height:1.15; }
 .forum-main .community-compose > summary { border-radius:7px;font-size:var(--text-sm);font-weight:500; }
+
+/* Session guides: one readable column, with a compact navigable course map. */
+.course-main { font-size:17px; }
+.course-main .button { font-size:16px; }
+.session-jump { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:28px 0 36px;border-bottom:1px solid var(--line); }
+.session-jump a { display:flex;gap:12px;padding:15px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:16px;line-height:1.45;align-items:baseline; }
+.session-jump a span { color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600; }
+.session-jump a:hover,.session-jump a[aria-current] { color:var(--accent);background:var(--surface); }
+.session-outcome { font-size:22px;line-height:1.5;max-width:45ch; }
+.session-section-links { display:flex;gap:18px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px; }
+.architecture-flow { display:flex;list-style:none;padding:0!important;gap:0;margin:26px 0;flex-wrap:wrap; }
+.architecture-flow li { flex:1 1 140px;position:relative;padding:16px 25px 16px 14px;background:var(--surface);border-bottom:2px solid var(--accent);font-size:16px;line-height:1.5; }
+.architecture-flow li:not(:last-child)::after { content:'→';position:absolute;right:7px;color:var(--accent); }
+.session-resources { border-left:2px solid var(--line);padding-left:18px; }
+.session-resources p { margin:20px 0; }
+.session-resources small { font-size:16px; }
+.database-option { display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,2fr);gap:24px;border-top:1px solid var(--line);padding:22px 0; }
+.database-option h4 { margin-top:10px; }
+.workflow-steps { counter-reset:workflow;list-style:none;padding:0!important; }
+.workflow-steps li { padding:14px 0 20px 48px;border-top:1px solid var(--line);position:relative; }
+.workflow-steps li::before { counter-increment:workflow;content:counter(workflow,decimal-leading-zero);position:absolute;left:0;top:22px;color:var(--accent);font-variant-numeric:tabular-nums; }
+.workflow-steps h3 { margin-top:0; }
+.course-main :is(h3,h4)[id] { scroll-margin-top:24px; }
+.project-example { padding:12px 0 22px;border-block:1px solid var(--line); }
+.course-reader :focus-visible { outline:3px solid var(--accent);outline-offset:4px; }
+@media(max-width:600px) { .session-jump,.database-option { grid-template-columns:1fr; } .architecture-flow { display:grid;grid-template-columns:1fr 1fr; } .course-main { font-size:17px; } .workflow-steps li { padding-left:36px; } }
+@media(prefers-reduced-motion:no-preference) { .session-jump a { transition:background .15s,color .15s; } }

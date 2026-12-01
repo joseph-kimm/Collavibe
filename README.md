@@ -4,7 +4,7 @@ Collavibe is an agent-agnostic MCP server for collaborative coding. It gives an 
 
 Hosted workspace: **https://collavibe.vercel.app**
 
-Version 0.10 adds the complete [Vibecode 101 course](https://collavibe.vercel.app/course): five detailed two-hour lessons, home preparation, five assignment briefs, a runnable two-API starter and database labs, private submissions, human organizer feedback, and cohort calendars. It also includes learning journals and replies, assignable tickets with human-reviewed suggestions, consent-based speaker-labeled meeting transcription, and reviewed public portfolios. See [course delivery](docs/COLLABORATION_AND_COURSE.md), [course design and release checks](docs/COURSE_DESIGN_AND_RELEASE_2026-11-02.md), and [workspace usage](docs/WORKSPACE.md).
+Version 0.10 adds the complete [Vibecode 101 course](https://collavibe.vercel.app/course): eight detailed two-hour sessions, home preparation, six assignment briefs, a runnable two-API starter and database labs, private submissions, human organizer feedback, and cohort calendars. It also includes learning journals and replies, assignable tickets with human-reviewed suggestions, consent-based speaker-labeled meeting transcription, and reviewed public portfolios. The December 2026 teaching edition follows one solo portfolio, three rotating small-group apps and a final team app, with Collavibe introduced in Session 3. See [course delivery](docs/COLLABORATION_AND_COURSE.md), [course design and release checks](docs/COURSE_DESIGN_AND_RELEASE_2026-11-02.md), and [workspace usage](docs/WORKSPACE.md).
 
 The agent does the language work. Collavibe provides the durable coordination layer:
 

@@ -1,12 +1,11 @@
-# Team charter
+# Team planning notes
 
-People and participation roles:
-User/problem and two anonymized observations:
-One journey and three success checks:
-Out of scope:
-Repository/project team access:
-Three to five tasks, owners, dependencies, done checks:
-Branch/review/merge agreement:
-Communication, absence, support:
-Data, cost/limits, fallback:
-Showcase roles and sharing agreement:
+People, interests and ways to contribute:
+Intended user and problem:
+One main journey and what would make it useful:
+Existing app to analyze before Session 6:
+What we will do differently and why:
+Work to start, owners and dependencies:
+Repository access and review agreement:
+Communication and support needs:
+Data sources, costs and known limits:

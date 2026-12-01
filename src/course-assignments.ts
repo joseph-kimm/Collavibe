@@ -1,65 +1,358 @@
 export const assignments = [
   {
-    id:"first-build",number:1,title:"Build one useful interaction",mode:"Individual",afterSession:1,dueSession:2,dueDayOffset:-1,minutes:75,
-    purpose:"Learn to direct an agent, test what it actually built, and explain one design decision.",
-    brief:"Choose a small frustration from your own life. Build a web prototype for one person doing one useful thing. A study-session planner, a packing checklist, or a simple event finder is enough. Keep the data local or fictional for this first version.",
-    steps:["Write a four-sentence brief: intended user, their problem, one action the app supports, and how you will know it works.","Ask your agent for a small plan and the simplest implementation. Choose the scope before it edits files.","Build the interaction. Ask the agent to explain which files control the screen and behavior.","Test a normal input, an empty input, and a narrow screen. Ask a partner to try the main action without your coaching.","Make one change based on the test. Save a Git checkpoint and record what changed."],
-    deliverables:["A working link, or local run instructions plus screenshots/demo if publishing is unavailable.","The brief and the name of the main files; do not paste the whole chat.","Three test results with expected versus actual behavior, including the partner's observation.","A short explanation of one choice you made and one limitation you have not solved."],
-    criteria:[{id:"user",label:"A specific person, need, and success check are clear."},{id:"interaction",label:"The main interaction works in the demonstrated environment."},{id:"tests",label:"Normal, empty, and narrow-screen checks are recorded honestly."},{id:"revision",label:"Feedback led to a visible change or a reasoned decision to keep the design."},{id:"explanation",label:"You can explain one important choice without reading an AI-written answer."}],
-    boundaries:["One screen or one short flow is enough. No login, payment, chatbot, or external database is required.","Do not collect real classmates' personal information. Use fictional records.","A polished template with no working interaction does not meet the task. Visual complexity earns no extra credit."],
-    presentation:"Bring a 90-second demonstration to Session 2: 30 seconds for the person/problem, 40 for the interaction, and 20 for the test that changed it.",
-    stretch:"After the required checks work, add keyboard support or a clearly explained alternative view.",resources:["agent-video","web","git"],
-  },
-  {
-    id:"two-api",number:2,title:"Make two APIs useful together",mode:"Individual, with a peer tester",afterSession:2,dueSession:3,dueDayOffset:-1,minutes:105,
-    purpose:"Understand how data is requested, combined, interpreted, and shown to a person.",
-    brief:"Build an app in which two real APIs contribute to one coherent user task. Browse the public-apis GitHub directory for ideas, then check each provider's own documentation. Two unrelated panels do not count as a meaningful combination. Two independent datasets from the same provider are allowed; two requests to the same dataset, or adding geocoding alone, are not the aim.",
-    steps:["Choose a user question and explain why answering it needs both datasets. Start with a guided pair below if you are new.","Complete an API check for each provider: endpoint, useful fields, authentication, current free-use conditions, rate limits, attribution, CORS, and a sample response.","Use fixed sample data to sketch the interface first. Keep the sample visibly labeled until real requests work.","Fetch a small result from each API. Join on a justified shared key such as location/time; otherwise present distinct results and explain their relationship. Do not join records only because the first result looks similar.","Show where data came from, units, relevant time, and any missing coverage. Match coordinates/timezones before comparing weather and air data.","Test normal results, an empty search, a missing field, one unavailable provider, and rapid repeated clicks. Keep the working part usable when one service fails.","Ask a partner to explain what the data means. Revise one misleading label, assumption, or display."],
-    deliverables:["Working app or an explicitly labeled offline demonstration, repository/run instructions, and a two-minute demo.","A short API check for both services, with links to primary documentation and the date checked.","A request-to-screen diagram and a note explaining how the datasets relate.","Five test results, the partner's interpretation, and one change you made."],
-    criteria:[{id:"purpose",label:"Both datasets help with the same meaningful user task."},{id:"requests",label:"The app makes two documented API requests or clearly reports a provider outage."},{id:"meaning",label:"Sources, units, time, coverage, and joining assumptions are explained."},{id:"failures",label:"Empty, partial, missing-field, and failed responses have deliberate behavior."},{id:"responsibility",label:"Requests are bounded; provider terms, attribution, secrets, and privacy are handled."}],
-    boundaries:["Use read-only public data. No paid API, billing card, scraping, private-data upload, or provider signup is required for the guided option.","Use one explicit search/refresh action, bounded results, caching where appropriate, and a timeout. Do not poll continuously or fire requests on every keystroke.","If a provider blocks the browser, use your app's server with a fixed upstream allowlist. Never build an unrestricted URL proxy or disable browser security.","Data is not automatically accurate or complete. Do not turn this exercise into medical, financial, or other high-stakes advice.","An offline fixture is a fallback, not evidence that a live API succeeded. Label its source and capture time and tell the instructor what failed."],
-    presentation:"Session 3: two minutes per learner. Show the combined user task, trace one response into the screen, and demonstrate one failure case. No slide deck required.",
-    stretch:"Add a second location or an accessible comparison chart only after the two-source failure cases work.",resources:["api-list","http-video","network","weather","air","open-library","gutendex"],
-  },
-  {
-    id:"reliable-data",number:3,title:"Save data and prove the access rules",mode:"Individual",afterSession:3,dueSession:4,dueDayOffset:-1,minutes:90,
-    purpose:"Distinguish a working screen from reliable storage and correctly restricted access.",
-    brief:"Add a small saved-items feature to an earlier app or use the supplied database lab. Design one table and explain who should read and change each row. Use fake users and fake data. Your agent can write SQL; you must be able to explain and test the rule.",
-    steps:["Draw the table with its identifier, owner, content, and creation time. State the read/write rules in plain language before asking for SQL.","Run the course SQL lab in a disposable Postgres/Supabase environment, or inspect the browser simulation when cloud access is unavailable. A browser-local saved-items feature plus the real SQL policy lab is a valid core route; wiring a cloud-authenticated app is optional. Do not experiment on an existing personal or production database.","With the agent, save an item, refresh/reopen the app, and check that the storage behavior matches the claim. Browser-only storage is not evidence of cross-device persistence.","Use the lab's separate users to test own-row access, another user's row, and a logged-out request. Check the database result, not only hidden UI buttons.","Inspect the Git diff and deployment configuration for server secrets. Demonstrate a preview deployment or document a local-only result honestly.","Before Session 4, discuss possible final-project partners and bring one small user problem to the group-planning activity."],
-    deliverables:["A table sketch and plain-language access rules.","Evidence of save/read behavior and three access tests, including a denied request.","A link/run guide, a safe Git checkpoint, and a note explaining which environment you tested.","One unresolved risk and a proposed next test."],
-    criteria:[{id:"model",label:"The small data model supports the intended saved-items feature."},{id:"persistence",label:"The demonstrated persistence claim is accurate."},{id:"permissions",label:"Own-user, other-user, and logged-out access are tested."},{id:"secrets",label:"No server secrets are present in browser code, commits, or submitted evidence."},{id:"limits",label:"Cloud, local, and simulated evidence are distinguished honestly."}],
-    boundaries:["The guided SQL lab is sufficient; building a complete authentication interface is optional.","Keep Row Level Security on. Never solve a permissions problem by putting a service-role key in client code.","If you use the browser simulation, it teaches the model but does not establish that a real database policy works. Include the SQL lab output when claiming actual policy enforcement.","No real personal data, password collection, subscription purchase, or payment processing."],
-    presentation:"Session 4 opening: show a saved item and one denied access case in 60–90 seconds, or explain a failed test and how you would investigate it.",
-    stretch:"Add a timestamped edit or deletion path, with the same access rules and tests.",resources:["database-video","database","rls","secrets","deploy"],
-  },
-  {
-    id:"group-plan",number:4,title:"Agree on a small group project",mode:"One plan per group; each member keeps their own reasoning note",afterSession:3,dueSession:4,dueDayOffset:0,minutes:30,
-    purpose:"Start with a shared problem and a feasible scope before splitting implementation across agents.",
-    brief:"Form a team of two or three. Talk to two willing classmates about a problem, choose one useful user journey, and agree how you will collaborate. Keep the course cohort separate from your project team if the memberships differ.",
-    steps:["Ask two people about their current workaround without pitching your app first. Ask permission to summarize; do not record identifying details.","Write the intended user, one problem, one core journey, and three observable success checks.","Choose three to five tasks, each with an owner and a completion check. Record dependencies so people do not unknowingly edit the same foundation.","Agree repository access, branches, review/merge responsibility, response expectations, and what happens if someone is unavailable.","Choose one project team in Collavibe, connect the actual repository, and confirm each person can access it through their own account and agent.","Name one thing you are deliberately leaving out. Bring the plan to Session 4 for a short feasibility review."],
-    deliverables:["A one-page charter using the course template, repository link, and member display names.","Two anonymized interview observations and the design decision they informed.","Three to five proposed tasks with completion checks, plus an access/setup check."],
-    criteria:[{id:"need",label:"The plan responds to an observed need rather than an untested feature list."},{id:"scope",label:"One journey and three success checks fit the remaining time."},{id:"coordination",label:"Task ownership, dependencies, and merge responsibility are explicit."},{id:"participation",label:"Every member has a meaningful role and a support/absence plan."}],
-    boundaries:["Maximum four presentation teams in the standard class plan. With 8–12 learners, use teams of two or three and adjust group sizes accordingly.","An app for a real person does not require collecting real sensitive data. Use fictional records for the course.","The organizer must approve a reduced scope when a plan cannot fit the available work time. A smaller complete journey is preferable to a large unfinished concept."],
-    presentation:"Session 4: a two-minute team pitch, one question from peers, and a facilitator scope check before parallel building.",
-    stretch:"Add a sketch of an alternative design and explain why the group chose the current one.",resources:["git-video","git","mcp-video"],
-  },
-  {
-    id:"final-project",number:5,title:"Build, test, and explain a group app",mode:"Teams of two or three; individual reflection",afterSession:4,dueSession:5,dueDayOffset:3,minutes:150,
-    purpose:"Demonstrate a small working product and a collaborative process that another person can understand.",
-    brief:"Build the single journey in your approved charter. Use at least one external API or a persistent data store. The important work is directing the agent, testing the result, making decisions together, and handing off context.",
-    steps:["Before Session 5, finish a narrow release candidate and submit a draft/demo-ready version at least 24 hours before class. Split the work fairly; each member should budget about 2–2.5 hours, not 2.5 hours of mandatory synchronized meetings.","Use separate coding-agent sessions. Each person begins by reading relevant context and ends by saving a factual handoff. Write your own short journal note; do not ask the agent to invent what you learned.","Review proposed tickets before treating them as assigned work. Inspect a branch or diff and run the relevant checks before merging.","Ask someone outside your building pair to attempt the main task. Capture the observation and revise or explain why you did not change the design.","Run the acceptance matrix: normal journey, empty input/data, failed dependency, logged-out/unauthorized behavior if applicable, keyboard, and a phone-width layout. Record actual results.","Prepare an eight-minute showcase slot: five-minute demonstration and explanation, then three minutes of questions. Every member contributes; agree an accessible speaking/written role.","After showcase feedback, make one final revision or document why you retained the design. Submit the final package within 72 hours after Session 5 ends."],
-    deliverables:[
-      "The app URL or reproducible local run instructions. Include a 1–2-minute captioned demo or an equivalent written walkthrough with screenshots that shows one journey and one decision.",
-      "Repository access or an agreed source snapshot for the organizer. Keep a private repository private when submitting.",
-      "The charter, final scope, architecture sketch, dependency and data source notes, and setup instructions without real keys.",
-      "The acceptance matrix, one outsider test, changes after feedback, and known limitations.",
-      "Selected Collavibe handoffs or tickets that explain the sequence of decisions.",
-      "Each member's portfolio covering the three individual builds and final team project. Include the four project summaries or a reviewed portfolio link with your private submission.",
-      "Each member's 150–250-word personal reflection or equivalent 1–2-minute spoken account covering one decision, one revision, what you can now explain, and what remains uncertain.",
+    "id": "first-build",
+    "number": 1,
+    "title": "Make your personal portfolio",
+    "mode": "Individual",
+    "afterSession": 1,
+    "dueSession": 2,
+    "dueDayOffset": 0,
+    "minutes": 0,
+    "milestone": "Prepare for Session 2; submission deadline set by organizer.",
+    "purpose": "Practice directing an agent while representing your own identity and interests.",
+    "brief": "Build a static personal portfolio website from your résumé, experiences and interests. Decide what to include and how it should look. Let the agent implement it, save the work on GitHub and deploy with Vercel using the course setup.",
+    "steps": [
+      "Choose the audience and what you want them to learn about you. Remove private information from the context you share.",
+      "Sketch a simple structure and explain your preferences to the agent. Review its plan before accepting a design.",
+      "Build and revise the page. Check that text and claims about you are accurate.",
+      "Ask the agent to save a Git checkpoint and deploy. Open the resulting page yourself and check it on a narrow screen.",
+      "Explain one choice and add room to record later course projects."
     ],
-    criteria:[{id:"journey",label:"One coherent user journey works in the environment described."},{id:"evidence",label:"Testing includes failures and permissions where relevant, with honest limitations."},{id:"reasoning",label:"The group can explain architecture, data choices, and a consequential decision."},{id:"collaboration",label:"Handoffs and reviewed work let another person continue; roles are meaningful."},{id:"revision",label:"User and showcase feedback led to a reasoned revision or a documented choice."},{id:"communication",label:"The demo, run guide, and reflection make both product and process understandable."}],
-    boundaries:["No payment processing, regulated advice, sensitive personal data, custom model training, native mobile release, or large multi-role platform in the core project.","No mandatory public posting. A private demonstration, written story, or limited-access video can satisfy communication requirements.","Do not compare effort through commits, line counts, timers, or AI-generated contribution scores. Review work and learning through evidence and conversation.","A broken live service does not erase learning: show the labeled fallback, the failure evidence, and the next test. Do not present cached data as live.","Recording or inviting an outside audience requires participants' agreement. The facilitator arranges an internal audience if public sharing is not appropriate."],
-    presentation:"Session 5 gives four teams eight minutes each, with eight minutes for transitions and shared feedback. Extra teams require a parallel showcase or a longer session; do not silently shorten everyone's participation.",
-    stretch:"Only after the required journey passes: add a second tested workflow, improve accessibility, or prepare an explicitly reviewed public portfolio.",resources:["accessibility","git","secrets","deploy"],
+    "deliverables": [
+      "Portfolio link, or a clearly identified local demonstration if deployment is blocked.",
+      "A short description of the audience and one choice you made.",
+      "A note about what you checked and anything still unresolved."
+    ],
+    "criteria": [
+      {
+        "id": "user",
+        "label": "The page represents you and a clear intended audience."
+      },
+      {
+        "id": "identity",
+        "label": "The content is accurate and selected by you."
+      },
+      {
+        "id": "design",
+        "label": "You can explain a visual or content decision."
+      },
+      {
+        "id": "evidence",
+        "label": "You checked the page and can identify where the work is saved."
+      }
+    ],
+    "boundaries": [
+      "Static is enough: no backend, external API, database, login or chatbot is required.",
+      "Use fictional or permissioned data and keep secrets out of Git, screenshots and browser code.",
+      "The checks below are guidance for explaining your work, not a points rubric or an added workload quota."
+    ],
+    "presentation": "Volunteers share at the start of Session 2. No compulsory slide deck or fixed speaking length.",
+    "stretch": "Add an accessible project gallery or refine typography after the basic page works.",
+    "resources": [
+      "agent-video",
+      "git-video",
+      "deploy"
+    ]
   },
+  {
+    "id": "two-api",
+    "number": 2,
+    "title": "Combine two APIs in one app",
+    "mode": "Random group of 2–3 · without Collavibe",
+    "afterSession": 2,
+    "dueSession": 3,
+    "dueDayOffset": 0,
+    "minutes": 0,
+    "milestone": "Prepare for Session 3; submission deadline set by organizer.",
+    "purpose": "Understand APIs and experience coordinating a shared build across separate coding agents.",
+    "brief": "Choose two APIs and make an app that displays their data together or lets them interact for a useful purpose. Browse the public-apis directory, then verify the providers. The weather-to-music project is one possible pattern, not the required topic.",
+    "steps": [
+      "Agree a user and a purpose. Explain what each API contributes.",
+      "Open provider documentation and check sample data, authentication, availability, terms and limits. Choose a simpler pair if access is difficult.",
+      "Sketch frontend, backend and the two services. Identify where keys belong and how a response becomes something on the screen.",
+      "Coordinate your work through conversation and GitHub. Do this first group project without Collavibe.",
+      "Build one small combined result. Try an empty or failed response and see whether the app still explains what happened.",
+      "Keep a note about a coordination difficulty to discuss in Session 3."
+    ],
+    "deliverables": [
+      "App link or honest local/fallback demonstration and repository link.",
+      "Links to both API docs and a simple explanation or diagram of their relationship.",
+      "One checked result, one failure or limit and a note about working together."
+    ],
+    "criteria": [
+      {
+        "id": "purpose",
+        "label": "Both APIs contribute to the chosen user task."
+      },
+      {
+        "id": "requests",
+        "label": "You can identify a request and response for each service."
+      },
+      {
+        "id": "meaning",
+        "label": "Labels, units and source information make the result understandable."
+      },
+      {
+        "id": "collaboration",
+        "label": "You can explain how the group coordinated and what became difficult."
+      }
+    ],
+    "boundaries": [
+      "Choose a topic the group cares about. No specific pair, paid service or large feature list is required.",
+      "A saved fixture must be labeled; it does not prove the live service works.",
+      "A key requiring secrecy belongs on the backend. Do not bypass browser security to make a request work.",
+      "Use fictional or permissioned data and keep secrets out of Git, screenshots and browser code.",
+      "The checks below are guidance for explaining your work, not a points rubric or an added workload quota."
+    ],
+    "presentation": "Volunteers share in Session 3, followed by a whole-class coordination discussion.",
+    "stretch": "Add a useful comparison or better partial-failure handling after the main connection works.",
+    "resources": [
+      "api-list",
+      "weather-project",
+      "spotify",
+      "weather",
+      "air",
+      "open-library",
+      "gutendex",
+      "network"
+    ]
+  },
+  {
+    "id": "reliable-data",
+    "number": 3,
+    "title": "Build an app that remembers",
+    "mode": "New random group of 2–3 · with Collavibe",
+    "afterSession": 3,
+    "dueSession": 4,
+    "dueDayOffset": 0,
+    "minutes": 0,
+    "milestone": "Prepare for Session 4; submission deadline set by organizer.",
+    "purpose": "Understand stored data and use shared context to coordinate a database app.",
+    "brief": "Build any small app that uses a database. Choose a few fields and one save/read flow before adding complexity. See the database comparison for options. A common instructor-provided dataset is not yet decided.",
+    "steps": [
+      "Decide what the app needs to remember and who should see or change it.",
+      "Choose a database option with the instructor. Sketch a table or document and its place in the app.",
+      "Create or join the project team and connect each person’s agent. Start a Collavibe session before building.",
+      "Save and retrieve a few fictional records. Reload or reopen the app and inspect the stored result.",
+      "Use a guided query or dashboard view to explain what happened. Investigate an access rule where your app needs one.",
+      "Sync the session, read a teammate’s handoff and write your own learning note."
+    ],
+    "deliverables": [
+      "App demonstration and database/model choice.",
+      "A data sketch and evidence that a record was saved and retrieved.",
+      "A Collavibe handoff and a short explanation of how it helped the group continue."
+    ],
+    "criteria": [
+      {
+        "id": "model",
+        "label": "The database model fits the information being stored."
+      },
+      {
+        "id": "persistence",
+        "label": "The save/read claim matches what you tested."
+      },
+      {
+        "id": "understanding",
+        "label": "You can trace the record from screen to storage and back."
+      },
+      {
+        "id": "coordination",
+        "label": "A teammate can understand the saved handoff."
+      }
+    ],
+    "boundaries": [
+      "A full login system, advanced SQL and the optional policy lab are not required for every app.",
+      "A browser simulation or localStorage-only page is preparation, not a completed database integration.",
+      "If you use SQLite locally, describe it as local. Do not claim a deployed frontend makes its file shared cloud storage.",
+      "Use fictional or permissioned data and keep secrets out of Git, screenshots and browser code.",
+      "The checks below are guidance for explaining your work, not a points rubric or an added workload quota."
+    ],
+    "presentation": "Volunteers show their database app at the start of Session 4.",
+    "stretch": "Add editing or deletion, then check the same data and access assumptions.",
+    "resources": [
+      "database-video",
+      "database",
+      "firestore",
+      "sqlite",
+      "rls",
+      "collavibe-guide"
+    ]
+  },
+  {
+    "id": "ai-build",
+    "number": 4,
+    "title": "Put an AI feature inside your app",
+    "mode": "New random group of 2–3 · with Collavibe",
+    "afterSession": 4,
+    "dueSession": 5,
+    "dueDayOffset": 0,
+    "minutes": 0,
+    "milestone": "Prepare for Session 5; submission deadline set by organizer.",
+    "purpose": "Distinguish using AI to build software from building software that calls AI.",
+    "brief": "Make a small app with an AI feature, such as a chatbot for a specific purpose. Choose what the model should help with and how the person will evaluate its output. Use instructor-approved access and keep the server key private.",
+    "steps": [
+      "Choose a narrow user task and describe the model’s role.",
+      "Sketch user input → app backend → model API → output. Keep server credentials outside the browser and repository.",
+      "Ask your coding agent to implement a small interaction using the course-approved provider.",
+      "Test a normal input, an ambiguous input and a failed request. Compare the output to your intended behavior.",
+      "Review a decision the agent proposed. Keep, change or reject it with a reason.",
+      "Sync your Collavibe handoff and add the project to your portfolio."
+    ],
+    "deliverables": [
+      "A demonstrated AI interaction or a clearly explained blocked integration with next steps.",
+      "A plain-language architecture sketch and the model’s intended limits.",
+      "Examples of checked outputs, a failure case and a shared handoff."
+    ],
+    "criteria": [
+      {
+        "id": "purpose",
+        "label": "The AI feature serves a specific user purpose."
+      },
+      {
+        "id": "architecture",
+        "label": "You can distinguish the coding agent from the model inside the app."
+      },
+      {
+        "id": "judgment",
+        "label": "You evaluated output instead of treating it as automatically correct."
+      },
+      {
+        "id": "security",
+        "label": "Secrets and failed requests are handled deliberately."
+      }
+    ],
+    "boundaries": [
+      "Do not upload sensitive information or build a high-stakes advice tool for this exercise.",
+      "API access and usage limits must be confirmed; a chat subscription is not evidence that a particular API call is available.",
+      "If you demonstrate fixtures while blocked, label them and arrange the live integration check with the instructor.",
+      "Use fictional or permissioned data and keep secrets out of Git, screenshots and browser code.",
+      "The checks below are guidance for explaining your work, not a points rubric or an added workload quota."
+    ],
+    "presentation": "Volunteers share before team formation in Session 5.",
+    "stretch": "Compare two approaches to the same task using your own test cases; do not add a provider just for variety.",
+    "resources": [
+      "ai-api",
+      "secrets",
+      "collavibe-guide"
+    ]
+  },
+  {
+    "id": "group-plan",
+    "number": 5,
+    "title": "Choose a direction and analyze an existing app",
+    "mode": "Self-selected final teams · about 4 people",
+    "afterSession": 5,
+    "dueSession": 6,
+    "dueDayOffset": 0,
+    "minutes": 0,
+    "milestone": "Prepare for Session 6; submission deadline set by organizer.",
+    "purpose": "Make deliberate product choices before the final build expands.",
+    "brief": "Form your final team in Session 5. At home, examine an existing application in your chosen space, consider its users, features and product–market fit, and explain how your app would differ. Start building and present the analysis together with progress in Session 6.",
+    "steps": [
+      "Choose teammates through interests and conversation, with instructor guidance where helpful.",
+      "Agree the intended user, problem and one useful journey; sketch it together.",
+      "Choose an existing app and walk through the relevant journey. Note important features, design choices and the audience it appears to serve.",
+      "Discuss what you would keep or change for your own users. Distinguish observations from assumptions about demand or product fit.",
+      "Agree initial tasks, communication and review arrangements. Connect the final project team and repository to Collavibe.",
+      "Begin a small prototype and prepare analysis plus progress to share."
+    ],
+    "deliverables": [
+      "A team description, intended user and first product sketch.",
+      "Existing-app link and analysis of features, users and meaningful differences.",
+      "Current prototype or progress, initial work plan and questions for feedback."
+    ],
+    "criteria": [
+      {
+        "id": "need",
+        "label": "The team can explain the user and problem."
+      },
+      {
+        "id": "comparison",
+        "label": "The comparison concerns a real app and a concrete journey."
+      },
+      {
+        "id": "judgment",
+        "label": "The team distinguishes its decisions and assumptions from AI suggestions."
+      },
+      {
+        "id": "coordination",
+        "label": "Team members know how their initial work fits together."
+      }
+    ],
+    "boundaries": [
+      "An existing-app analysis does not establish product–market fit or replace actual user feedback.",
+      "No mandatory interview count, team charter form or fixed number of features has been specified. Use the planning template if helpful.",
+      "Use fictional or permissioned data and keep secrets out of Git, screenshots and browser code.",
+      "The checks below are guidance for explaining your work, not a points rubric or an added workload quota."
+    ],
+    "presentation": "Every final team presents its analysis and progress in Session 6.",
+    "stretch": "Investigate a second design alternative if it would change an important decision.",
+    "resources": [
+      "collavibe-guide",
+      "git",
+      "accessibility"
+    ]
+  },
+  {
+    "id": "final-project",
+    "number": 6,
+    "title": "Build and present your team’s app",
+    "mode": "Self-selected final teams · about 4 people",
+    "afterSession": 5,
+    "dueSession": 8,
+    "dueDayOffset": 0,
+    "minutes": 0,
+    "milestone": "Present in Session 8; submission deadline set by organizer.",
+    "purpose": "Bring building, understanding, design, collaboration and communication together.",
+    "brief": "Develop an application around your team’s chosen problem. Build from Session 5 onward, share analysis and progress in Session 6, continue progress sharing and building in Session 7, and present in Session 8. Choose the technologies your problem needs; there is no requirement to force every course tool into the app.",
+    "steps": [
+      "Use the existing-app analysis to choose a small, coherent first journey.",
+      "Divide useful work while maintaining a shared picture of the app. Start and sync Collavibe sessions as you work with your agents.",
+      "Review proposed tickets as a team. Read relevant handoffs before building on someone else’s work.",
+      "Try the complete journey, including an empty or failed state and a phone-sized screen. Invite feedback and decide what to change.",
+      "Prepare to explain the user, architecture, a consequential choice, a revision and how the team coordinated.",
+      "Every team presents in Session 8. Add the project and your own role to your portfolio; preserve a useful final handoff."
+    ],
+    "deliverables": [
+      "App link or reproducible demonstration with known limitations.",
+      "A team presentation showing the result and explaining design choices and architecture.",
+      "Selected handoffs or other evidence of coordination and revision, plus your portfolio entry."
+    ],
+    "criteria": [
+      {
+        "id": "journey",
+        "label": "A useful main journey can be demonstrated honestly."
+      },
+      {
+        "id": "understanding",
+        "label": "Team members can explain the main parts and one important decision."
+      },
+      {
+        "id": "collaboration",
+        "label": "The team can show how separate contributions were coordinated."
+      },
+      {
+        "id": "revision",
+        "label": "The group can discuss a test or feedback and its response."
+      },
+      {
+        "id": "communication",
+        "label": "The presentation explains both the product and the reasoning."
+      }
+    ],
+    "boundaries": [
+      "Scope and format are agreed with instructors; there is no invented mandatory API/database/AI feature combination.",
+      "Keep private data and full agent conversations out of public presentations.",
+      "Public stories, videos and external posts are optional; get collaborators’ agreement before publishing.",
+      "There is no automatic grading, prompt quota, commit quota or contribution ranking."
+    ],
+    "presentation": "Every team presents in Session 8. A suggested format for six teams is 8 minutes presenting plus 5 minutes of questions; the instructor confirms the actual running order.",
+    "stretch": "After the main journey works, improve accessibility, investigate a useful second journey or prepare a reviewed public story.",
+    "resources": [
+      "collavibe-guide",
+      "accessibility",
+      "deploy",
+      "secrets"
+    ]
+  }
 ];

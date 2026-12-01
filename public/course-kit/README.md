@@ -18,9 +18,9 @@ Read `app.js`, trace the fields, adapt the user task, and make your own tested c
 
 If cloud access is blocked, the facilitator can demonstrate this SQL lab or run it in a local PostgreSQL environment with the appropriate role/auth helper setup. Use the browser simulation to explain the model, but label it as simulated evidence.
 
-## Assignment 3 scope
+## Session 3 project and optional labs
 
-A browser-local saved-items feature plus the SQL policy lab is a valid core route. Explain that browser persistence is local to that browser/device. Wiring a cloud-authenticated saved-items app is optional, not a hidden requirement in a 90-minute exercise.
+The group project is an app that uses a database. Choose a small Supabase, Firestore or SQLite route with the instructor. These labs help explain storage and access; the browser simulation alone is not a completed database app. Advanced SQL and a complete cloud authentication interface are not required for every project. Whether the instructor supplies a shared dataset is still open.
 
 ## Safety and evidence
 

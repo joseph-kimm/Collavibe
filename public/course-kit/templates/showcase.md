@@ -1,8 +1,9 @@
-# Five-minute demo
+# Final presentation outline
 
-0:00–0:40 Person and problem
-0:40–2:40 One working journey
-2:40–3:30 Architecture and data
-3:30–4:30 A decision, failure, and revision
-4:30–5:00 Limitations and next test
-Then three minutes of questions. Everyone contributes through an agreed accessible role.
+Who the app is for and what problem it addresses.
+A demonstration of one working journey.
+How the main parts connect.
+One product decision and an alternative you considered.
+What changed during the build and what you checked.
+How the team coordinated and what remains unfinished.
+Suggested slot: 8 minutes presenting plus 5 minutes of questions; instructors confirm the running order.

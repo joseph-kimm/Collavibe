@@ -1,54 +1,52 @@
-# Assignment 1: Build one useful interaction
+# Assignment 1: Make your personal portfolio
 
-Individual · About 75 minutes
+Individual
 
-Due: 6 pm the day before Session 2, in the cohort timezone.
+Due: Prepare for Session 2; submission deadline set by organizer.
 
 ## Purpose
 
-Learn to direct an agent, test what it actually built, and explain one design decision.
+Practice directing an agent while representing your own identity and interests.
 
-Choose a small frustration from your own life. Build a web prototype for one person doing one useful thing. A study-session planner, a packing checklist, or a simple event finder is enough. Keep the data local or fictional for this first version.
+Build a static personal portfolio website from your résumé, experiences and interests. Decide what to include and how it should look. Let the agent implement it, save the work on GitHub and deploy with Vercel using the course setup.
 
 ## What to do
 
-1. Write a four-sentence brief: intended user, their problem, one action the app supports, and how you will know it works.
-2. Ask your agent for a small plan and the simplest implementation. Choose the scope before it edits files.
-3. Build the interaction. Ask the agent to explain which files control the screen and behavior.
-4. Test a normal input, an empty input, and a narrow screen. Ask a partner to try the main action without your coaching.
-5. Make one change based on the test. Save a Git checkpoint and record what changed.
+1. Choose the audience and what you want them to learn about you. Remove private information from the context you share.
+2. Sketch a simple structure and explain your preferences to the agent. Review its plan before accepting a design.
+3. Build and revise the page. Check that text and claims about you are accurate.
+4. Ask the agent to save a Git checkpoint and deploy. Open the resulting page yourself and check it on a narrow screen.
+5. Explain one choice and add room to record later course projects.
 
-## Submit
+## What to bring or share
 
-- A working link, or local run instructions plus screenshots/demo if publishing is unavailable.
-- The brief and the name of the main files; do not paste the whole chat.
-- Three test results with expected versus actual behavior, including the partner's observation.
-- A short explanation of one choice you made and one limitation you have not solved.
+- Portfolio link, or a clearly identified local demonstration if deployment is blocked.
+- A short description of the audience and one choice you made.
+- A note about what you checked and anything still unresolved.
 
-## Evidence checks
+## Suggested checks
 
-- A specific person, need, and success check are clear.
-- The main interaction works in the demonstrated environment.
-- Normal, empty, and narrow-screen checks are recorded honestly.
-- Feedback led to a visible change or a reasoned decision to keep the design.
-- You can explain one important choice without reading an AI-written answer.
+- The page represents you and a clear intended audience.
+- The content is accurate and selected by you.
+- You can explain a visual or content decision.
+- You checked the page and can identify where the work is saved.
 
 ## Boundaries
 
-- One screen or one short flow is enough. No login, payment, chatbot, or external database is required.
-- Do not collect real classmates' personal information. Use fictional records.
-- A polished template with no working interaction does not meet the task. Visual complexity earns no extra credit.
+- Static is enough: no backend, external API, database, login or chatbot is required.
+- Use fictional or permissioned data and keep secrets out of Git, screenshots and browser code.
+- The checks below are guidance for explaining your work, not a points rubric or an added workload quota.
 
 ## Presentation
 
-Bring a 90-second demonstration to Session 2: 30 seconds for the person/problem, 40 for the interaction, and 20 for the test that changed it.
+Volunteers share at the start of Session 2. No compulsory slide deck or fixed speaking length.
 
 ## Optional extension
 
-After the required checks work, add keyboard support or a clearly explained alternative view.
+Add an accessible project gallery or refine typography after the basic page works.
 
 ## Resources
 
 - [How a coding agent works](https://learn.microsoft.com/en-us/shows/visual-studio-code/ask-edit-and-agent-in-depth-overview-of-github-copilot-chat-modes) — Watch 31:30–41:50 for an agent demonstration. The interface is Copilot; our workflow also works with other coding agents. You do not need a Copilot subscription to watch.
-- [The browser, server, and database](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview) — Read the client/server explanation and request-response examples. Sketch the route one click in your app takes. Skip framework-specific details on a first pass.
-- [Practice a branch and pull request](https://docs.github.com/en/get-started/using-github/hello-world) — Complete the Hello World exercise through a pull request. It works in the browser and does not require programming or a terminal.
+- [Git and GitHub in a visual editor](https://github.blog/developer-skills/github/github-for-beginners-getting-started-with-git-and-github-in-vs-code/) — Use the official article and linked video. Concentrate on repositories, commits, branches, and publishing changes. The MCP extension portion is optional; your agent can run the Git commands.
+- [Deploying to Vercel](https://vercel.com/docs/deployments) — Understand preview versus production, then test the URL on another device. Check account eligibility and current limits; the course does not require buying a plan.

@@ -1,53 +1,54 @@
-# Assignment 4: Agree on a small group project
+# Assignment 5: Choose a direction and analyze an existing app
 
-One plan per group; each member keeps their own reasoning note · About 30 minutes
+Self-selected final teams · about 4 people
 
-Due: At Session 4's start.
+Due: Prepare for Session 6; submission deadline set by organizer.
 
 ## Purpose
 
-Start with a shared problem and a feasible scope before splitting implementation across agents.
+Make deliberate product choices before the final build expands.
 
-Form a team of two or three. Talk to two willing classmates about a problem, choose one useful user journey, and agree how you will collaborate. Keep the course cohort separate from your project team if the memberships differ.
+Form your final team in Session 5. At home, examine an existing application in your chosen space, consider its users, features and product–market fit, and explain how your app would differ. Start building and present the analysis together with progress in Session 6.
 
 ## What to do
 
-1. Ask two people about their current workaround without pitching your app first. Ask permission to summarize; do not record identifying details.
-2. Write the intended user, one problem, one core journey, and three observable success checks.
-3. Choose three to five tasks, each with an owner and a completion check. Record dependencies so people do not unknowingly edit the same foundation.
-4. Agree repository access, branches, review/merge responsibility, response expectations, and what happens if someone is unavailable.
-5. Choose one project team in Collavibe, connect the actual repository, and confirm each person can access it through their own account and agent.
-6. Name one thing you are deliberately leaving out. Bring the plan to Session 4 for a short feasibility review.
+1. Choose teammates through interests and conversation, with instructor guidance where helpful.
+2. Agree the intended user, problem and one useful journey; sketch it together.
+3. Choose an existing app and walk through the relevant journey. Note important features, design choices and the audience it appears to serve.
+4. Discuss what you would keep or change for your own users. Distinguish observations from assumptions about demand or product fit.
+5. Agree initial tasks, communication and review arrangements. Connect the final project team and repository to Collavibe.
+6. Begin a small prototype and prepare analysis plus progress to share.
 
-## Submit
+## What to bring or share
 
-- A one-page charter using the course template, repository link, and member display names.
-- Two anonymized interview observations and the design decision they informed.
-- Three to five proposed tasks with completion checks, plus an access/setup check.
+- A team description, intended user and first product sketch.
+- Existing-app link and analysis of features, users and meaningful differences.
+- Current prototype or progress, initial work plan and questions for feedback.
 
-## Evidence checks
+## Suggested checks
 
-- The plan responds to an observed need rather than an untested feature list.
-- One journey and three success checks fit the remaining time.
-- Task ownership, dependencies, and merge responsibility are explicit.
-- Every member has a meaningful role and a support/absence plan.
+- The team can explain the user and problem.
+- The comparison concerns a real app and a concrete journey.
+- The team distinguishes its decisions and assumptions from AI suggestions.
+- Team members know how their initial work fits together.
 
 ## Boundaries
 
-- Maximum four presentation teams in the standard class plan. With 8–12 learners, use teams of two or three and adjust group sizes accordingly.
-- An app for a real person does not require collecting real sensitive data. Use fictional records for the course.
-- The organizer must approve a reduced scope when a plan cannot fit the available work time. A smaller complete journey is preferable to a large unfinished concept.
+- An existing-app analysis does not establish product–market fit or replace actual user feedback.
+- No mandatory interview count, team charter form or fixed number of features has been specified. Use the planning template if helpful.
+- Use fictional or permissioned data and keep secrets out of Git, screenshots and browser code.
+- The checks below are guidance for explaining your work, not a points rubric or an added workload quota.
 
 ## Presentation
 
-Session 4: a two-minute team pitch, one question from peers, and a facilitator scope check before parallel building.
+Every final team presents its analysis and progress in Session 6.
 
 ## Optional extension
 
-Add a sketch of an alternative design and explain why the group chose the current one.
+Investigate a second design alternative if it would change an important decision.
 
 ## Resources
 
-- [Git and GitHub in a visual editor](https://github.blog/developer-skills/github/github-for-beginners-getting-started-with-git-and-github-in-vs-code/) — Use the official article and linked video. Concentrate on repositories, commits, branches, and publishing changes. The MCP extension portion is optional; your agent can run the Git commands.
+- [Connect your agent to Collavibe](https://collavibe.vercel.app/) — From Session 3, sign in, choose the project team and open Connect agent. Follow the instructions for your client. Start and sync a work session in the agent; a repo link alone does not connect the agent.
 - [Practice a branch and pull request](https://docs.github.com/en/get-started/using-github/hello-world) — Complete the Hello World exercise through a pull request. It works in the browser and does not require programming or a terminal.
-- [What an MCP connection adds](https://learn.microsoft.com/en-us/shows/visual-studio-code/ask-edit-and-agent-in-depth-overview-of-github-copilot-chat-modes) — Optional excerpt 47:00–53:50. Compare the demonstrated MCP with Collavibe: tools expose specific capabilities, not automatic access to a whole conversation.
+- [A first accessibility review](https://www.w3.org/WAI/test-evaluate/easy-checks/) — Try keyboard navigation, visible focus, labels, headings, text resize, and meaningful image alternatives. These checks help find problems; they do not certify accessibility compliance.
