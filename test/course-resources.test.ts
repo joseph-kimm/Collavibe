@@ -26,12 +26,12 @@ describe("shipped course resources", () => {
   });
 });
 describe("additional course timezone boundaries", () => {
-  it("keeps evening classes local at fall-back and uses literal elapsed hours for candidate/final deadlines", () => {
-    const calendar = buildCourseCalendar({ dates: ["2027-10-19", "2027-10-26", "2027-11-02", "2027-11-09", "2027-11-16"], startTime: "18:00", timeZone: "America/New_York", location: "" });
+  it("keeps evening classes local at fall-back without inventing assignment deadlines", () => {
+    const calendar = buildCourseCalendar({ dates: ["2027-10-19", "2027-10-26", "2027-11-02", "2027-11-09", "2027-11-16","2027-11-23","2027-11-30","2027-12-07"], startTime: "18:00", timeZone: "America/New_York", location: "" });
     expect(calendar.sessions[2].start).toBe("2027-11-02T22:00:00.000Z");
     expect(calendar.sessions[3].start).toBe("2027-11-09T23:00:00.000Z");
-    expect(Date.parse(calendar.sessions[4].start!) - Date.parse(calendar.candidateDue!)).toBe(24 * 3600000);
-    expect(Date.parse(calendar.assignments.find(row => row.id === "final-project")!.due!) - Date.parse(calendar.sessions[4].end!)).toBe(72 * 3600000);
+    expect(calendar.assignments.every(row=>row.due===null)).toBe(true);
+    expect(calendar.candidateDue).toBeNull();
   });
   it("supports fractional-hour timezones and rejects impossible local calendar dates", () => {
     expect(zonedInstant("2027-02-16", "18:00", "Asia/Kathmandu").toISOString()).toBe("2027-02-16T12:15:00.000Z");

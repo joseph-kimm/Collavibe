@@ -14,7 +14,7 @@ const discussionFields = z.object({
   evidenceUrl: link,
 });
 const replyFields = z.object({ body: z.string().trim().min(3).max(2500) });
-const projectIds = ["first-build", "two-api", "reliable-data", "final-project"] as const;
+const projectIds = ["first-build", "two-api", "reliable-data", "ai-build", "final-project"] as const;
 const projectFields = z.object({
   assignmentId: z.enum(projectIds),
   title: z.string().trim().min(2).max(140),
@@ -28,7 +28,7 @@ const projectFields = z.object({
 const profileFields = z.object({
   title: z.string().trim().min(3).max(140),
   introduction: z.string().trim().max(1200).default(""),
-  projects: z.array(projectFields).max(4).refine(
+  projects: z.array(projectFields).max(5).refine(
     projects => new Set(projects.map(project => project.assignmentId)).size === projects.length,
     "Add one entry per course project.",
   ),

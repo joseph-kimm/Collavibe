@@ -22,6 +22,16 @@ const content = {
 };
 
 describe("cohort community", () => {
+  it("stores all five course projects including the new AI app without duplicate slots", async () => {
+    const projects = ["first-build", "two-api", "reliable-data", "ai-build", "final-project"]
+      .map(assignmentId => ({ ...content.projects[0], assignmentId }));
+    const saved = await saveLearnerPortfolio(fixture.owner, fixture.teamId, { ...content, projects });
+    expect(saved?.content.projects).toHaveLength(5);
+    expect((await previewLearnerPortfolio(fixture.owner, fixture.teamId)).snapshot.projects[3].assignmentId).toBe("ai-build");
+    await expect(saveLearnerPortfolio(fixture.owner, fixture.teamId, {
+      ...content, projects: [projects[0], projects[0]], expectedVersion: saved!.version,
+    })).rejects.toThrow();
+  });
   it("limits posts and replies to the cohort and separates stories from discussions", async () => {
     const { owner, member, outsider, teamId } = fixture;
     await expect(addCourseDiscussion(outsider, teamId, post)).rejects.toMatchObject({ status: 403 });
@@ -49,7 +59,7 @@ describe("cohort community", () => {
       saveLearnerPortfolio(member, teamId, content),
     ]);
     expect(competing.filter(result => result.status === "fulfilled")).toHaveLength(1);
-    expect(await ownLearnerPortfolio(owner, teamId)).toBeNull();
+    expect((await ownLearnerPortfolio(owner, teamId))?.content.projects).toHaveLength(5);
     await expect(ownLearnerPortfolio(outsider, teamId)).rejects.toMatchObject({ status: 403 });
     expect(await listCourseStories(owner, teamId)).toEqual([]);
     const original = await previewLearnerPortfolio(member, teamId);

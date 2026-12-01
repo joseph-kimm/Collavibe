@@ -256,8 +256,8 @@ describe("Streamable HTTP transport", () => {
     const learner=login.headers.get("set-cookie")!.split(";")[0];
     expect((await call(base+"/schedule","GET",undefined,"")).status).toBe(401);
     expect((await call(base+"/schedule","PUT",{},learner)).status).toBe(403);
-    const saved=await call(base+"/schedule","PUT",{dates:["2027-02-16","2027-02-23","2027-03-02","2027-03-09","2027-03-16"],startTime:"18:00",timeZone:"America/New_York",location:"Disposable HTTP test room"});expect(saved.status).toBe(200);
-    const calendar=await call(base+"/calendar.ics","GET",undefined,learner);expect(calendar.status).toBe(200);expect(calendar.headers.get("content-type")).toContain("text/calendar");expect((await calendar.text()).match(/BEGIN:VEVENT/g)).toHaveLength(11);
+    const saved=await call(base+"/schedule","PUT",{dates:["2027-02-16","2027-02-23","2027-03-02","2027-03-09","2027-03-16","2027-03-23","2027-03-30","2027-04-06"],startTime:"18:00",timeZone:"America/New_York",location:"Disposable HTTP test room"});expect(saved.status).toBe(200);
+    const calendar=await call(base+"/calendar.ics","GET",undefined,learner);expect(calendar.status).toBe(200);expect(calendar.headers.get("content-type")).toContain("text/calendar");expect((await calendar.text()).match(/BEGIN:VEVENT/g)).toHaveLength(8);
     const evidence={action:"draft",workSummary:"PRIVATE_COURSE_EVIDENCE: normal and empty input were checked.",reflection:"I changed the label after a peer test.",aiUse:"The agent implemented the interaction; I ran the checks.",checkedCriteria:["user"]};
     const draft=await call(base+"/assignments/first-build","PUT",evidence,learner);expect(draft.status).toBe(200);const row=(await draft.json()).submission;
     expect(JSON.stringify(await (await call(base+"/reviews")).json())).not.toContain("PRIVATE_COURSE_EVIDENCE");
@@ -267,7 +267,7 @@ describe("Streamable HTTP transport", () => {
     expect((await call(base+"/reviews/"+work.id,"POST",{expectedVersion:work.version,status:"ready",feedback:"The evidence supports this small interaction."})).status).toBe(200);
     expect(JSON.stringify(await (await call(base+"/submissions","GET",undefined,learner)).json())).toContain("The evidence supports");
     expect(JSON.stringify(await (await call("/api/dashboard")).json())).not.toContain("PRIVATE_COURSE_EVIDENCE");
-    const handbook=await call("/api/course/handbook","GET",undefined,"");expect(handbook.status).toBe(200);expect(await handbook.text()).toContain("Make two APIs useful together");
+    const handbook=await call("/api/course/handbook","GET",undefined,"");expect(handbook.status).toBe(200);expect(await handbook.text()).toContain("Combine two APIs in one app");
     expect((await call("/api/course/assignments/two-api/brief","GET",undefined,"")).status).toBe(200);expect((await call("/api/course/assignments/unknown/brief","GET",undefined,"")).status).toBe(404);
     const kit=await call("/course-kit/course-kit.zip","GET",undefined,"");expect(kit.status).toBe(200);expect((await kit.arrayBuffer()).byteLength).toBeGreaterThan(10000);
     const starter=await call("/course-kit/api-starter/","GET",undefined,"");expect(starter.headers.get("content-security-policy")).toContain("https://api.open-meteo.com");

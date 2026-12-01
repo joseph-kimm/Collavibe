@@ -1,9 +1,10 @@
 import { escape as e, safeHref } from "./portfolio-content.js";
 
 export const projectSlots = [
-  ["first-build", "First prototype"],
+  ["first-build", "Personal portfolio"],
   ["two-api", "Two-API app"],
-  ["reliable-data", "Data and access"],
+  ["reliable-data", "Database group app"],
+  ["ai-build", "AI group app"],
   ["final-project", "Final team project"],
 ];
 
