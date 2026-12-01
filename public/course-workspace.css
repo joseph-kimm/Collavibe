@@ -204,3 +204,7 @@
 .course-reader .course-header > .brand { width:auto; flex:0 0 auto; margin-right:0; }
 .course-reader .course-header { flex-wrap:nowrap; }
 @media(max-width:500px) { .course-reader .course-header > .course-brand { display:none; } }
+
+.course-main:not(.course-ready) >.course-introduction { display:none; }
+.course-main.course-ready >#course-loading { display:none; }
+#course-loading { min-height:280px; display:grid; align-content:center; color:#607165; }

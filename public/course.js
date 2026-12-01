@@ -50,7 +50,11 @@ async function load() {
       }
     }
     document.dispatchEvent(new CustomEvent("course-ready"));
-  }catch(error){$("course-status").textContent=error.message;}
+  }catch(error){
+    const target=curriculum?$("course-account-content"):$("course-loading");
+    target.innerHTML=`<p role="alert">${e(error.message)}</p><button class="button quiet" type="button" id="retry-course-load">Try again</button>`;
+    $("retry-course-load").addEventListener("click",()=>location.reload());
+  }
 }
 // Load the story module before emitting readiness events, without a circular import.
 Promise.all([
