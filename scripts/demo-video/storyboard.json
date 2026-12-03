@@ -1,0 +1,192 @@
+{
+  "product": {
+    "title": "Collavibe",
+    "subtitle": "A project walkthrough",
+    "scenes": [
+      {
+        "id": "context",
+        "title": "Pick up where the team left off",
+        "kicker": "THE PROBLEM",
+        "image": "tree-expanded.jpg",
+        "callout": "Different chats. One shared project history.",
+        "narration": "You're building with an AI coding agent. Your teammate is doing the same in a different chat. How do you know what they changed, why they changed it, and where to pick up? That's what Collavibe is for. Here's the workflow, using a fictional course-planner team."
+      },
+      {
+        "id": "team",
+        "title": "Get the team into one workspace",
+        "kicker": "01 / SET UP",
+        "image": "team.jpg",
+        "callout": "Create a team · invite people · add a repository",
+        "narration": "Create an account and a team, or join with an invitation code. Add your GitHub repository and give the project a name. You can keep several projects in the same team. The repository link identifies the project; it does not import your code or automatically watch every push."
+      },
+      {
+        "id": "agent",
+        "title": "Connect the agent you already use",
+        "kicker": "02 / CONNECT",
+        "diagram": "agent",
+        "callout": "Hosted MCP · collavibe.vercel.app/mcp",
+        "narration": "Open Connect agent, choose your client, and add the hosted MCP address. Authorize the team you want to use. The setup includes instructions for Codex, Claude, Cursor, and other compatible clients. Availability depends on the client. You connect once, then keep working in your normal conversation."
+      },
+      {
+        "id": "start",
+        "title": "Start with context. Choose the work.",
+        "kicker": "03 / START",
+        "diagram": "start",
+        "callout": "The agent reads context. You choose what to build.",
+        "narration": "At the beginning, ask your agent to start a Collavibe session. It inspects the repository, loads recent teammate handoffs, and offers work to continue. You choose the feature. Then build, ask questions, change direction, and test. A session can contain many prompts, and a feature can span several sessions."
+      },
+      {
+        "id": "features",
+        "title": "Make the work specific",
+        "kicker": "04 / PLAN",
+        "image": "feature.jpg",
+        "focus": "right",
+        "callout": "Owner · status · priority · checklist · discussion",
+        "narration": "Each feature has an owner, status, priority, branch, and completion checklist. Open it to see the work underneath and leave a comment where the question belongs. Search and filters help you find a person's work or a blocked feature. Copying a feature brief gives context; it doesn't start or finish a session."
+      },
+      {
+        "id": "sync",
+        "title": "Save the useful part of the session",
+        "kicker": "05 / HAND OFF",
+        "image": "session.jpg",
+        "focus": "right",
+        "callout": "Work completed · decisions · blockers · next steps",
+        "narration": "When you're ready to stop, ask the agent to sync. It summarizes what happened, records decisions, blockers, and next steps, and supplies changed files and commit information. Open the saved session to read the handoff or follow a recorded commit link. This evidence comes from the agent. Syncing itself does not commit or push code."
+      },
+      {
+        "id": "tree",
+        "title": "Explore how the project developed",
+        "kicker": "06 / EXPLORE",
+        "image": "tree-expanded.jpg",
+        "image2": "contributors.jpg",
+        "callout": "Project · features · contributors’ sessions",
+        "narration": "The project tree connects that history. Expand a feature, open a person's session, or switch to a contributor view. Pan, zoom, focus on a branch, or hide the sidebar for more room. These connections show recorded work relationships, not Git merges or a measurement of someone's effort."
+      },
+      {
+        "id": "tickets",
+        "title": "Turn next steps into reviewed tasks",
+        "kicker": "07 / DECIDE",
+        "image": "tickets.jpg",
+        "callout": "Suggestions wait for a person’s approval.",
+        "narration": "Tickets separate intended work from completed history. Create and assign tasks, or ask the agent to propose them from a session or meeting. Suggestions remain unassigned until someone reviews and approves them. That keeps an AI suggestion from quietly becoming a commitment for your teammate."
+      },
+      {
+        "id": "meetings",
+        "title": "Keep the reasoning from meetings",
+        "kicker": "08 / DISCUSS",
+        "image": "meetings.jpg",
+        "callout": "Consent · transcript · review · proposed tasks",
+        "narration": "In Meetings, paste a transcript, or record and transcribe a short clip with consent when transcription is configured. Review the speaker labels and the agent's summary draft. Then turn useful ideas into proposed tickets. Speaker labeling is not voice isolation, and raw meeting audio is not stored by Collavibe."
+      },
+      {
+        "id": "journal",
+        "title": "Add your own reflection",
+        "kicker": "09 / REFLECT",
+        "image": "journal.jpg",
+        "focus": "right",
+        "callout": "Your learning journal is separate from the agent handoff.",
+        "narration": "A learning journal sits beside each session, separate from the agent's summary. Write what you learned or questioned, label any AI assistance or demonstration content, and reply to teammates. Session discussions also give the team a place to ask questions about a handoff."
+      },
+      {
+        "id": "sharing",
+        "title": "Choose what becomes public",
+        "kicker": "10 / SHARE",
+        "image": "portfolio.jpg",
+        "image2": "examples.jpg",
+        "callout": "Select · preview · publish",
+        "narration": "When you want to share, the team owner selects features and sessions, reviews a portfolio preview, and explicitly publishes it. Reflections need their author's permission. The public forum, blog, and example projects can be read without logging in. Posting requires an account. Your private workspace stays separate.",
+        "image3": "public-forum.jpg",
+        "image4": "blog.jpg"
+      },
+      {
+        "id": "finish",
+        "title": "Start with context. End with a handoff.",
+        "kicker": "COLLAVIBE",
+        "diagram": "finish",
+        "callout": "collavibe.vercel.app",
+        "narration": "So the habit is simple: connect your team, start with shared context, do the work in your agent, and save a useful handoff. The next person can see what happened and keep building. That's Collavibe."
+      }
+    ]
+  },
+  "course": {
+    "title": "Vibecode 101",
+    "subtitle": "What you’ll build and learn",
+    "scenes": [
+      {
+        "id": "welcome",
+        "title": "From your first page to a team project",
+        "kicker": "VIBECODE 101",
+        "image": "course-home.jpg",
+        "callout": "Eight sessions · Five projects · No programming experience needed",
+        "narration": "Vibecode 101 is an eight-session course in building with AI coding agents. You don't need programming experience. You'll make a personal portfolio, three small-group apps, and a final team project. The point is to learn how to direct the work, test it, and explain your decisions."
+      },
+      {
+        "id": "portfolio",
+        "title": "First, make something of your own",
+        "kicker": "SESSION 01",
+        "image": "course-1.jpg",
+        "callout": "Write a brief · build · inspect · revise · share",
+        "narration": "Start with your own portfolio website. Decide who it's for, give the agent a useful brief, inspect what it makes, and revise it. You'll learn where the files live and how a page gets shared. You choose the content and check that it actually represents you."
+      },
+      {
+        "id": "apis",
+        "title": "Combine two APIs in one app",
+        "kicker": "SESSION 02",
+        "image": "course-2.jpg",
+        "callout": "One useful question. Two data sources.",
+        "narration": "Next, work in a random pair or trio to connect two APIs. Browse the public API directory, then check the providers themselves. You could combine weather and air quality to compare times for an outdoor activity. The two sources should serve one purpose. Test missing data and failed requests, not just the happy path."
+      },
+      {
+        "id": "database",
+        "title": "Build an app that remembers",
+        "kicker": "SESSION 03",
+        "image": "course-3.jpg",
+        "callout": "Choose a database · Save a record · Test access",
+        "narration": "In a new group, add a database so your app can remember information. The course explains options such as Supabase, Firestore, and SQLite. Choose what fits; you don't need all three. This is also when Collavibe starts, so you can compare collaboration with the first group project, which didn't use it."
+      },
+      {
+        "id": "ai",
+        "title": "Put an AI feature inside the app",
+        "kicker": "SESSION 04",
+        "image": "course-4.jpg",
+        "callout": "Useful input · model response · something you can check",
+        "narration": "Session four adds an AI feature, again in a new small group. Decide what the model should do, what information it needs, and how a person can check its output. Keep secret keys on the server. Build clear limits and understandable failure states, rather than assuming every response is correct."
+      },
+      {
+        "id": "team",
+        "title": "Choose a problem worth building for",
+        "kicker": "SESSIONS 05–06",
+        "image": "course-5.jpg",
+        "image2": "course-6.jpg",
+        "callout": "Choose your team · Analyze an existing app · Get feedback",
+        "narration": "Then choose your final team, around four people, and a problem you want to work on. Analyze an existing app before building your own. In session six, present that analysis, get feedback, and develop a working first journey. Explain who it's for and why your design choices make sense."
+      },
+      {
+        "id": "final",
+        "title": "Test it. Improve it. Show how it works.",
+        "kicker": "SESSIONS 07–08",
+        "image": "course-7.jpg",
+        "image2": "course-8.jpg",
+        "callout": "A working demo, plus the decisions behind it",
+        "narration": "Session seven is for building, testing, and preparing to share. Try the app on another device and ask someone else to use it. Session eight is the final presentation. Show the app, explain what changed, and make each person's contribution and the team's reasoning visible."
+      },
+      {
+        "id": "resources",
+        "title": "Everything for a session, together",
+        "kicker": "YOUR COURSE WEBSITE",
+        "image": "course-resources.jpg",
+        "image2": "course-assignments.jpg",
+        "callout": "Before class · In class · Your project · Resources",
+        "narration": "Use Learn to open a session. Each guide separates preparation, class activities, the project, and resources. There are short videos, diagrams you can explore, a searchable resource library, assignment briefs, starter examples, and a downloadable handbook. Your organizer sets the actual dates and deadlines."
+      },
+      {
+        "id": "feedback",
+        "title": "Keep evidence of how you learned",
+        "kicker": "BUILD · REFLECT · REVISE",
+        "image": "course-work.jpg",
+        "callout": "Private drafts · submit for feedback · revise",
+        "narration": "Save assignment drafts privately, then submit when you're ready for organizer feedback. Use the cohort forum to discuss real experiences and trade-offs, and collect your projects in a portfolio. Start with session one, bring your laptop, and be ready to build, test, and explain what you made."
+      }
+    ]
+  }
+}

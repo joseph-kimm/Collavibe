@@ -1,0 +1,289 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.240
+You're building with an AI coding agent.
+
+00:00:01.620 --> 00:00:02.860
+Your teammate is doing the same in a different
+
+00:00:02.860 --> 00:00:03.120
+chat.
+
+00:00:03.600 --> 00:00:04.960
+How do you know what they changed, why they
+
+00:00:04.960 --> 00:00:06.080
+changed it, and where to pick up?
+
+00:00:06.400 --> 00:00:07.820
+That's what Collavibe is for.
+
+00:00:07.820 --> 00:00:09.940
+Here's the workflow, using a fictional course-
+planner team.
+
+00:00:10.132 --> 00:00:11.852
+Create an account and a team, or join with
+
+00:00:11.852 --> 00:00:12.492
+an invitation code.
+
+00:00:12.952 --> 00:00:14.612
+Add your GitHub repository and give the
+project a
+
+00:00:14.612 --> 00:00:14.772
+name.
+
+00:00:15.232 --> 00:00:16.732
+You can keep several projects in the same
+team.
+
+00:00:17.192 --> 00:00:19.332
+The repository link identifies the project; it
+does not
+
+00:00:19.332 --> 00:00:21.192
+import your code or automatically watch every
+push.
+
+00:00:21.607 --> 00:00:23.727
+Open Connect agent, choose your client, and
+add the
+
+00:00:23.727 --> 00:00:24.527
+hosted MCP address.
+
+00:00:25.167 --> 00:00:26.247
+Authorize the team you want to use.
+
+00:00:26.687 --> 00:00:29.667
+The setup includes instructions for Codex,
+Claude, Cursor, and
+
+00:00:29.667 --> 00:00:30.527
+other compatible clients.
+
+00:00:31.127 --> 00:00:32.307
+Availability depends on the client.
+
+00:00:32.707 --> 00:00:34.427
+You connect once, then keep working in your
+normal
+
+00:00:34.427 --> 00:00:34.887
+conversation.
+
+00:00:35.528 --> 00:00:37.028
+At the beginning, ask your agent to start a
+
+00:00:37.028 --> 00:00:37.568
+Collavibe session.
+
+00:00:37.988 --> 00:00:40.468
+It inspects the repository, loads recent
+teammate handoffs, and
+
+00:00:40.468 --> 00:00:41.308
+offers work to continue.
+
+00:00:41.888 --> 00:00:42.428
+You choose the feature.
+
+00:00:42.928 --> 00:00:45.008
+Then build, ask questions, change direction,
+and test.
+
+00:00:45.528 --> 00:00:47.328
+A session can contain many prompts, and a
+feature
+
+00:00:47.328 --> 00:00:48.268
+can span several sessions.
+
+00:00:48.792 --> 00:00:51.352
+Each feature has an owner, status, priority,
+branch, and
+
+00:00:51.352 --> 00:00:51.892
+completion checklist.
+
+00:00:52.472 --> 00:00:53.992
+Open it to see the work underneath and leave
+
+00:00:53.992 --> 00:00:55.052
+a comment where the question belongs.
+
+00:00:55.692 --> 00:00:57.392
+Search and filters help you find a person's
+work
+
+00:00:57.392 --> 00:00:58.012
+or a blocked feature.
+
+00:00:58.412 --> 00:01:00.692
+Copying a feature brief gives context; it
+doesn't start
+
+00:01:00.692 --> 00:01:01.312
+or finish a session.
+
+00:01:01.752 --> 00:01:03.232
+When you're ready to stop, ask the agent to
+
+00:01:03.232 --> 00:01:03.372
+sync.
+
+00:01:03.892 --> 00:01:06.532
+It summarizes what happened, records
+decisions, blockers, and next
+
+00:01:06.532 --> 00:01:08.692
+steps, and supplies changed files and commit
+information.
+
+00:01:09.272 --> 00:01:11.012
+Open the saved session to read the handoff or
+
+00:01:11.012 --> 00:01:12.092
+follow a recorded commit link.
+
+00:01:12.632 --> 00:01:13.652
+This evidence comes from the agent.
+
+00:01:13.652 --> 00:01:15.732
+Syncing itself does not commit or push code.
+
+00:01:16.240 --> 00:01:17.440
+The project tree connects that history.
+
+00:01:17.820 --> 00:01:20.220
+Expand a feature, open a person's session, or
+switch
+
+00:01:20.220 --> 00:01:21.040
+to a contributor view.
+
+00:01:21.540 --> 00:01:23.800
+Pan, zoom, focus on a branch, or hide the
+
+00:01:23.800 --> 00:01:24.620
+sidebar for more room.
+
+00:01:25.140 --> 00:01:27.760
+These connections show recorded work
+relationships, not Git merges
+
+00:01:27.760 --> 00:01:28.940
+or a measurement of someone's effort.
+
+00:01:29.458 --> 00:01:31.338
+Tickets separate intended work from completed
+history.
+
+00:01:31.858 --> 00:01:33.898
+Create and assign tasks, or ask the agent to
+
+00:01:33.898 --> 00:01:35.038
+propose them from a session or meeting.
+
+00:01:35.558 --> 00:01:38.078
+Suggestions remain unassigned until someone
+reviews and approves them.
+
+00:01:38.458 --> 00:01:40.678
+That keeps an AI suggestion from quietly
+becoming a
+
+00:01:40.678 --> 00:01:41.438
+commitment for your teammate.
+
+00:01:42.050 --> 00:01:44.650
+In Meetings, paste a transcript, or record and
+transcribe
+
+00:01:44.650 --> 00:01:46.910
+a short clip with consent when transcription
+is configured.
+
+00:01:47.430 --> 00:01:49.390
+Review the speaker labels and the agent's
+summary draft.
+
+00:01:49.990 --> 00:01:51.730
+Then turn useful ideas into proposed tickets.
+
+00:01:52.550 --> 00:01:54.830
+Speaker labeling is not voice isolation, and
+raw meeting
+
+00:01:54.830 --> 00:01:56.150
+audio is not stored by Collavibe.
+
+00:01:56.167 --> 00:01:58.987
+A learning journal sits beside each session,
+separate from
+
+00:01:58.987 --> 00:01:59.527
+the agent's summary.
+
+00:02:00.027 --> 00:02:02.287
+Write what you learned or questioned, label
+any AI
+
+00:02:02.287 --> 00:02:04.757
+assistance or demonstration content, and reply
+to teammates.
+
+00:02:05.207 --> 00:02:06.967
+Session discussions also give the team a place
+to
+
+00:02:06.967 --> 00:02:08.047
+ask questions about a handoff.
+
+00:02:08.532 --> 00:02:10.132
+When you want to share, the team owner selects
+
+00:02:10.132 --> 00:02:13.032
+features and sessions, reviews a portfolio
+preview, and explicitly
+
+00:02:13.032 --> 00:02:13.812
+publishes it.
+
+00:02:14.292 --> 00:02:15.532
+Reflections need their author's permission.
+
+00:02:16.192 --> 00:02:18.312
+The public forum, blog, and example projects
+can be
+
+00:02:18.312 --> 00:02:19.132
+read without logging in.
+
+00:02:19.672 --> 00:02:20.612
+Posting requires an account.
+
+00:02:21.332 --> 00:02:22.572
+Your private workspace stays separate.
+
+00:02:23.257 --> 00:02:25.397
+So the habit is simple: connect your team,
+start
+
+00:02:25.397 --> 00:02:27.517
+with shared context, do the work in your
+agent,
+
+00:02:27.517 --> 00:02:28.737
+and save a useful handoff.
+
+00:02:29.217 --> 00:02:30.837
+The next person can see what happened and keep
+
+00:02:30.837 --> 00:02:31.157
+building.
+
+00:02:31.797 --> 00:02:32.297
+That's Collavibe.

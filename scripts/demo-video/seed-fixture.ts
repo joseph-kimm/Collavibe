@@ -1,0 +1,25 @@
+// Local-only fictional data for filming. Never run against Supabase.
+import {randomUUID} from 'node:crypto';
+import {writeFile} from 'node:fs/promises';
+import {signUpUser,createTeam,joinTeam,mutate} from '../../src/store.js';
+import {createMeeting,editMeeting} from '../../src/meetings.js';
+import {createTicket,proposeTickets} from '../../src/tickets.js';
+import {writeReflection,writeSessionReply} from '../../src/session-learning.js';
+import {sampleWorkspace} from '../../public/demo.js';
+if(process.env.SUPABASE_URL || process.env.COLLAVIBE_DATA_PATH!=='/tmp/collavibe-video-fixture.json') throw Error('Use isolated local video fixture only');
+const password=randomUUID();
+const accounts=[];
+for(const [name,email] of [['Maya Chen','maya@collavibe-demo.test'],['Sam Patel','sam@collavibe-demo.test'],['Alex Rivera','alex@collavibe-demo.test']]) accounts.push((await signUpUser({name,email,password})).user);
+const [owner,sam]=accounts;
+const team=await createTeam({userId:owner.id,name:'Course planner · Demo team'});
+for(const a of accounts.slice(1)) await joinTeam({userId:a.id,joinCode:team.joinCode});
+const sample=sampleWorkspace(); const ids=Object.fromEntries(accounts.map((a,i)=>['u'+(i+1),a.id]));
+await mutate(state=>{state.projects.push(...sample.projects);state.teamProjects.push(...sample.projects.map(p=>({teamId:team.id,projectId:p.id}))); state.features.push(...sample.features.map(f=>({...f,ownerUserId:accounts.find(a=>a.name.startsWith(f.owner+' '))?.id,comments:f.comments?.map(c=>({...c,userId:ids[c.userId]}))})));state.sessions.push(...sample.sessions.map(s=>({...s,userId:s.participant==='Maya'?owner.id:s.participant==='Sam'?sam.id:accounts[2].id})));});
+const meeting=await createMeeting(owner,team.id,'p1',{title:'Planning the deadline view · sample',transcript:'Maya: Dates should use each student’s timezone.\nSam: Let’s keep undated assignments visible.\nAlex: I can check the midnight case on mobile.',speakers:{A:'Maya',B:'Sam',C:'Alex'},speakersReviewed:true,consentConfirmed:true});
+await editMeeting(owner,team.id,'p1',meeting.id,{expectedVersion:meeting.version,summary:'Keep undated assignments visible. Check timezone conversion around midnight. Ask a teammate to review the mobile view.'},true);
+await createTicket(owner,team.id,'p1',{title:'Test deadlines around midnight',description:'Check the date in two timezones and on a narrow screen.',status:'active',assigneeId:sam.id});
+await proposeTickets(owner,team.id,'p1',{requestId:'film-demo-suggestions',proposals:[{title:'Review the undated assignment empty state',sourceKind:'meeting',sourceId:meeting.id}]});
+const reflection=await writeReflection(owner,team.id,'p1','s1',{text:'Synthetic example: the date looked correct on my laptop, but testing another timezone exposed a different result. Next time I would write that test before the display code.',authorship:'synthetic',publicConsent:false});
+await writeSessionReply(sam,team.id,'p1','s1',{parentId:reflection.id,text:'Sample reply: let’s keep the midnight test in the checklist.'});
+await writeFile('output/demo-production/local-login.json',JSON.stringify({email:owner.email,password,teamId:team.id}),{mode:0o600});
+console.log('Local fictional video workspace ready. No cloud data changed.');

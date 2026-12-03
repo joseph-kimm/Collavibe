@@ -1,0 +1,37 @@
+/* Shared, quiet player treatment for the product and course homepages. */
+.walkthrough { --video-green: #224c3b; margin: 0; min-width: 0; scroll-margin-top: 90px; }
+.landing-walkthrough { padding: 72px max(24px, calc((100vw - 1160px) / 2)); background: #edf2eb; border-block: 1px solid #d9e2d7; }
+.walkthrough-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 24px; }
+.walkthrough-heading h2 { font: inherit; font-size: clamp(26px, 3vw, 38px); font-weight: 600; letter-spacing: -.035em; line-height: 1.15; margin: 8px 0; color: #173c2e; }
+.walkthrough-heading p { margin: 0; max-width: 54ch; color: #4d6256; line-height: 1.55; }
+.walkthrough-heading .overline { font-size: 12px; letter-spacing: .1em; }
+.walkthrough-runtime { flex: none; font-size: 14px; font-variant-numeric: tabular-nums; color: #3b5647; padding-bottom: 4px; }
+.walkthrough-frame { position: relative; background: #173c2e; border: 1px solid #cbd8ca; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px #183c2c0d; }
+.walkthrough video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #173c2e; }
+.walkthrough video:focus-visible { outline: 3px solid #94c19b; outline-offset: -4px; }
+.walkthrough-meta { display: flex; justify-content: space-between; gap: 16px; align-items: start; margin-top: 12px; font-size: 13px; line-height: 1.5; color: #4d6256; }
+.walkthrough-meta p { margin: 0; }
+.walkthrough-meta a { color: #224c3b; white-space: nowrap; text-underline-offset: 3px; }
+.walkthrough-error { margin: 12px 0; color: #8c3626; font-size: 15px; }
+.walkthrough details { margin-top: 24px; border-top: 1px solid #cbd8ca; border-bottom: 1px solid #cbd8ca; }
+.walkthrough summary { cursor: pointer; padding: 18px 0; color: #173c2e; font-weight: 600; font-size: 16px; }
+.walkthrough summary:focus-visible, .walkthrough-chapter:focus-visible { outline: 2px solid #286d4a; outline-offset: 4px; }
+.walkthrough-transcript { list-style: none; margin: 0; padding: 0 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 36px; }
+.walkthrough-transcript li { min-width: 0; }
+.walkthrough-chapter { display: flex; gap: 12px; align-items: baseline; text-align: left; border: 0; border-radius: 5px; background: none; box-shadow: none; color: #173c2e; padding: 6px 0; font: inherit; font-weight: 600; cursor: pointer; line-height: 1.45; width: 100%; }
+.walkthrough-chapter:hover { color: #357546; background: #e0eadc; }
+.walkthrough-chapter[aria-current="true"] { color: #245e38; text-decoration: underline; text-underline-offset: 3px; }
+.walkthrough-chapter time { font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; min-width: 38px; }
+.walkthrough-transcript p { font-size: 15px; line-height: 1.65; color: #40574b; margin: 4px 0 0 50px; }
+.course-walkthrough { margin: 38px 0 42px; padding-top: 26px; border-top: 1px solid #d9e2d7; }
+.course-walkthrough .walkthrough-heading h2 { font-size: 26px; }
+@media(max-width:650px) {
+ .landing-walkthrough { padding: 40px 20px; }
+ .walkthrough-heading { align-items: start; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+ .walkthrough-meta { flex-direction: column; gap: 8px; }
+ .walkthrough-frame { border-radius: 8px; }
+ .walkthrough-transcript { grid-template-columns: 1fr; gap: 20px; }
+ .walkthrough-transcript p { margin-left: 0; }
+ .walkthrough-chapter { min-height: 44px; }
+}
+@media print { .walkthrough-frame, .walkthrough-runtime { display: none; } .walkthrough-meta a { white-space: normal; } }

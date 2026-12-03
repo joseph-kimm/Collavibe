@@ -1,0 +1,70 @@
+{
+  "title": "Vibecode 101",
+  "duration": 117.917,
+  "voice": "AI-generated narration using Shayan Ahmad’s voice, with permission",
+  "chapters": [
+    {
+      "id": "welcome",
+      "title": "From your first page to a team project",
+      "start": 0,
+      "end": 12.042,
+      "narration": "Vibecode 101 is an eight-session course in building with AI coding agents. You don't need programming experience. You'll make a personal portfolio, three small-group apps, and a final team project. The point is to learn how to direct the work, test it, and explain your decisions."
+    },
+    {
+      "id": "portfolio",
+      "title": "First, make something of your own",
+      "start": 12.042,
+      "end": 23.125,
+      "narration": "Start with your own portfolio website. Decide who it's for, give the agent a useful brief, inspect what it makes, and revise it. You'll learn where the files live and how a page gets shared. You choose the content and check that it actually represents you."
+    },
+    {
+      "id": "apis",
+      "title": "Combine two APIs in one app",
+      "start": 23.125,
+      "end": 37.458,
+      "narration": "Next, work in a random pair or trio to connect two APIs. Browse the public API directory, then check the providers themselves. You could combine weather and air quality to compare times for an outdoor activity. The two sources should serve one purpose. Test missing data and failed requests, not just the happy path."
+    },
+    {
+      "id": "database",
+      "title": "Build an app that remembers",
+      "start": 37.458,
+      "end": 50.0,
+      "narration": "In a new group, add a database so your app can remember information. The course explains options such as Supabase, Firestore, and SQLite. Choose what fits; you don't need all three. This is also when Collavibe starts, so you can compare collaboration with the first group project, which didn't use it."
+    },
+    {
+      "id": "ai",
+      "title": "Put an AI feature inside the app",
+      "start": 50.0,
+      "end": 62.667,
+      "narration": "Session four adds an AI feature, again in a new small group. Decide what the model should do, what information it needs, and how a person can check its output. Keep secret keys on the server. Build clear limits and understandable failure states, rather than assuming every response is correct."
+    },
+    {
+      "id": "team",
+      "title": "Choose a problem worth building for",
+      "start": 62.667,
+      "end": 75.667,
+      "narration": "Then choose your final team, around four people, and a problem you want to work on. Analyze an existing app before building your own. In session six, present that analysis, get feedback, and develop a working first journey. Explain who it's for and why your design choices make sense."
+    },
+    {
+      "id": "final",
+      "title": "Test it. Improve it. Show how it works.",
+      "start": 75.667,
+      "end": 88.333,
+      "narration": "Session seven is for building, testing, and preparing to share. Try the app on another device and ask someone else to use it. Session eight is the final presentation. Show the app, explain what changed, and make each person's contribution and the team's reasoning visible."
+    },
+    {
+      "id": "resources",
+      "title": "Everything for a session, together",
+      "start": 88.333,
+      "end": 103.5,
+      "narration": "Use Learn to open a session. Each guide separates preparation, class activities, the project, and resources. There are short videos, diagrams you can explore, a searchable resource library, assignment briefs, starter examples, and a downloadable handbook. Your organizer sets the actual dates and deadlines."
+    },
+    {
+      "id": "feedback",
+      "title": "Keep evidence of how you learned",
+      "start": 103.5,
+      "end": 117.917,
+      "narration": "Save assignment drafts privately, then submit when you're ready for organizer feedback. Use the cohort forum to discuss real experiences and trade-offs, and collect your projects in a portfolio. Start with session one, bring your laptop, and be ready to build, test, and explain what you made."
+    }
+  ]
+}

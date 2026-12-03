@@ -13,3 +13,5 @@ coverage/
 output/playwright/
 .env*
 !.env.example
+
+output/demo-production/
