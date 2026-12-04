@@ -50,4 +50,25 @@
 .tree-node.selected:not(.graph-project) { border-color:#286242; outline:3px solid #b2cfbc; }
 .tree-node button:focus-visible { outline:2px solid #40805a; outline-offset:3px; border-radius:4px; }
 .graph-project button:focus-visible { outline-color:#d9eee0; }
+
+/* Shared brown palette for graph-specific nodes and connecting lines. */
+.tree-node[class*="graph-"] { border-color:#dbc6b2; box-shadow:0 4px 12px #3b271c08; }
+.graph-status, .graph-focus, .graph-person-row > div > span, .graph-person-bottom, .graph-owner, .graph-progress-label, .graph-session-date, .graph-session-title > span, .graph-session-footer, .graph-no-sessions { color:#695646; }
+.graph-focus:hover, .graph-actions button:hover, .graph-session-footer button:hover { background:#f0e2d2; color:#56311f; }
+.graph-avatar { background:#ead6c1; color:#70452c; }
+.tree-node.graph-project { background:#4b3020; border-color:#4b3020; box-shadow:0 5px 18px #4b302015; }
+.graph-hub-mark { color:#ecd5bd; }
+.graph-project p, .graph-hub-stats { color:#f0dcc6; }
+.tree-node.graph-person { background:#f8f1e7; }
+.graph-progress { background:#eaded1; }
+.graph-progress > span { background:#9a6647; }
+.graph-actions, .graph-session-footer { border-color:#e4d5c6; }
+.graph-actions button, .graph-session-footer button { color:#70452c; }
+.tree-node.graph-session { background:#fffdfa; border-left-color:#bc8b67; }
+.tree-edges path { stroke:#c3a58c; }
+.tree-edges path.edge-traced { stroke:#70452c; }
+.tree-node.node-traced:not(.graph-project) { border-color:#a97854; }
+.tree-node.selected:not(.graph-project) { border-color:#70452c; outline-color:#d9b99c; }
+.tree-node button:focus-visible { outline-color:#895638; }
+.graph-project button:focus-visible { outline-color:#f0dcc6; }
 @media(prefers-reduced-motion:no-preference) { .tree-edges path { transition:stroke .15s; } }

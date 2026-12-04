@@ -207,6 +207,19 @@
 .project-map .map-grouping .button { min-height:36px;font-size:var(--text-sm);font-weight:500;background:transparent;border-color:transparent;color:var(--muted); }
 .project-map .map-grouping .button[aria-pressed=true],
 .project-map .map-grouping .button[aria-pressed=true]:hover:not(:disabled) { background:white;color:var(--ink);border-color:var(--line);box-shadow:0 1px 3px #1835280b; }
+
+/* Brown visual-map accents that cannot inherit the shared root tokens. */
+.tree-stage { background-color:#fffaf4; background-image:radial-gradient(#e3d4c4 .7px,transparent .7px); }
+.tree-edges path { stroke:#b99b82; }
+.tree-node { background:#fffdfa; border-color:#dbc6b2; box-shadow:0 3px 8px #3b271c08; }
+.tree-node.selected { outline-color:#d5b3948a; }
+.tree-node-toggle { border-color:#c8aa90; background:#fffdfa; box-shadow:0 1px 4px #3b271c10; }
+.tree-project { background:#f0e2d2; border-color:#c8aa90; }
+.tree-person { border-left-color:#a97854; background:#fffdfa; }
+.tree-camera-controls, .tree-minimap { background:#fffdfa; box-shadow:0 2px 8px #3b271c0a; }
+.tree-minimap rect { fill:#dcc4ad; }
+.tree-minimap .mini-project { fill:#70452c; }
+.tree-minimap .mini-window { fill:#70452c0b; stroke:#70452c; }
 .project-map .map-expansion .text-button { font-size:var(--text-sm);font-weight:500; }
 /* Parent labels are self-evident in the hierarchy; reserve space for names. */
 .tree-project .tree-node-top,.tree-person .tree-node-top,.tree-node-actions:empty { display:none; }

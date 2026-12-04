@@ -1,6 +1,6 @@
 /* Student course workspace. Existing forum, submissions and portfolio styles
    remain in course.css; this sheet is loaded only by the course reader. */
-.course-reader { --course-green:#235c47; --course-pale:#edf3ef; --course-ink:#203c31; background:#fcfdfb; color:#25332d; }
+.course-reader { --course-green:#70452c; --course-pale:#f8f1e7; --course-ink:#35261d; background:#fffaf4; color:#3f3026; }
 .course-reader [hidden] { display:none!important; }
 .course-reader .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 .course-reader .course-header { position:sticky; top:0; z-index:20; min-height:72px; padding:12px 32px; display:flex; gap:24px; align-items:center; border-bottom:1px solid #dce5de; background:#fcfdfbf5; backdrop-filter:blur(10px); }
@@ -212,3 +212,39 @@
 .course-reader .course-header > .course-brand { flex:0 1 auto; }
 @media(max-width:600px) { .course-reader .public-header > .course-brand { flex-basis:auto; order:0; } }
 @media(prefers-reduced-motion:reduce) { .course-navigation .nav-group >summary::after { transition:none; } }
+
+/* Keep the course experience in the same warm umber palette as the rest of Collavibe. */
+.course-reader .course-header { border-color:#e0d0bf; background:#fffaf4f5; }
+.course-header .course-brand { color:#695646; border-color:#ddc9b3; }
+.course-header nav a, #course-menu, .course-location a, .course-main .button.quiet { color:#70452c; }
+#course-menu, .course-main .button.quiet { border-color:#cba98b; background:#fffdfa; }
+.course-reader .course-navigation { border-color:#e0d0bf; }
+.course-navigation a { color:#695646; }
+.course-navigation a:hover, .course-navigation .nav-group >summary:hover { background:#f8f1e7; color:#70452c; }
+.course-navigation a[aria-current="page"], .course-navigation .nav-group.has-current:not([open]) >summary { background:#efe0d0; color:#56311f; }
+.course-navigation .nav-group, .course-navigation .nav-download { border-color:#e5d5c4; }
+.course-navigation .nav-group >summary { color:#563f2e; }
+.course-main h1, .course-main h2, .course-main h3, .course-main h4 { color:#35261d; }
+.course-main .overline { color:#82583a; }
+.course-main .button.primary, .resource-filters button[aria-pressed="true"] { background:#70452c; border-color:#70452c; }
+.course-main .button.primary:hover { background:#56311f; }
+.course-main .button.quiet:hover { background:#efe0d0; }
+.course-main .course-lede, .course-introduction >p:not(.overline):not(.course-lede), .lesson-header >p:not(.overline) { color:#695646; }
+.course-journey, .concept-diagram { background:#f8f1e7; border-color:#dfcdbb; }
+.course-journey strong, .home-session, .diagram-explanation h3, .course-main .lesson-section >summary >span { color:#4b3223; }
+.course-journey span, .course-journey small, .home-session small, .home-session-number, .lesson-concepts, .lesson-concepts span:before, .diagram-arrow, .diagram-counter, .diagram-controls small, .course-main .lesson-section >summary >.material-icon, .course-main .lesson-section >summary small, .lesson-assignment small, .lesson-resource p, .lesson-pagination small, .video-note, #course-resources .course-resource p:not(.resource-type), .course-footer a, #course-loading { color:#806b58; }
+.home-session, .course-main .lesson-section, .lesson-section:last-child, .lesson-preparation, .lesson-resource { border-color:#e5d5c4; }
+.diagram-stages button { color:#795d47; }
+.diagram-stages button[aria-pressed="true"] { border-color:#c6a483; color:#56311f; }
+.diagram-explanation { border-color:#ddc9b3; }
+.diagram-explanation p { color:#695646; }
+.diagram-explanation code { color:#593b27; background:#efe0d0; }
+.lesson-check { border-color:#a97854; }
+.lesson-assignment { background:#fbf4ea; border-color:#dfcdbb; color:#563b27; }
+.lesson-pagination a { color:#70452c; }
+.video-launch, .lesson-video iframe { background:#35261d; border-color:#8f6648; }
+.video-launch small { color:#e6c9ad; }
+.video-launch >span >span { color:#f1d8c1; }
+.video-play { border-color:#bd8e68; color:#f5deca; }
+.resource-filters button { border-color:#dfcdbb; background:#fffdfa; color:#5d4939; }
+@media(max-width:800px) { .course-reader .course-navigation { background:#fffaf4; border-color:#dfcdbb; box-shadow:12px 0 30px #3b271c10; } }

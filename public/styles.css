@@ -1,11 +1,11 @@
 @import url("/typography.css");
 :root {
-  /* Original forest green, with shared sage surfaces and accessible text. */
-  --bg: #fdfefd; --sidebar: #eef3ef; --surface: #f4f7f4; --ink: #23372d;
-  --muted: #526359; --line: #dbe4dd; --line-strong: #7a8e81;
-  --accent: #315b4b; --accent-soft: #e8efea;
-  --action: var(--accent); --action-hover: #234536; --selection: var(--accent-soft);
-  --red: #a13b3b; --green: #2f7052; --amber: #805b20;
+  /* Warm umber palette shared by the workspace, public pages, and controls. */
+  --bg: #fffaf4; --sidebar: #f2e7d8; --surface: #f8f1e7; --ink: #35261d;
+  --muted: #695646; --line: #e0d0bf; --line-strong: #9a806b;
+  --accent: #70452c; --accent-soft: #efe0d0;
+  --action: var(--accent); --action-hover: #56311f; --selection: var(--accent-soft);
+  --red: #a13b3b; --green: #5d7042; --amber: #89591d;
   font-family: var(--font-sans);
   color: var(--ink); font-size: 1rem;
 }
