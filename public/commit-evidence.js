@@ -5,6 +5,16 @@ export function sessionCommits(session) {
   if (evidence?.source === "agent_attested" && evidence.commitEvidence !== "explicit_range") return [];
   return evidence?.commits || [];
 }
+// Missing evidence is not evidence of zero work. These labels describe the
+// saved snapshot, never the current repository or a contributor's total output.
+export function sessionCommitSummary(session) {
+  const evidence = session?.sync?.verified;
+  const uncommitted = new Set(evidence?.workingFiles || []).size;
+  const count = !evidence || (evidence.source === "agent_attested" && evidence.commitEvidence !== "explicit_range")
+    ? null : sessionCommits(session).length;
+  const label = !evidence ? "Not synced yet" : count === null ? "Commits not reported" : `${count} ${count === 1 ? "commit" : "commits"} recorded`;
+  return { count, uncommitted, label, meta: label + (uncommitted ? ` · ${uncommitted} uncommitted` : "") };
+}
 export function commitEvidenceNotice(evidence) {
   if (evidence?.source === "local_git") return "Read from local Git.";
   if (evidence?.commitEvidence === "explicit_range") return "Exact start-to-end commit range reported by the coding agent; not independently checked by Collavibe. The range can include merges and other authors' work.";

@@ -119,14 +119,16 @@ export function createHostedCollavibeMcpServer(actor: AgentIdentity) {
       nextSteps: z.array(listItemSchema).max(100),
       changedFiles: z.array(fileSchema).max(500),
       endGit: gitStateSchema,
-      commitRange: commitRangeSchema.optional(),
+      commitRange: commitRangeSchema,
       completedChecklistItemIds: z.array(z.string().min(10).max(128)).max(100).optional(),
       featureStatus: z.enum(["planned", "active", "review", "done", "blocked"]).optional(),
     },
     annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
   }, async ({ endGit, ...input }) => {
     const synced = await syncHostedSession({ ...input, actor, endGit: snapshot("hosted", undefined, endGit) });
-    return result(`Synced hosted session ${input.sessionId}: ${synced.attestation.commits.length} commit(s) and ${synced.attestation.changedFiles.length} changed file(s) recorded as agent-attested evidence.`, { synced });
+    const commitLabel = synced.attestation.commitEvidence === "explicit_range" ? `${synced.attestation.commits.length} commit(s) recorded` : "commit count unknown (no exact range supplied)";
+    const uncommitted = synced.attestation.workingFiles.length;
+    return result(`Synced hosted session ${input.sessionId}: ${commitLabel}, ${synced.attestation.changedFiles.length} changed file(s), ${uncommitted} uncommitted file(s) at sync. This is an agent-attested snapshot; later commits are not added automatically.`, { synced });
   });
 
   server.registerTool("amend_collaboration_session", {

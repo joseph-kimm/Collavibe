@@ -1,9 +1,9 @@
-import { sessionCommits } from './commit-evidence.js';
+import { sessionCommitSummary } from './commit-evidence.js';
 import { featureOwnerKey, sessionContributorKey } from './project-map.js';
 
 // Build an explicit hierarchy, never a Git ancestry or inferred effort graph.
 export function projectTree(model, project, grouping = 'people') {
-  const sessionNode = (session, prefix) => ({ key: prefix + '/session/' + session.id, kind: 'session', id: session.id, title: session.participant || 'Contributor', subtitle: session.sync?.summary || session.intent || 'Session in progress', meta: `${sessionCommits(session).length} ${sessionCommits(session).length === 1 ? 'commit' : 'commits'} · ${session.sync?.verified?.changedFiles?.length || 0} ${session.sync?.verified?.changedFiles?.length === 1 ? 'file' : 'files'}`, status: session.status, timestamp: session.syncedAt || session.startedAt, children: [] });
+  const sessionNode = (session, prefix) => ({ key: prefix + '/session/' + session.id, kind: 'session', id: session.id, title: session.participant || 'Contributor', subtitle: session.sync?.summary || session.intent || 'Session in progress', meta: sessionCommitSummary(session).meta, status: session.status, timestamp: session.syncedAt || session.startedAt, children: [] });
   const featureNode = (entry, prefix, person) => {
     const f = entry.feature;
     const linked = person ? entry.sessions.filter(s => sessionContributorKey(s) === person) : entry.sessions;

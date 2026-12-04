@@ -199,6 +199,7 @@ export async function getHostedSyncTemplate(input: { actor: AgentIdentity; sessi
     startHead: session.startSnapshot.head,
     syncRevision: session.syncRevision || 0,
     commitRangeInstructions: "Use git log <startHead>..<endHead> to obtain the complete exact range, with full commit hashes. Include merges and other authors in that range; do not describe them as your own work. Send commitRange {baseHead:startHead, head:endHead, commits:[...]}. Recent logs are context only.",
+    commitTimingInstructions: "This saves a snapshot, not a live GitHub subscription. If the user requested a commit, finish that commit before capturing endGit and syncing. Never commit or push without the user's authorization. Explicitly mention any uncommitted files. If work is committed later, record it in a follow-up session; do not claim the earlier handoff updated automatically.",
     sessionId: input.sessionId,
     summary: "Two or three factual sentences explaining the outcome and current state.",
     workCompleted: ["Concrete behavior implemented or investigated"],
@@ -273,7 +274,7 @@ export async function syncHostedSession(input: {
     session,
     feature,
     attestation: attested,
-    agentInstructions: "Confirm the session was synced. Say clearly that remote Git evidence was supplied by the coding agent and was not independently read from the developer's filesystem.",
+    agentInstructions: "Confirm the session was synced. Say clearly that remote Git evidence was supplied by the coding agent and was not independently read from the developer's filesystem. Report missing commit-range evidence as unknown, not zero. Mention remaining uncommitted files and that later commits do not automatically update this snapshot.",
   };
 }
 

@@ -3,7 +3,7 @@ import { renderSessionEvidence } from "./session-evidence.js";
 import { featureBrief } from "./feature-brief.js";
 import { mountTreeCanvas } from "./tree-canvas.js";
 import { initializeWorkspaceLayout } from "./workspace-layout.js";
-import { sessionCommits, commitEvidenceNotice } from "./commit-evidence.js";
+import { sessionCommits, sessionCommitSummary, commitEvidenceNotice } from "./commit-evidence.js";
 import { announceAuthChange, watchSession } from "./inline-auth.js";
 import { sampleWorkspace } from "./demo.js";
 import { repositoryPresentation } from "./repository-ui.js";
@@ -345,9 +345,9 @@ function mapPersonTone(name) {
   return "map-tone-" + ((hash ^ (hash >>> 16)) >>> 0) % 4;
 }
 function mapSessionNode(session) {
-  const commits = sessionCommits(session).length;
+  const commitSummary = sessionCommitSummary(session);
   const files = session.sync?.verified?.changedFiles?.length || 0;
-  return `<li class="map-session-item"><button type="button" class="map-session ${selected("session", session.id) ? "selected" : ""}" data-session="${e(session.id)}"><span class="avatar map-person-avatar ${mapPersonTone(sessionContributorKey(session))}" aria-hidden="true">${e(initial(session.participant))}</span><span class="map-session-copy"><span class="map-node-heading"><strong>${e(session.participant)}</strong><span class="tag">${e(sessionStatuses[session.status])}</span></span><span class="map-session-summary">${e(session.sync?.summary || session.intent || "Session started. No handoff saved yet.")}</span><span class="map-node-meta"><code>${e(sessionBranch(session) || "Branch not recorded")}</code><span>${commits} ${commits === 1 ? "commit" : "commits"} · ${files} ${files === 1 ? "file" : "files"}</span><span>${e(date(session.syncedAt || session.startedAt))}</span></span></span><span class="map-open-label">Open handoff ↗</span></button></li>`;
+  return `<li class="map-session-item"><button type="button" class="map-session ${selected("session", session.id) ? "selected" : ""}" data-session="${e(session.id)}"><span class="avatar map-person-avatar ${mapPersonTone(sessionContributorKey(session))}" aria-hidden="true">${e(initial(session.participant))}</span><span class="map-session-copy"><span class="map-node-heading"><strong>${e(session.participant)}</strong><span class="tag">${e(sessionStatuses[session.status])}</span></span><span class="map-session-summary">${e(session.sync?.summary || session.intent || "Session started. No handoff saved yet.")}</span><span class="map-node-meta"><code>${e(sessionBranch(session) || "Branch not recorded")}</code><span>${e(commitSummary.meta)} · ${files} ${files === 1 ? "changed file" : "changed files"}</span><span>${e(date(session.syncedAt || session.startedAt))}</span></span></span><span class="map-open-label">Open handoff ↗</span></button></li>`;
 }
 function mapFeatureNode(entry, group = "features", person = "") {
   const feature = entry.feature;
@@ -612,7 +612,7 @@ function handoffText(session) {
   const verified = session.sync.verified;
   if (verified) {
     text += "\n## Git evidence\n\n" + (verified.source === "local_git" ? "Read from local Git." : "Reported by the agent, not independently checked by Collavibe.") + "\n" + verified.startHead + " → " + verified.endHead + "\n";
-    text += commitEvidenceNotice(verified) + "\n";
+    text += sessionCommitSummary(session).meta + "\n" + commitEvidenceNotice(verified) + "\n";
     text += sessionCommits(session).map((commit) => "- " + commit.shortHash + " " + commit.subject).join("\n") + "\n";
   }
   return text;
