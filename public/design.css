@@ -6,7 +6,7 @@
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .ui-icon { display: inline-block; width: 20px; height: 20px; flex: 0 0 20px; vertical-align: middle; pointer-events: none; }
 [data-icon] { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.button { min-height: 44px; padding: 10px 16px; border-radius: 7px; font-size: var(--text-sm); font-weight: 500; line-height: 1.4; border-color: var(--line); transition: background .16s, border-color .16s; }
+.button { min-height: 44px; padding: 10px 16px; border-radius: 7px; font-size: var(--text-ui); font-weight: 500; line-height: 1.4; border-color: var(--line); transition: background .16s, border-color .16s; }
 .button:hover:not(:disabled) { background: var(--surface); border-color: var(--line-strong); }
 .button.primary { background: var(--action); border-color: var(--action); }
 .button.primary:hover:not(:disabled) { background: var(--action-hover); }
@@ -30,9 +30,9 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .tag { border-radius: 5px; }
 .form input, .form select, .form textarea { border-radius: 7px; }
 .sidebar > select, .toolbar select { border-color: var(--line-strong); }
-dialog { border-color: var(--line); border-radius: 12px; box-shadow: 0 20px 80px #23372d26; }
-dialog::backdrop { background: #23372d66; backdrop-filter: blur(3px); }
-.detail-pane { box-shadow: -8px 0 28px #23372d06; }
+dialog { border-color: var(--line); border-radius: 12px; box-shadow: 0 20px 80px #35261d26; }
+dialog::backdrop { background: #35261d66; backdrop-filter: blur(3px); }
+.detail-pane { box-shadow: -8px 0 28px #35261d06; }
 
 /* The public homepage is a real introduction, not a pre-populated team. */
 .landing-page { background: var(--surface); }

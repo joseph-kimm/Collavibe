@@ -105,8 +105,8 @@ details[open] > summary > .map-chevron { transform: rotate(90deg); }
 .map-session-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 8px; font-size: 1rem; line-height: 1.55; color: var(--ink); }
 .map-open-label { grid-column: 2; color: var(--accent); font-size: .875rem; font-weight: 600; }
 .map-no-session { padding: 14px 0 4px; color: var(--muted); font-size: 1rem; }
-.map-person { --person-ink: #315b4b; --person-soft: #e8efea; border: 0; border-radius: 0; background: transparent; }
-.map-tone-0 { --person-ink: #315b4b; --person-soft: #e8efea; }
+.map-person { --person-ink: var(--accent); --person-soft: var(--accent-soft); border: 0; border-radius: 0; background: transparent; }
+.map-tone-0 { --person-ink: var(--accent); --person-soft: var(--accent-soft); }
 .map-tone-1 { --person-ink: #3f5d6c; --person-soft: #e9eff2; }
 .map-tone-2 { --person-ink: #77563d; --person-soft: #f2ece5; }
 .map-tone-3 { --person-ink: #58623b; --person-soft: #eef0e5; }

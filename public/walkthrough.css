@@ -1,5 +1,5 @@
 /* Shared, quiet player treatment for the product and course homepages. */
-:root { --walkthrough-deep: #35261d; --walkthrough-ink: #70452c; --walkthrough-muted: #695646; --walkthrough-soft: #f8f1e7; --walkthrough-line: #e0d0bf; }
+:root { --walkthrough-deep: var(--ink); --walkthrough-ink: var(--accent); --walkthrough-muted: var(--muted); --walkthrough-soft: var(--surface); --walkthrough-line: var(--line); }
 .walkthrough { --video-green: var(--walkthrough-ink); margin: 0; min-width: 0; scroll-margin-top: 90px; }
 .landing-walkthrough { padding: 72px max(24px, calc((100vw - 1160px) / 2)); background: var(--walkthrough-soft); border-block: 1px solid var(--walkthrough-line); }
 .walkthrough-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 24px; }

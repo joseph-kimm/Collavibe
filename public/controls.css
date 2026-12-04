@@ -1,0 +1,119 @@
+/* Load after page styles. A shared control scale, with native form semantics.
+   See MDN's Customizable select elements: enhanced pickers are progressive;
+   unsupported browsers and touch devices keep their native option chooser. */
+body select:not([multiple]):not([size]),
+body select[size="1"]:not([multiple]) {
+  appearance: none;
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 9px 38px 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background-color: var(--surface-raised);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23695646' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 16px;
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--font-sans);
+  letter-spacing: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+body select:not([multiple]):hover:not(:disabled) { border-color: var(--accent); }
+body select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-color: var(--accent);
+}
+body select:disabled {
+  background-color: var(--surface);
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: .7;
+}
+body select[aria-invalid="true"] { border-color: var(--red); }
+body select option, body select optgroup {
+  font: 400 1rem/1.5 var(--font-sans);
+  color: var(--ink);
+  background: var(--surface-raised);
+}
+body select optgroup { font-weight: 600; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+
+@media (hover: hover) and (pointer: fine) {
+  @supports (appearance: base-select) {
+    body select:not([multiple]):not([size]),
+    body select[size="1"]:not([multiple]) {
+      appearance: base-select;
+      background-image: none;
+      padding-inline-end: 12px;
+      gap: 16px;
+      align-items: center;
+    }
+    body select:not([multiple]):not([size])::picker(select),
+    body select[size="1"]:not([multiple])::picker(select) {
+      appearance: base-select;
+      font: 400 1rem/1.5 var(--font-sans);
+      color: var(--ink);
+      background: var(--surface-raised);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 5px;
+      margin-block: 6px;
+      max-block-size: min(360px, 60dvh);
+      max-inline-size: calc(100vw - 24px);
+      min-inline-size: min(200px, calc(100vw - 24px));
+      overflow: auto;
+      overscroll-behavior: contain;
+      box-shadow: 0 8px 28px rgb(var(--shadow-rgb) / .15);
+    }
+    body select::picker-icon {
+      content: "";
+      flex-shrink: 0;
+      width: 7px;
+      height: 7px;
+      margin: 0 3px 4px auto;
+      border-right: 1.5px solid var(--muted);
+      border-bottom: 1.5px solid var(--muted);
+      transform: rotate(45deg);
+    }
+    body select:open::picker-icon { transform: rotate(225deg); margin-block: 4px 0; }
+    body select:open { border-color: var(--accent); }
+    body select:not([multiple]):not([size]) option,
+    body select[size="1"]:not([multiple]) option {
+      min-height: 42px;
+      padding: 9px 12px;
+      gap: 10px;
+      border-radius: 6px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    body select option:checked { background: var(--accent-soft); color: var(--accent-deep); font-weight: 500; }
+    body select option:hover:not(:disabled) { background: var(--surface); }
+    body select option:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+    body select option:disabled { color: var(--muted); opacity: .6; }
+    body select option::checkmark { color: var(--accent); }
+  }
+}
+/* Search gets its own row when the workspace becomes narrow. Never squeeze
+   select labels into a few pixels beside the search input. */
+@media (max-width: 1100px) {
+  #project-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  #project-tools .search-wrap { grid-column: 1 / -1; min-width: 0; width: 100%; }
+  #project-tools select { width: 100%; max-width: 100%; }
+}
+@media (max-width: 700px) {
+  #project-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #project-tools #sort { grid-column: 1 / -1; }
+}
+@media (forced-colors: active) {
+  body select:not([multiple]):not([size]), body select[size="1"]:not([multiple]) {
+    appearance: auto;
+    background-image: none;
+    border-color: ButtonText;
+  }
+  body select::picker(select) { appearance: auto; }
+}

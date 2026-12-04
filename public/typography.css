@@ -24,9 +24,10 @@
   --text-2xl: 1.5rem;
   font-family: var(--font-sans);
   font-synthesis: none;
+  font-optical-sizing: auto;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
-button, input, select, textarea, summary { font-family: inherit; }
+button, input, select, textarea, summary, option, optgroup { font-family: var(--font-sans); }
 strong, b { font-weight: 600; }
 kbd { font-family: var(--font-sans); }
