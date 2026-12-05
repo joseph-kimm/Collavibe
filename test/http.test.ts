@@ -77,21 +77,14 @@ describe("Streamable HTTP transport", () => {
     expect(html).toContain('id="feature-form"');
   });
 
-  it("allows only the course video provider on the course page, without widening workspace frames", async () => {
-    const courseResponse = await fetch(baseUrl + "/course");
-    expect(courseResponse.headers.get("content-security-policy")).toContain("frame-src https://www.youtube-nocookie.com;");
-    const workspaceResponse = await fetch(baseUrl);
-    expect(workspaceResponse.headers.get("content-security-policy")).toContain("frame-src 'none';");
-    const forumResponse = await fetch(baseUrl + "/course/community");
-    expect(forumResponse.headers.get("content-security-policy")).toContain("frame-src 'none';");
-  });
-
-  it("does not reuse an old course shell based on serverless file timestamps", async () => {
-    const response = await fetch(baseUrl + "/course", { headers: { "If-Modified-Since": "Sat, 20 Oct 2018 01:46:40 GMT", "If-None-Match": 'W/"old-course-version"' } });
-    expect(response.status).toBe(200);
-    expect(response.headers.get("cache-control")).toBe("no-store");
-    expect(response.headers.get("last-modified")).toBeNull();
-    expect(await response.text()).toContain('id="course-learn"');
+  it("redirects legacy course pages and retires private course writes", async () => {
+    for(const route of ["/course","/course/community","/forum","/blog","/examples","/course-kit/course-kit.zip"]){
+      const r=await fetch(baseUrl+route,{redirect:"manual"});
+      expect(r.status).toBe(308);expect(r.headers.get("location")).toBe("https://vibecode101-cyan.vercel.app"+route);
+    }
+    const r=await fetch(baseUrl+"/api/course/teams/test/intake",{method:"PUT",headers:{"content-type":"application/json"},body:"{}"});
+    expect(r.status).toBe(410);expect((await r.json()).courseUrl).toBe("https://vibecode101-cyan.vercel.app");
+    expect((await fetch(baseUrl)).headers.get("content-security-policy")).toContain("frame-src 'none';");
   });
 
   it("initializes independent clients and persists shared state", async () => {
@@ -211,7 +204,7 @@ describe("Streamable HTTP transport", () => {
     expect((await call(`/api/teams/${team}/projects/${project.id}`, "PATCH", { ...patch, archived: false, expectedUpdatedAt: changed.updatedAt })).status).toBe(200);
   });
 
-  it("runs journals, tickets, meetings, private intake and reviewed publication with distinct user roles", async () => {
+  it("runs journals, tickets, meetings and reviewed publication with distinct user roles", async () => {
     const call = (pathname:string,method="GET",body?:unknown,cookie=authCookie,headers={})=>fetch(baseUrl+pathname,{method,headers:{"content-type":"application/json",cookie,...headers},...(body===undefined?{}:{body:JSON.stringify(body)})});
     const dashboard=await (await call("/api/dashboard")).json(),team=dashboard.selectedTeam.id;
     const session=dashboard.sessions[0],project=session.projectId;
@@ -243,10 +236,6 @@ describe("Streamable HTTP transport", () => {
     expect((await call(base+"/tickets","POST",{title:"Cross-origin write"},authCookie,{origin:"https://hostile.example"})).status).toBe(403);
     const meetingResponse=await call(base+"/meetings","POST",{title:"Planning discussion",transcript:"PRIVATE_MEETING_ONLY",consentConfirmed:true});expect(meetingResponse.status).toBe(201);
     const audio=await fetch(baseUrl+base+"/meetings/transcribe/audio",{method:"POST",headers:{cookie:authCookie,"content-type":"audio/wav"},body:new Uint8Array([1,2])});expect(audio.status).toBe(400);
-    const intake=`/api/course/teams/${team}/intake`;
-    expect((await call(intake,"PUT",{interests:"PRIVATE_INTAKE_ONLY",goals:"Learn data modeling",organizerConsent:true},learner)).status).toBe(200);
-    expect((await call(`/api/course/teams/${team}/intakes`,"GET",undefined,learner)).status).toBe(403);
-    expect(JSON.stringify(await (await call(`/api/course/teams/${team}/intakes`)).json())).toContain("PRIVATE_INTAKE_ONLY");
     const peerDashboard=JSON.stringify(await (await call("/api/dashboard","GET",undefined,learner)).json());expect(peerDashboard).not.toContain("PRIVATE_INTAKE_ONLY");expect(peerDashboard).not.toContain("PRIVATE_MEETING_ONLY");
     const fields={title:"Test project process",description:"A reviewed snapshot of our design work.",sessionIds:[session.id]};
     const preview=await (await call(base+"/portfolios/preview","POST",fields)).json();
@@ -256,39 +245,8 @@ describe("Streamable HTTP transport", () => {
     const publicText=JSON.stringify(await publicResponse.json());expect(publicText).not.toContain("PRIVATE_INTAKE_ONLY");expect(publicText).not.toContain("PRIVATE_MEETING_ONLY");expect(publicText).not.toContain(note.payload.text);
     expect((await call(publicPath+"/feedback","POST",{text:"Why did you choose this design?",publicConsent:true},"")).status).toBe(401);
     expect((await call(publicPath+"/feedback","POST",{text:"Why did you choose this design?",publicConsent:true},visitor)).status).toBe(201);
-    const storyPath=`/api/course/teams/${team}/stories`;
-    const story=(await (await call(storyPath,"POST",{title:"Our design process",body:"We tried a small prototype and changed the data model after testing it with a partner."},learner)).json()).story;
-    const storyPreview=await (await call(storyPath+"/"+story.id+"/preview","POST",{},learner)).json();
-    expect((await call(storyPath+"/"+story.id+"/publish","POST",{previewHash:storyPreview.previewHash,expectedVersion:story.version,publicConsent:true},learner)).status).toBe(200);
-    expect(JSON.stringify(await (await call("/api/course/stories","GET",undefined,"")).json())).toContain("Our design process");
     expect((await call(base+"/portfolios/"+published.id+"/revoke","POST",{expectedVersion:published.version})).status).toBe(200);
     expect((await call(publicPath,"GET",undefined,"")).status).toBe(404);
-    expect((await call("/course","GET",undefined,"")).status).toBe(200);
-  });
-
-  it("delivers the course kit and protects private submissions and organizer scheduling over HTTP", async () => {
-    const call=(pathname:string,method="GET",body?:unknown,cookie=authCookie)=>fetch(baseUrl+pathname,{method,headers:{"content-type":"application/json",cookie},...(body===undefined?{}:{body:JSON.stringify(body)})});
-    const dashboard=await (await call("/api/dashboard")).json(),team=dashboard.selectedTeam.id,base=`/api/course/teams/${team}`;
-    const login=await call("/api/auth/login","POST",{email:"course-learner@example.com",password:"course-learner-test-password"},"");
-    const learner=login.headers.get("set-cookie")!.split(";")[0];
-    expect((await call(base+"/schedule","GET",undefined,"")).status).toBe(401);
-    expect((await call(base+"/schedule","PUT",{},learner)).status).toBe(403);
-    const saved=await call(base+"/schedule","PUT",{dates:["2027-02-16","2027-02-23","2027-03-02","2027-03-09","2027-03-16","2027-03-23","2027-03-30","2027-04-06"],startTime:"18:00",timeZone:"America/New_York",location:"Disposable HTTP test room"});expect(saved.status).toBe(200);
-    const calendar=await call(base+"/calendar.ics","GET",undefined,learner);expect(calendar.status).toBe(200);expect(calendar.headers.get("content-type")).toContain("text/calendar");expect((await calendar.text()).match(/BEGIN:VEVENT/g)).toHaveLength(8);
-    const evidence={action:"draft",workSummary:"PRIVATE_COURSE_EVIDENCE: normal and empty input were checked.",reflection:"I changed the label after a peer test.",aiUse:"The agent implemented the interaction; I ran the checks.",checkedCriteria:["user"]};
-    const draft=await call(base+"/assignments/first-build","PUT",evidence,learner);expect(draft.status).toBe(200);const row=(await draft.json()).submission;
-    expect(JSON.stringify(await (await call(base+"/reviews")).json())).not.toContain("PRIVATE_COURSE_EVIDENCE");
-    const submitted=await call(base+"/assignments/first-build","PUT",{...evidence,action:"submit",expectedVersion:row.version},learner);expect(submitted.status).toBe(200);const work=(await submitted.json()).submission;
-    expect(JSON.stringify(await (await call(base+"/reviews")).json())).toContain("PRIVATE_COURSE_EVIDENCE");
-    expect((await call(base+"/reviews","GET",undefined,learner)).status).toBe(403);
-    expect((await call(base+"/reviews/"+work.id,"POST",{expectedVersion:work.version,status:"ready",feedback:"The evidence supports this small interaction."})).status).toBe(200);
-    expect(JSON.stringify(await (await call(base+"/submissions","GET",undefined,learner)).json())).toContain("The evidence supports");
-    expect(JSON.stringify(await (await call("/api/dashboard")).json())).not.toContain("PRIVATE_COURSE_EVIDENCE");
-    const handbook=await call("/api/course/handbook","GET",undefined,"");expect(handbook.status).toBe(200);expect(await handbook.text()).toContain("Combine two APIs in one app");
-    expect((await call("/api/course/assignments/two-api/brief","GET",undefined,"")).status).toBe(200);expect((await call("/api/course/assignments/unknown/brief","GET",undefined,"")).status).toBe(404);
-    const kit=await call("/course-kit/course-kit.zip","GET",undefined,"");expect(kit.status).toBe(200);expect((await kit.arrayBuffer()).byteLength).toBeGreaterThan(10000);
-    const starter=await call("/course-kit/api-starter/","GET",undefined,"");expect(starter.headers.get("content-security-policy")).toContain("https://api.open-meteo.com");
-    const account=await call("/course","GET",undefined,"");expect(account.headers.get("content-security-policy")).not.toContain("https://api.open-meteo.com");
   });
 
   it("returns legacy login links to inline account pages and rejects external destinations", async () => {
@@ -306,15 +264,6 @@ describe("Streamable HTTP transport", () => {
     expect(join.headers.get("location")).toBe("/?setupTeam=1&returnTo=%2Fcourse%2Fcommunity");
   });
 
-  it("serves public community pages and feeds without granting anonymous write access", async()=>{
-    for(const path of ["/forum","/blog","/api/forum","/api/course/stories"]) {
-      expect((await fetch(baseUrl+path)).status).toBe(200);
-    }
-    for(const path of ["/api/forum","/api/forum/post_example/replies"]) {
-      expect((await fetch(baseUrl+path,{method:"POST",headers:{"content-type":"application/json"},body:"{}"})).status).toBe(401);
-    }
-    expect((await fetch(baseUrl+"/api/forum/manage")).status).toBe(401);
-  });
   it("handles malformed input without leaking server details", async () => {
     const malformedCookie = await fetch(`${baseUrl}/api/auth/status`, { headers: { cookie: "collavibe_session=%E0%A4%A" } });
     expect(malformedCookie.status).toBe(200);

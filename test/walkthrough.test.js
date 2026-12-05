@@ -53,7 +53,7 @@ describe('walkthrough navigation', () => {
 });
 
 describe('published walkthrough assets', () => {
- for (const kind of ['product','course']) {
+ for (const kind of ['product']) {
   it(`${kind}: complete, accessible media with ordered chapter and caption timings`, () => {
    const manifest=JSON.parse(read(`public/media/demos/${kind}-v1.json`));
    const html=read(kind==='product'?'public/index.html':'public/course.html');
