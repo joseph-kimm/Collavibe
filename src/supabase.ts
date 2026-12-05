@@ -1,3 +1,4 @@
+import { projectAccess } from "./project-access.js";
 import { displayNameSchema } from "./profile.js";
 import { randomBytes } from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
@@ -131,7 +132,9 @@ function cloudTeamSummary(team: any, memberCount = 0, projectCount = 0) {
 export async function cloudDashboard(user: CloudUser, requestedTeamId?: string) {
   const memberRows = await admin().from("team_members").select("team_id").eq("user_id", user.id);
   fail(memberRows.error);
-  const teamIds = (memberRows.data || []).map((row) => row.team_id);
+  const guestRows = await admin().from("project_members").select("team_id,project_id").eq("user_id", user.id); fail(guestRows.error);
+  const fullIds = new Set((memberRows.data || []).map(row=>row.team_id));
+  const teamIds = [...new Set([...fullIds,...(guestRows.data||[]).map(row=>row.team_id)])];
   if (!teamIds.length) return { user, teams: [], selectedTeam: undefined, projects: [], features: [], sessions: [], deploymentMode: "cloud" as const };
   const [teamsResult, linksResult, allMembers] = await Promise.all([
     admin().from("teams").select("*").in("id", teamIds).order("created_at"),
@@ -139,13 +142,13 @@ export async function cloudDashboard(user: CloudUser, requestedTeamId?: string) 
     admin().from("team_members").select("team_id").in("team_id", teamIds),
   ]);
   fail(teamsResult.error); fail(linksResult.error); fail(allMembers.error);
-  const teams = (teamsResult.data || []).map((team) => cloudTeamSummary(
-    team,
-    (allMembers.data || []).filter((row) => row.team_id === team.id).length,
-    (linksResult.data || []).filter((row) => row.team_id === team.id).length,
-  ));
-  const selectedTeam = teams.find((team) => team.id === requestedTeamId) || teams[0];
-  const projectIds = (linksResult.data || []).filter((row) => row.team_id === selectedTeam.id).map((row) => row.project_id);
+  const teams = (teamsResult.data || []).map(team => {
+    const full=fullIds.has(team.id);
+    return {...cloudTeamSummary({...team,join_code:full?team.join_code:undefined}, full?(allMembers.data||[]).filter(r=>r.team_id===team.id).length:0,
+      full?(linksResult.data||[]).filter(r=>r.team_id===team.id).length:(guestRows.data||[]).filter(r=>r.team_id===team.id).length), access:full?"team":"project"};
+  });
+  const selectedTeam = teams.find(team=>team.id===requestedTeamId)||teams[0];
+  const projectIds = (await projectAccess(user.id,selectedTeam.id)).projectIds;
   if (!projectIds.length) return { user, teams, selectedTeam, projects: [], features: [], sessions: [], deploymentMode: "cloud" as const };
   const [projectsResult, featuresResult, sessionsResult] = await Promise.all([
     admin().from("projects").select("*").in("id", projectIds),

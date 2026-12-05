@@ -1,3 +1,4 @@
+import { previewProjectInvite, projectSharing, projectPeople, createProjectInvite, joinProject, revokeProjectInvite, removeProjectGuest } from "../src/project-access.js";
 import { profilePatchSchema } from "../src/profile.js";
 import { safeReturnTo } from "../public/auth-return.js";
 import path from "node:path";
@@ -207,6 +208,33 @@ app.post("/api/teams/join", requireUser, requestLimit("join-team", 30, 900), api
     ? await cloudJoinTeam({ userId: req.collavibeUser!.id, joinCode: String(req.body?.joinCode || "") })
     : await joinTeam({ userId: req.collavibeUser!.id, joinCode: String(req.body?.joinCode || "") });
   res.json({ team });
+}));
+
+// Project invitations never create team membership. Auth/CSRF middleware above applies.
+app.post("/api/projects/invitation",requireUser,requestLimit("preview-project-invite",60,900),api(async(req,res)=>{
+ if(!isSupabaseConfigured())throw new WorkspaceError("Project invitations require the hosted workspace.",400);
+ res.json(await previewProjectInvite(req.collavibeUser!.id,String(req.body?.token||"")));
+}));
+app.post("/api/projects/join", requireUser, requestLimit("join-project",30,900), api(async(req,res)=>{
+ if(!isSupabaseConfigured())throw new WorkspaceError("Project invitations require the hosted workspace.",400);
+ res.json(await joinProject(req.collavibeUser!.id,String(req.body?.token||"")));
+}));
+app.get("/api/teams/:teamId/projects/:projectId/people",requireUser,api(async(req,res)=>{
+ const user=req.collavibeUser!,teamId=String(req.params.teamId),projectId=String(req.params.projectId);
+ if(!isSupabaseConfigured()){const dashboard=await getDashboard(user.id,teamId);if(!dashboard.projects.some(p=>p.id===projectId))throw new WorkspaceError("Project not found.",404);}
+ res.json({members:isSupabaseConfigured()?await projectPeople(user.id,teamId,projectId):await listTeamMembers(user.id,teamId)});
+}));
+app.get("/api/teams/:teamId/projects/:projectId/sharing",requireUser,api(async(req,res)=>{
+ res.json(await projectSharing(req.collavibeUser!.id,String(req.params.teamId),String(req.params.projectId)));
+}));
+app.post("/api/teams/:teamId/projects/:projectId/invites",requireUser,requestLimit("project-invite",30,3600),api(async(req,res)=>{
+ res.status(201).json(await createProjectInvite(req.collavibeUser!.id,String(req.params.teamId),String(req.params.projectId)));
+}));
+app.delete("/api/teams/:teamId/projects/:projectId/invites/:inviteId",requireUser,api(async(req,res)=>{
+ await revokeProjectInvite(req.collavibeUser!.id,String(req.params.teamId),String(req.params.projectId),String(req.params.inviteId));res.json({ok:true});
+}));
+app.delete("/api/teams/:teamId/projects/:projectId/guests/:userId",requireUser,api(async(req,res)=>{
+ await removeProjectGuest(req.collavibeUser!.id,String(req.params.teamId),String(req.params.projectId),String(req.params.userId));res.json({ok:true});
 }));
 
 app.post("/api/teams/:teamId/projects", requireUser, api(async (req, res) => {

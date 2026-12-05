@@ -7,6 +7,7 @@ import type { CollaborationSession, GitSnapshot, GitCommit } from "../src/types.
 const { db, member } = vi.hoisted(() => ({ db: { from: vi.fn(), rpc: vi.fn() }, member: vi.fn() }));
 vi.mock("../src/supabase.js", () => ({ getSupabaseAdmin: () => db, throwSupabaseError: (error: any) => { if (error) throw new Error(error.message); } }));
 vi.mock("../src/cloud-workspace.js", () => ({ cloudRequireMember: member }));
+vi.mock("../src/project-access.js", () => ({ projectAccess: member, requireProjectAccess: member }));
 const base = "a".repeat(40), head = "b".repeat(40), old = "c".repeat(40), merge = "d".repeat(40);
 const commit = (hash: string, author = "Shani"): GitCommit => ({ hash, shortHash: hash.slice(0,7), author, authoredAt: "2026-11-16T12:00:00Z", subject: "A recorded change" });
 const snapshot = (hash: string, recentCommits: GitCommit[] = []): GitSnapshot => ({ root: "https://github.com/example/test", branch: "main", head: hash, dirty: false, workingFiles: [], branches: [], recentCommits, trackedFiles: [], capturedAt: "2026-11-16T12:00:00Z" });

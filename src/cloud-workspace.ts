@@ -1,3 +1,4 @@
+import { requireProjectAccess, projectAccess } from "./project-access.js";
 import { randomBytes } from "node:crypto";
 import { getSupabaseAdmin, throwSupabaseError } from "./supabase.js";
 import { applyFeatureAction, editFeature, makeFeature, makeProject, nextRevision, repositoryKey, WorkspaceError, type FeatureAction, type FeatureFields, projectPatchSchema } from "./workspace-model.js";
@@ -17,12 +18,7 @@ export async function cloudRequireMember(userId: string, teamId: string, owner =
   return team.data;
 }
 
-async function requireProject(userId: string, teamId: string, projectId: string) {
-  await cloudRequireMember(userId, teamId);
-  const link = await db().from("team_projects").select("project_id").eq("team_id", teamId).eq("project_id", projectId).maybeSingle();
-  check(link.error);
-  if (!link.data) throw new WorkspaceError("Project not found in this team.", 404);
-}
+const requireProject = requireProjectAccess;
 
 export async function cloudMembers(userId: string, teamId: string) {
   await cloudRequireMember(userId, teamId);
@@ -61,6 +57,7 @@ export async function cloudRemoveMember(userId: string, teamId: string, targetId
   if (team.owner_user_id === targetId) throw new Error("The team owner cannot leave or be removed.");
   // Rotate before removing access so the old MCP capability cannot be retained.
   const code = await rotateCode(teamId);
+  check((await db().from("project_members").delete().eq("team_id", teamId).eq("user_id", targetId)).error);
   const result = await db().from("team_members").delete().eq("team_id", teamId).eq("user_id", targetId);
   check(result.error);
   check((await db().from("agent_connections").update({ revoked_at: new Date().toISOString() }).eq("team_id", teamId).eq("user_id", targetId)).error);
@@ -134,7 +131,7 @@ export async function cloudFeatureAction(user: { id: string; name: string }, tea
     const row = await db().from("features").select("project_id,payload").eq("id", featureId).maybeSingle(); check(row.error);
     if (!row.data) throw new WorkspaceError("Feature not found.", 404);
     await requireProject(user.id, teamId, row.data.project_id);
-    const team = await cloudRequireMember(user.id, teamId);
+    const team = await projectAccess(user.id, teamId);
     const current = row.data.payload as Feature;
     const feature = applyFeatureAction(current, input, { ...user, owner: team.owner_user_id === user.id }, false);
     try { await saveWorkspace(user.id, teamId, current.projectId, "feature", feature, current.updatedAt); return feature; }

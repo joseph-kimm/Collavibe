@@ -5,7 +5,7 @@ import type { OAuthClientInformationFull, OAuthTokenRevocationRequest, OAuthToke
 import type { AuthInfo } from "@modelcontextprotocol/sdk/server/auth/types.js";
 import type { Response } from "express";
 import { getSupabaseAdmin, throwSupabaseError } from "../src/supabase.js";
-import { cloudRequireMember } from "../src/cloud-workspace.js";
+import { projectAccess } from "../src/project-access.js";
 import { newSecret, secretHash, verifyAgentKey } from "../src/agent-access.js";
 import { WorkspaceError } from "../src/workspace-model.js";
 import { serviceOrigin } from "../src/service-url.js";
@@ -52,7 +52,7 @@ export async function authorizationRequest(id: string, browserSecret: string | u
 
 export async function approveAuthorization(userId: string, requestId: string, browserSecret: string | undefined, teamId: string, allow: boolean) {
   const request = await authorizationRequest(requestId, browserSecret);
-  if (allow) await cloudRequireMember(userId, teamId);
+  if (allow) await projectAccess(userId, teamId);
   const consumed = await db().from("oauth_requests").update({ consumed_at: new Date().toISOString() }).eq("id", requestId).is("consumed_at", null).gt("expires_at", new Date().toISOString()).select("id");
   check(consumed.error);
   if (!consumed.data?.length) throw new WorkspaceError("This request was already used. Start again from your agent.", 409);
@@ -119,7 +119,7 @@ export class CollavibeOAuthProvider implements OAuthServerProvider {
       const challenge = Buffer.from(secretHash(verifier), "hex").toString("base64url");
       if (challenge.length !== grant.codeChallenge.length || !timingSafeEqual(Buffer.from(challenge), Buffer.from(grant.codeChallenge))) throw new InvalidGrantError("PKCE verifier does not match.");
     }
-    await cloudRequireMember(grant.userId, grant.teamId);
+    await projectAccess(grant.userId, grant.teamId);
     const consumed = await db().rpc("consume_oauth_code", { request_hash: secretHash(code) });
     check(consumed.error);
     if (!consumed.data) throw new InvalidGrantError("This authorization code has already been used.");
@@ -134,7 +134,7 @@ export class CollavibeOAuthProvider implements OAuthServerProvider {
     check(found.error);
     const row = found.data;
     if (!row || row.resource !== resourceUrl() || row.revoked_at || !row.refresh_expires_at || new Date(row.refresh_expires_at).getTime() <= Date.now()) throw new InvalidGrantError("Connection expired or was revoked. Reconnect from your agent.");
-    await cloudRequireMember(row.user_id, row.team_id);
+    await projectAccess(row.user_id, row.team_id);
     const access = newSecret(), refresh = newSecret("cvr_");
     const changed = await db().from("agent_connections").update({ token_hash: secretHash(access), token_prefix: access.slice(0, 9), refresh_hash: secretHash(refresh), expires_at: new Date(Date.now() + 3600000).toISOString() }).eq("id", row.id).eq("refresh_hash", secretHash(token)).is("revoked_at", null).select("id");
     check(changed.error);

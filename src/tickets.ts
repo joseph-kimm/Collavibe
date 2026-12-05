@@ -18,7 +18,7 @@ export const ticketChange = z.object({ action: z.enum(["update", "approve", "rej
 async function checkLinks(actor: Actor, teamId: string, projectId: string, input: TicketFields) {
   const scope = await collaborationScope(actor, teamId, projectId);
   if (scope.project?.archivedAt) throw new WorkspaceError("Restore this project before changing tickets.", 409);
-  if (input.assigneeId && !(await collaborationMembers(actor, teamId)).some(member => member.userId === input.assigneeId)) throw new WorkspaceError("Choose an assignee who belongs to this team.", 400);
+  if (input.assigneeId && !(await collaborationMembers(actor, teamId, projectId)).some(member => member.userId === input.assigneeId)) throw new WorkspaceError("Choose an assignee who has access to this project.", 400);
   if (input.featureId && !scope.features.some(feature => feature.id === input.featureId && feature.projectId === projectId && !feature.archivedAt)) throw new WorkspaceError("Linked feature not found in this project.", 404);
   if (input.sessionId && !scope.sessions.some(session => session.id === input.sessionId && session.projectId === projectId)) throw new WorkspaceError("Linked session not found in this project.", 404);
   if (input.sourceKind === "session" && !scope.sessions.some(session => session.id === input.sourceId && session.projectId === projectId)) throw new WorkspaceError("Source session not found in this project.", 404);

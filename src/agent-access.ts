@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
 import { getSupabaseAdmin, throwSupabaseError } from "./supabase.js";
-import { cloudRequireMember } from "./cloud-workspace.js";
+import { projectAccess } from "./project-access.js";
 import { WorkspaceError } from "./workspace-model.js";
 import { serviceOrigin } from "./service-url.js";
 
@@ -11,7 +11,7 @@ export const newSecret = (prefix = "cv_") => prefix + randomBytes(32).toString("
 const columns = "id,team_id,user_id,label,token_prefix,expires_at,refresh_expires_at,created_at,last_used_at,revoked_at,client_id";
 
 export async function createAgentKey(userId: string, teamId: string, input: { label: string; days?: number }) {
-  await cloudRequireMember(userId, teamId);
+  await projectAccess(userId, teamId);
   const fields = z.object({ label: z.string().trim().min(2).max(120), days: z.number().int().min(1).max(90).default(30) }).parse(input);
   const count = await getSupabaseAdmin().from("agent_connections").select("id", { count: "exact", head: true }).eq("team_id", teamId).eq("user_id", userId).is("revoked_at", null).gt("expires_at", new Date().toISOString());
   throwSupabaseError(count.error);
@@ -23,14 +23,14 @@ export async function createAgentKey(userId: string, teamId: string, input: { la
 }
 
 export async function listAgentConnections(userId: string, teamId: string) {
-  await cloudRequireMember(userId, teamId);
+  await projectAccess(userId, teamId);
   const result = await getSupabaseAdmin().from("agent_connections").select(columns).eq("user_id", userId).eq("team_id", teamId).order("created_at", { ascending: false });
   throwSupabaseError(result.error);
   return result.data || [];
 }
 
 export async function revokeAgentConnection(userId: string, teamId: string, id: string) {
-  await cloudRequireMember(userId, teamId);
+  await projectAccess(userId, teamId);
   const result = await getSupabaseAdmin().from("agent_connections").update({ revoked_at: new Date().toISOString() }).eq("id", id).eq("user_id", userId).eq("team_id", teamId).select("id");
   throwSupabaseError(result.error);
   if (!result.data?.length) throw new WorkspaceError("Connection not found.", 404);
@@ -42,7 +42,7 @@ export async function verifyAgentKey(token: string): Promise<AgentIdentity> {
   throwSupabaseError(result.error);
   const record = result.data;
   if (!record || record.resource !== serviceOrigin() + "/mcp" || record.revoked_at || new Date(record.expires_at).getTime() <= Date.now()) throw new WorkspaceError("This agent connection expired or was revoked. Reconnect in Collavibe.", 401);
-  await cloudRequireMember(record.user_id, record.team_id);
+  await projectAccess(record.user_id, record.team_id);
   const profile = await getSupabaseAdmin().from("profiles").select("name").eq("id", record.user_id).single();
   throwSupabaseError(profile.error);
   if (!record.last_used_at || Date.now() - new Date(record.last_used_at).getTime() > 60000) {

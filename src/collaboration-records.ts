@@ -1,3 +1,4 @@
+import { projectPeople, projectAccess } from "./project-access.js";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { getDashboard, listTeamMembers, mutate, readState } from "./store.js";
@@ -15,6 +16,7 @@ export interface CollaborationRecord {
 }
 
 export async function collaborationScope(actor: Actor, teamId: string, projectId?: string) {
+  if (isSupabaseConfigured() && !projectId && !(await projectAccess(actor.id,teamId)).full) throw new WorkspaceError("Team membership is required for this area.",403);
   const dashboard = isSupabaseConfigured()
     ? await cloudDashboard({ ...actor, email: actor.email || "", createdAt: actor.createdAt || new Date().toISOString() }, teamId)
     : await getDashboard(actor.id, teamId);
@@ -24,7 +26,8 @@ export async function collaborationScope(actor: Actor, teamId: string, projectId
   return { ...dashboard, project, owner: dashboard.selectedTeam.ownerUserId === actor.id };
 }
 
-export async function collaborationMembers(actor: Actor, teamId: string) {
+export async function collaborationMembers(actor: Actor, teamId: string, projectId?:string) {
+  if(isSupabaseConfigured()&&projectId)return projectPeople(actor.id,teamId,projectId);
   return isSupabaseConfigured() ? cloudMembers(actor.id, teamId) : listTeamMembers(actor.id, teamId);
 }
 

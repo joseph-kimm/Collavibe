@@ -1,3 +1,4 @@
+import { projectAccess, requireProjectAccess } from "./project-access.js";
 import { hostedDelta, amendHandoff, type CommitRange, type HandoffAmendment } from "./hosted-evidence.js";
 import { randomUUID } from "node:crypto";
 import { getSupabaseAdmin, throwSupabaseError } from "./supabase.js";
@@ -19,7 +20,7 @@ function safeRepositoryKey(value: string) {
   return repositoryKey(key);
 }
 async function resolveTeam(actor: AgentIdentity) {
-  const team = await cloudRequireMember(actor.userId, actor.teamId);
+  const team = await projectAccess(actor.userId, actor.teamId);
   return { id: team.id as string, name: team.name as string };
 }
 async function commitWork(actor: AgentIdentity, project: Project, session: CollaborationSession, feature?: Feature, expectedSession: CollaborationSession | null = null, expectedFeature: string | null = null, expectedProject: string | null = null) {
@@ -32,20 +33,12 @@ async function commitWork(actor: AgentIdentity, project: Project, session: Colla
   throwSupabaseError(result.error);
 }
 async function teamProject(actor: AgentIdentity, key: string) {
-  const links = await getSupabaseAdmin().from("team_projects").select("project_id").eq("team_id", actor.teamId);
-  throwSupabaseError(links.error);
-  const ids = (links.data || []).map((link) => link.project_id);
+  const ids = (await projectAccess(actor.userId,actor.teamId)).projectIds;
   if (!ids.length) return undefined;
   const rows = await getSupabaseAdmin().from("projects").select("*").in("id", ids);
   throwSupabaseError(rows.error);
   const found = rows.data?.find((row) => { try { return safeRepositoryKey(row.root) === key; } catch { return false; } });
   return found ? projectFromRow(found) : undefined;
-}
-
-async function requireTeamProject(teamId: string, projectId: string) {
-  const result = await getSupabaseAdmin().from("team_projects").select("project_id").eq("team_id", teamId).eq("project_id", projectId).maybeSingle();
-  throwSupabaseError(result.error);
-  if (!result.data) throw new Error("That session does not belong to this team.");
 }
 
 function buildWorkOptions(project: Project, features: Feature[], participant: string): WorkOption[] {
@@ -75,9 +68,7 @@ function projectFromRow(row: any): Project {
 
 export async function getHostedTeamContext(input: { actor: AgentIdentity; projectKey?: string }) {
   const team = await resolveTeam(input.actor);
-  const links = await getSupabaseAdmin().from("team_projects").select("project_id").eq("team_id", team.id);
-  throwSupabaseError(links.error);
-  let projectIds = (links.data || []).map((row) => row.project_id as string);
+  let projectIds = (await projectAccess(input.actor.userId,team.id)).projectIds;
   if (input.projectKey) {
     const candidates = projectIds.length ? await getSupabaseAdmin().from("projects").select("id,root").in("id", projectIds) : { data: [], error: null };
     throwSupabaseError(candidates.error);
@@ -104,6 +95,7 @@ export async function startHostedSession(input: { actor: AgentIdentity; intent?:
   const team = await resolveTeam(input.actor);
   const key = safeRepositoryKey(input.project.key);
   const existing = await teamProject(input.actor, key);
+  if (!existing) await cloudRequireMember(input.actor.userId, team.id);
   if (existing?.archivedAt) throw new WorkspaceError("Restore this project on the website before starting work.", 409);
   const initial = makeProject({ name: input.project.name, repositoryUrl: key }, team.id);
   const id = existing?.id || initial.id;
@@ -144,7 +136,7 @@ async function hostedSession(actor: AgentIdentity, sessionId: string) {
   throwSupabaseError(row.error);
   if (!row.data) throw new Error(`Unknown collaboration session: ${sessionId}`);
   const session = row.data.payload as CollaborationSession;
-  await requireTeamProject(team.id, session.projectId);
+  await requireProjectAccess(actor.userId,team.id,session.projectId);
   if (session.userId !== actor.userId) throw new WorkspaceError("This session belongs to another teammate. Start your own session.", 403);
   return { team, session };
 }
