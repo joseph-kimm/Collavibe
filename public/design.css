@@ -30,12 +30,12 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .tag { border-radius: 5px; }
 .form input, .form select, .form textarea { border-radius: 7px; }
 .sidebar > select, .toolbar select { border-color: var(--line-strong); }
-dialog { border-color: var(--line); border-radius: 12px; box-shadow: 0 20px 80px #35261d26; }
-dialog::backdrop { background: #35261d66; backdrop-filter: blur(3px); }
-.detail-pane { box-shadow: -8px 0 28px #35261d06; }
+dialog { border-color: var(--line); border-radius: 12px; box-shadow: 0 20px 80px rgb(var(--shadow-rgb) / 0.149); }
+dialog::backdrop { background: rgb(var(--shadow-rgb) / 0.4); backdrop-filter: blur(3px); }
+.detail-pane { box-shadow: -8px 0 28px rgb(var(--shadow-rgb) / 0.024); }
 
 /* The public homepage is a real introduction, not a pre-populated team. */
-.landing-page { background: var(--surface); }
+.landing-page { background: var(--bg); }
 .skip-link { position: absolute; top: 12px; left: 12px; transform: translateY(-150%); background: white; padding: 12px; z-index: 100; }
 .skip-link:focus { transform: none; }
 .landing-header { min-height: 96px; padding: 24px max(6vw,24px); display: flex; justify-content: space-between; align-items: center; gap: 20px; }
@@ -44,7 +44,7 @@ dialog::backdrop { background: #35261d66; backdrop-filter: blur(3px); }
 .landing-header nav > a { font-size: 15px; text-decoration: none; text-underline-offset: 6px; }
 .landing-header nav > a:hover { text-decoration: underline; }
 .landing-header .button { background: transparent; border-color: var(--line); }
-.landing-hero { width: 100%; padding: 46px max(6vw,24px) 72px; border-bottom: 1px solid var(--line); }
+.landing-hero { background: var(--sidebar); width: 100%; padding: 46px max(6vw,24px) 72px; border-bottom: 1px solid var(--line); }
 .hero-inner { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 6vw; align-items: center; }
 .hero-copy .overline { letter-spacing: .015em; font-weight: 500; margin-bottom: 15px; }
 .hero-copy h1 { font-family: var(--display); font-size: clamp(56px,6.6vw,96px); font-weight: 600; line-height: 1.06; letter-spacing: -.055em; margin-left: -3px; }
@@ -217,3 +217,5 @@ dialog::backdrop { background: #35261d66; backdrop-filter: blur(3px); }
  .workspace .view-tabs button { font-size:var(--text-sm); }
  .public-header > .brand { width:100%; }
 }
+
+.nav-button[aria-current=page] > .ui-icon, .nav-button[aria-current=page] > [data-icon] { color:var(--accent); }

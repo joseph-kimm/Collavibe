@@ -1,6 +1,6 @@
 /* Semantic node shapes: a hub, people branches, feature cards, and dated records.
    All type inherits the shared Inter workspace scale. */
-.tree-node[class*="graph-"] { padding:16px; border:1px solid var(--line); border-radius:12px; box-shadow:0 4px 12px #35261d08; }
+.tree-node[class*="graph-"] { padding:16px; border:1px solid var(--line); border-radius:12px; box-shadow:0 4px 12px rgb(var(--shadow-rgb) / 0.031); }
 .tree-node button { font:inherit; }
 .graph-title { display:block; padding:0; color:inherit; border:0; background:transparent; text-align:left; min-width:0; }
 .graph-title strong { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:16px; line-height:1.4; font-weight:600; letter-spacing:-.02em; overflow-wrap:anywhere; }
@@ -11,13 +11,13 @@
 .graph-focus svg { width:16px; height:16px; }
 .graph-focus:hover { background:var(--accent-soft); color:var(--action-hover); }
 .graph-avatar { display:grid; place-items:center; flex-shrink:0; width:36px; height:36px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-size:14px; font-weight:600; }
-.tree-node.graph-project { background:var(--accent-deep); color:var(--on-accent); border-color:var(--accent-deep); padding:18px 22px; box-shadow:0 5px 18px #35261d15; }
+.tree-node.graph-project { background:var(--accent-deep); color:var(--on-accent); border-color:var(--accent-deep); padding:18px 22px; box-shadow:0 5px 18px rgb(var(--shadow-rgb) / 0.082); }
 .graph-hub-mark { display:flex; gap:8px; align-items:center; margin-bottom:8px; font-size:14px; color:var(--on-accent-muted); }
 .graph-hub-mark svg { width:18px; height:18px; }
 .graph-project .graph-title strong { font-size:21px; line-height:1.3; -webkit-line-clamp:1; }
 .graph-project p { color:var(--on-accent-muted); font-size:14px; margin:6px 0 0; }
 .graph-hub-stats { border-top:1px solid #ffffff26; color:var(--on-accent-muted); margin-top:auto; padding-top:8px; font-size:14px; }
-.tree-node.graph-person { border-radius:16px; padding:13px 15px; background:var(--surface); box-shadow:none; }
+.tree-node.graph-person { border-radius:16px; padding:13px 15px; background:var(--accent-soft); border-color:var(--accent-line); box-shadow:none; }
 .graph-person-row { display:flex; gap:10px; align-items:center; min-width:0; }
 .graph-person-row > div { min-width:0; flex:1; }
 .graph-person .graph-title strong { -webkit-line-clamp:1; }
@@ -37,7 +37,7 @@
 .graph-actions button:hover,.graph-session-footer button:hover { background:var(--accent-soft); color:var(--action-hover); border-radius:5px; }
 .graph-actions button > span { font-size:18px; margin-left:5px; }
 .graph-no-sessions { font-size:14px; color:var(--muted); }
-.tree-node.graph-session { background:var(--surface-raised); border-radius:4px 12px 12px 4px; border-left:3px solid var(--accent-muted); }
+.tree-node.graph-session { background:var(--info-soft); border-radius:4px 12px 12px 4px; border-left:3px solid var(--info); }
 .graph-session-date { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:14px; }
 .graph-session-date svg { width:16px; height:16px; }
 .graph-session-title { flex:1; overflow:hidden; }
@@ -52,3 +52,10 @@
 .graph-project button:focus-visible { outline-color:var(--on-accent-muted); }
 
 @media(prefers-reduced-motion:no-preference) { .tree-edges path { transition:stroke .15s; } }
+
+/* Status retains its written label; color adds a second way to scan the tree. */
+.graph-status { padding:3px 7px; border-radius:5px; background:var(--surface); }
+.graph-status:has(.active) { color:var(--info); background:var(--info-soft); }
+.graph-status:has(.review) { color:var(--amber); background:var(--warning-soft); }
+.graph-status:has(.done) { color:var(--green); background:var(--success-soft); }
+.graph-status:has(.blocked) { color:var(--red); background:var(--danger-soft); }
