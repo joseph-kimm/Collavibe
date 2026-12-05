@@ -11,7 +11,7 @@ export async function mountTickets(host, context) {
   host.innerHTML = '<div class="collaboration-page" role="status">Loading tickets…</div>';
   const name = id => members.find(member => member.userId === id)?.name || "Unassigned";
   async function load() {
-    const [result, team] = await Promise.all([api(endpoint), api(`/api/teams/${encodeURIComponent(teamId)}/members`)]);
+    const [result, team] = await Promise.all([api(endpoint), api(`/api/teams/${encodeURIComponent(teamId)}/projects/${encodeURIComponent(projectId)}/people`)]);
     if (!current()) return;
     tickets = result.tickets; members = team.members; render();
   }

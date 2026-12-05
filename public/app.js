@@ -1,3 +1,4 @@
+import { mountProjectSharing } from "./project-sharing.js";
 import { writeWorkspaceUrl } from "./workspace-history.js";
 import { renderSessionEvidence } from "./session-evidence.js";
 import { featureBrief } from "./feature-brief.js";
@@ -54,6 +55,8 @@ let connections = [];
 let authorizationId = new URLSearchParams(location.search).get("authorize") || "";
 let setupCourseTeam = new URLSearchParams(location.search).get("setupTeam") === "1";
 const requestedReturnPath = safeReturnTo(new URLSearchParams(location.search).get("returnTo"));
+let projectInvitation = new URLSearchParams(location.search).get("projectInvite") || "";
+let memberScope = "";
 let invitation = new URLSearchParams(location.search).get("join") || "";
 ({ teamId, projectId, view, selection } = readWorkspaceRoute(location.hash, { teamId, projectId }));
 
@@ -81,7 +84,8 @@ function showGate(which) {
   $("team-gate").hidden = which !== "team";
   $("workspace").hidden = which !== "workspace";
   $("consent-gate").hidden = which !== "consent";
-  if (which === "auth" && (requestedReturnPath || authorizationId || invitation || location.hash === "#account" || location.hash.includes("team="))) {
+  $("project-invite-gate").hidden = which !== "project-invite";
+  if (which === "auth" && (requestedReturnPath || authorizationId || invitation || projectInvitation || location.hash === "#account" || location.hash.includes("team="))) {
     $("account").scrollIntoView({ block: "start" });
     $("auth-form").elements.email.focus({ preventScroll: true });
   }
@@ -139,11 +143,18 @@ async function load({ quiet = false } = {}) {
       if (sequence !== requestSequence || demo) return;
       watchSession(auth.authenticated);
       if (!auth.authenticated) { showGate("auth"); return; }
-      if (requestedReturnPath && !authorizationId && !invitation && !setupCourseTeam) { location.assign(requestedReturnPath); return; }
+      if (requestedReturnPath && !authorizationId && !invitation && !projectInvitation && !setupCourseTeam) { location.assign(requestedReturnPath); return; }
     }
     const next = await api("/api/dashboard" + (teamId ? "?teamId=" + encodeURIComponent(teamId) : ""));
     if (sequence !== requestSequence || demo) return;
     data = next;
+    if (projectInvitation) {
+      $("project-invite-account").textContent = "Joining as " + data.user.name + " (" + data.user.email + ")"; showGate("project-invite");
+      const form=$("project-invite-form"),button=form.querySelector('[type="submit"]');button.disabled=true;
+      try { const preview=await api("/api/projects/invitation",{method:"POST",body:JSON.stringify({token:projectInvitation})});$("project-invite-title").textContent="Join "+preview.projectName;form.querySelector(".form-error").textContent="";button.disabled=false; }
+      catch(error){form.querySelector(".form-error").textContent=error.message;}
+      return;
+    }
     if (!data.teams.length || invitation || setupCourseTeam) {
       $("back-workspace").hidden = !data.teams.length;
       $("back-workspace").textContent = requestedReturnPath ? "Return to course" : "Back to workspace";
@@ -165,7 +176,7 @@ async function load({ quiet = false } = {}) {
     $("connection-label").textContent = "Workspace updated " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
     const nextFingerprint = JSON.stringify(data);
     if (nextFingerprint !== fingerprint || !quiet) { fingerprint = nextFingerprint; render(); }
-    if (view === "team" || !members.length) await loadMembers();
+    if (view === "team" || memberScope !== teamId + ":" + projectId) await loadMembers();
   } catch (error) {
     if (sequence !== requestSequence || demo) return;
     if (error.status === 401) {
@@ -181,10 +192,12 @@ async function load({ quiet = false } = {}) {
 }
 async function loadMembers() {
   if (demo) { members = data.members; return; }
-  const expectedTeam = teamId;
+  const expectedTeam = teamId, expectedProject = projectId;
   try {
-    const result = await api("/api/teams/" + teamId + "/members");
-    if (expectedTeam !== teamId || demo) return;
+    const scoped = data.deploymentMode === "cloud" && view !== "team" && projectId;
+    const result = await api("/api/teams/" + teamId + (scoped ? "/projects/" + projectId + "/people" : "/members"));
+    if (expectedTeam !== teamId || expectedProject !== projectId || demo) return;
+    memberScope = teamId + ":" + projectId;
     members = result.members; memberError = "";
     $("member-names").innerHTML = members.map((item) => `<option value="${e(item.name)}"></option>`).join("");
     if (view === "team") renderTeam();
@@ -205,6 +218,12 @@ function updateHash(push = false) {
 }
 function render() {
   const project = currentProject();
+  const guest = data.selectedTeam?.access === "project";
+  if (guest && view === "team") view = "map";
+  document.querySelector('[data-view="team"]').hidden = guest;
+  $("sidebar-add-project").hidden = guest;
+  $("team-access-hint").textContent = guest ? "Projects shared with you" : "Team members share all projects";
+  $("project-sharing").hidden = !project || data.deploymentMode !== "cloud" || demo || view === "team";
   if (!["work", "map"].includes(view) && ["priority", "due"].includes($("sort").value)) $("sort").value = "updated";
   $("team-name").textContent = data.selectedTeam?.name || "Team";
   $("team-select").innerHTML = data.teams.map((item) => `<option value="${e(item.id)}" ${item.id === teamId ? "selected" : ""}>${e(item.name)}</option>`).join("");
@@ -246,6 +265,8 @@ function render() {
   $("project-filters").classList.toggle("collapsible", mapFilters);
   $("team-content").hidden = view !== "team";
   document.querySelectorAll("[data-view]").forEach((button) => { if (button.dataset.view === view) button.setAttribute("aria-current", "page"); else button.removeAttribute("aria-current"); });
+  const tabs=document.querySelector(".view-tabs"),activeTab=tabs.querySelector('[aria-current="page"]');
+  if(activeTab && tabs.scrollWidth>tabs.clientWidth){const a=activeTab.getBoundingClientRect(),b=tabs.getBoundingClientRect();if(a.left<b.left)tabs.scrollLeft-=b.left-a.left;if(a.right>b.right)tabs.scrollLeft+=a.right-b.right;}
   $("view-title").textContent = project ? ({ map: "Project map", work: "Work", sessions: "Sessions", repository: "Branches & files", tickets: "Tickets", meetings: "Meetings", portfolio: "Portfolio" })[view] || "Work" : "Projects";
   $("project-description").textContent = view === "map" && project ? "See who is building what, and where the next person can pick up." : view === "sessions" ? "What changed, what was decided, and where to continue." : view === "repository" ? "The latest repository snapshot shared by your coding agent." : project ? "Features and tasks for " + project.name + "." : "Add a repository to start planning with your team.";
   $("work-count").textContent = currentFeatures().filter((item) => !item.archivedAt).length;
@@ -482,6 +503,7 @@ function renderTeam() {
   $("team-content").innerHTML = `<h1>Team & invitations</h1><p>Manage who works in ${e(team.name)}.</p><section class="team-section"><h2>Team name</h2><form id="team-name-form" class="form"><div class="team-name-form"><label class="sr-only" for="team-name-input">Team name</label><input id="team-name-input" name="name" value="${e(team.name)}" minlength="2" maxlength="120" required ${!owner || demo ? "disabled" : ""}/><button class="button" type="submit" ${!owner || demo ? "disabled" : ""}>Save</button></div><p class="form-error" role="alert"></p></form></section><section class="team-section"><h2>Invite a teammate</h2><p>Share a code or link. They’ll log in or create an account, then join this team.</p><div class="copy-field"><div><span>Invite code</span><code class="team-code">${e(team.joinCode)}</code></div><button class="button compact" type="button" data-action="copy-team">Copy code</button></div><div class="team-invite-actions"><button class="button" data-action="copy-invite" type="button">Copy invite link</button>${owner ? '<button class="button" data-action="reset-code" type="button"' + (demo ? " disabled" : "") + '>Reset code</button>' : ""}</div><p class="subtle" style="margin-top:16px">This code is for invitations only. Agent connections use browser sign-in or a personal key. Reset the code if an invitation was shared too widely.</p></section><section class="team-section"><h2>Members <span class="subtle">${members.length}</span></h2>${memberError ? '<p class="form-error">' + e(memberError) + '</p><button class="button" type="button" data-action="retry-members">Retry</button>' : ""}${members.map((member) => `<div class="team-member"><span class="avatar" aria-hidden="true">${e(initial(member.name))}</span><div><strong>${e(member.name)}${member.userId === data.user.id ? ' <span class="subtle">(you)</span>' : ""}</strong><small>${e(member.email)}</small></div><span>${member.role === "owner" ? "Owner" : "Member"}</span>${owner && member.userId !== data.user.id ? '<button class="text-button" type="button" data-remove-member="' + e(member.userId) + '"' + (demo ? " disabled" : "") + '>Remove</button>' : ""}</div>`).join("") || (!memberError ? '<p class="subtle">Loading members…</p>' : "")}${!owner ? '<div class="team-invite-actions"><button class="button" type="button" data-action="leave-team"' + (demo ? " disabled" : "") + '>Leave team</button></div>' : ""}</section>`;
 }
 function switchView(next) {
+  if (next === "team" && data.selectedTeam?.access === "project") next = "map";
   view = next; selection = null; setMobileNav(false); updateHash(true);
   if (!["work", "map"].includes(next) && ["priority", "due"].includes($("sort").value)) $("sort").value = "updated";
   $("owner-filter").value = "all"; $("status-filter").value = "all";
@@ -573,7 +595,7 @@ async function showConsent() {
   try {
     const request = await api("/api/oauth/request/" + encodeURIComponent(authorizationId));
     $("consent-title").textContent = "Connect " + request.clientName;
-    $("consent-description").textContent = "Choose one team. This agent will act as " + data.user.name + ".";
+    $("consent-description").textContent = "Choose a workspace. The agent can access only projects available to your account and will act as " + data.user.name + ".";
     $("consent-destination").textContent = "Return to: " + request.redirectOrigin + ". Client names are supplied by the app. Only approve a connection you just requested.";
     $("consent-team").innerHTML = data.teams.map((item) => '<option value="' + e(item.id) + '"' + (item.id === teamId ? ' selected' : '') + '>' + e(item.name) + '</option>').join("");
     $("consent-form").querySelector(".form-error").textContent = "";
@@ -651,7 +673,7 @@ document.addEventListener("click", async (event) => {
     if (button.dataset.authMode) { setAuthMode(button.dataset.authMode); return; }
     if (button.dataset.teamMode) { setTeamMode(button.dataset.teamMode); return; }
     if (button.dataset.view) { switchView(button.dataset.view); return; }
-    if (button.dataset.project) { projectId = button.dataset.project; localStorage.setItem("collavibe-project", projectId); selection = null; view = "map"; $("show-archived").checked = false; $("priority-filter").value = "all"; $("search").value = ""; $("owner-filter").value = "all"; $("status-filter").value = "all"; setMobileNav(false); render(); return; }
+    if (button.dataset.project) { projectId = button.dataset.project; localStorage.setItem("collavibe-project", projectId); selection = null; view = "map"; $("show-archived").checked = false; $("priority-filter").value = "all"; $("search").value = ""; $("owner-filter").value = "all"; $("status-filter").value = "all"; setMobileNav(false); render(); await loadMembers(); return; }
     if (button.dataset.discussFeature) { openDiscussion("feature", button.dataset.discussFeature); return; }
     if (button.dataset.discussSession) { openDiscussion("session", button.dataset.discussSession); return; }
     if (button.dataset.jumpDiscussion !== undefined) { detailTarget = "discussion"; focusDiscussion(); return; }
@@ -717,7 +739,7 @@ $("auth-form").addEventListener("submit", (event) => {
     const body = Object.fromEntries(new FormData($("auth-form")));
     await api("/api/auth/" + authMode, { method: "POST", body: JSON.stringify(body) });
     announceAuthChange();
-    if (requestedReturnPath && !authorizationId && !invitation && !setupCourseTeam) { location.assign(requestedReturnPath); return; }
+    if (requestedReturnPath && !authorizationId && !invitation && !projectInvitation && !setupCourseTeam) { location.assign(requestedReturnPath); return; }
     $("auth-form").reset(); members = []; await load();
   });
 });
@@ -936,3 +958,15 @@ setAuthMode("login"); setTeamMode("create");
 if (new URLSearchParams(location.search).get("demo") === "1") enterDemo(); else load();
 
 $("workspace-help").addEventListener("click",()=>$("workspace-help-dialog").showModal());
+
+mountProjectSharing({button: $("project-sharing"), dialog: $("project-sharing-dialog"), api, copy, escapeHtml:e, toast, reload:load, getContext:()=> currentProject() && ({teamId,projectId,name:currentProject().name})});
+$("project-invite-form").addEventListener("submit", event => {
+ event.preventDefault(); formAction(event.currentTarget, async () => {
+  const joined = await api("/api/projects/join",{method:"POST",body:JSON.stringify({token:projectInvitation})});
+  teamId=joined.teamId;projectId=joined.projectId;selection=null;view="map";projectInvitation="";
+  const url=new URL(location.href);url.searchParams.delete("projectInvite");url.hash="";history.replaceState(null,"",url);
+  members=[];fingerprint="";await load();toast("Project joined. Choose Connect agent to start collaborating.");
+ });
+});
+$("cancel-project-invite").addEventListener("click",()=>{projectInvitation="";const url=new URL(location.href);url.searchParams.delete("projectInvite");history.replaceState(null,"",url);load();});
+$("project-invite-logout").addEventListener("click",async()=>{await logout();const url=new URL(location.href);if(projectInvitation)url.searchParams.set("projectInvite",projectInvitation);history.replaceState(null,"",url);});
