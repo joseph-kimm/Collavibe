@@ -254,3 +254,17 @@ dialog::backdrop { background: rgb(var(--shadow-rgb) / 0.4); backdrop-filter: bl
  .workspace .view-tabs button {flex:0 0 auto;white-space:nowrap;min-height:48px;font-size:15px;}
  .workspace .title-actions {gap:8px;}
 }
+
+/* A compact, readable public introduction with color reserved for the workflow. */
+.landing-header { min-height:76px; padding-block:16px; }
+.landing-hero { padding-block:36px 48px; background:#edf6f1; }
+.hero-copy h1 { font-size:clamp(48px,6vw,78px); letter-spacing:-.045em; }
+.hero-heading { margin-top:18px; font-size:clamp(26px,2.8vw,38px); }
+.hero-description { margin-top:18px; }
+.hero-actions { margin-top:22px; }
+.landing-section { padding-block:48px; }
+@media(max-width:600px) { .landing-header { padding:16px 20px; gap:12px; } .landing-hero { padding:28px 20px 36px; } }
+
+/* Distinguish the two collaborators while retaining green for shared work. */
+.flow-avatar { background:#e1eefb; color:#245a87; border-color:#b8d1e8; }
+.flow-avatar.teammate { background:#ffeadf; color:#8f492c; border-color:#edc7b4; }
