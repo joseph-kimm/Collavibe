@@ -137,7 +137,7 @@ try {
   console.log("Access smoke: concurrent claims returned.");
   assert(claims.filter((result) => !result.isError).length === 1, "Concurrent claims did not produce exactly one winner.");
   const winner = claims[0].isError ? teammate : client, session = claims[0].isError ? two : one;
-  const syncArgs = { sessionId: session.id, summary: "Verified atomic concurrency in the access smoke test.", workCompleted: ["Tested claim ownership"], decisions: [], blockers: [], nextSteps: [], changedFiles: ["README.md"], endGit: git, completedChecklistItemIds: [feature.checklist[0].id], featureStatus: "review" };
+  const syncArgs = { sessionId: session.id, summary: "Verified atomic concurrency in the access smoke test.", workCompleted: ["Tested claim ownership"], decisions: [], blockers: [], nextSteps: [], changedFiles: ["README.md"], endGit: git, commitRange: { baseHead: git.head, head: git.head, commits: [] }, completedChecklistItemIds: [feature.checklist[0].id], featureStatus: "review" };
   const invalid = await winner.callTool({ name: "sync_collaboration_session", arguments: { ...syncArgs, completedChecklistItemIds: ["check_unknown_identifier"] } });
   assert(invalid.isError === true, "Unknown checklist IDs were accepted.");
   const syncs = await Promise.all([winner.callTool({ name: "sync_collaboration_session", arguments: syncArgs }), winner.callTool({ name: "sync_collaboration_session", arguments: syncArgs })]);

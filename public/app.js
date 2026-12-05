@@ -176,7 +176,7 @@ async function load({ quiet = false } = {}) {
     $("connection-label").textContent = "Workspace updated " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
     const nextFingerprint = JSON.stringify(data);
     if (nextFingerprint !== fingerprint || !quiet) { fingerprint = nextFingerprint; render(); }
-    if (view === "team" || memberScope !== teamId + ":" + projectId) await loadMembers();
+    if (!members.length || memberScope !== teamId + ":" + projectId + ":" + (view === "team" ? "team" : "project")) await loadMembers();
   } catch (error) {
     if (sequence !== requestSequence || demo) return;
     if (error.status === 401) {
@@ -197,7 +197,7 @@ async function loadMembers() {
     const scoped = data.deploymentMode === "cloud" && view !== "team" && projectId;
     const result = await api("/api/teams/" + teamId + (scoped ? "/projects/" + projectId + "/people" : "/members"));
     if (expectedTeam !== teamId || expectedProject !== projectId || demo) return;
-    memberScope = teamId + ":" + projectId;
+    memberScope = teamId + ":" + projectId + ":" + (view === "team" ? "team" : "project");
     members = result.members; memberError = "";
     $("member-names").innerHTML = members.map((item) => `<option value="${e(item.name)}"></option>`).join("");
     if (view === "team") renderTeam();
@@ -508,7 +508,7 @@ function switchView(next) {
   if (!["work", "map"].includes(next) && ["priority", "due"].includes($("sort").value)) $("sort").value = "updated";
   $("owner-filter").value = "all"; $("status-filter").value = "all";
   render();
-  if (view === "team") loadMembers();
+  if (memberScope !== teamId + ":" + projectId + ":" + (view === "team" ? "team" : "project")) loadMembers();
 }
 function setAuthMode(mode) {
   authMode = mode;
