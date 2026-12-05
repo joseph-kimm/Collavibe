@@ -350,9 +350,9 @@ app.get("/course", async (_req, res) => {
   res.setHeader("Cache-Control", "no-store");
   res.type("html").send(await readFile(path.join(publicDirectory, "course.html"), "utf8"));
 });
-app.get("/examples", (_req, res) => res.sendFile(path.join(publicDirectory, "examples.html")));
-app.get("/forum", (_req, res) => res.sendFile(path.join(publicDirectory, "forum.html")));
-app.get("/blog", (_req, res) => res.sendFile(path.join(publicDirectory, "blog.html")));
+app.get(["/examples", "/course/examples"], (_req, res) => res.sendFile(path.join(publicDirectory, "examples.html")));
+app.get(["/forum", "/course/forum"], (_req, res) => res.sendFile(path.join(publicDirectory, "forum.html")));
+app.get(["/blog", "/course/blog"], (_req, res) => res.sendFile(path.join(publicDirectory, "blog.html")));
 app.get("/course/community", (_req, res) => res.sendFile(path.join(publicDirectory, "course-community.html")));
 app.get("/course/portfolio/:id", (_req, res) => res.sendFile(path.join(publicDirectory, "learner-portfolio.html")));
 app.get("/p/:portfolioId", (_req, res) => res.sendFile(path.join(publicDirectory, "portfolio.html")));

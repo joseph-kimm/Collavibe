@@ -934,3 +934,5 @@ window.addEventListener("resize", () => { if (!matchMedia("(max-width: 700px)").
 setInterval(() => { if (!demo && !document.hidden && !$("workspace").hidden) load({ quiet: true }); }, 20000);
 setAuthMode("login"); setTeamMode("create");
 if (new URLSearchParams(location.search).get("demo") === "1") enterDemo(); else load();
+
+$("workspace-help").addEventListener("click",()=>$("workspace-help-dialog").showModal());
