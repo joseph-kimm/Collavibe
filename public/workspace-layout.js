@@ -4,7 +4,6 @@ export function initializeWorkspaceLayout({ workspace, getView, closeMobileNav }
   try { collapsed = localStorage.getItem('collavibe-sidebar-collapsed') === 'true'; } catch {}
   let focused = false;
   const toggle = document.getElementById('toggle-sidebar');
-  const focusButton = document.getElementById('focus-tree');
   const sync = () => {
     if (getView() !== 'map') focused = false;
     workspace.classList.toggle('sidebar-collapsed', collapsed);
@@ -12,9 +11,6 @@ export function initializeWorkspaceLayout({ workspace, getView, closeMobileNav }
     toggle.setAttribute('aria-expanded', String(!collapsed));
     toggle.setAttribute('aria-label', collapsed ? 'Show sidebar' : 'Hide sidebar');
     toggle.title = (collapsed ? 'Show sidebar' : 'Hide sidebar') + ' (⌘/Ctrl + \\)';
-    focusButton.hidden = getView() !== 'map';
-    focusButton.setAttribute('aria-pressed', String(focused));
-    focusButton.querySelector('span:last-child').textContent = focused ? 'Exit focus' : 'Focus tree';
     document.querySelectorAll('[data-tree-focus]').forEach(button => {
       button.setAttribute('aria-pressed', String(focused));
       button.textContent = focused ? 'Exit focus' : 'Focus tree';

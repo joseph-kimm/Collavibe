@@ -259,32 +259,28 @@ function render() {
   $("project-workspace").hidden = view === "team";
   $("project-workspace").classList.toggle("map-view", view === "map");
   workspaceLayout.sync();
-  $("project-filters").hidden = !project || ["tickets", "meetings", "portfolio"].includes(view);
-  const mapFilters = view === "map";
-  if ($("project-filters").classList.contains("collapsible") !== mapFilters) $("project-filters").open = !mapFilters;
-  $("project-filters").classList.toggle("collapsible", mapFilters);
+  $("project-filters").hidden = !project || ["team", "tickets", "meetings", "portfolio"].includes(view);
+  $("project-menu").hidden = !project || view === "team";
   $("team-content").hidden = view !== "team";
   document.querySelectorAll("[data-view]").forEach((button) => { if (button.dataset.view === view) button.setAttribute("aria-current", "page"); else button.removeAttribute("aria-current"); });
   const tabs=document.querySelector(".view-tabs"),activeTab=tabs.querySelector('[aria-current="page"]');
   if(activeTab && tabs.scrollWidth>tabs.clientWidth){const a=activeTab.getBoundingClientRect(),b=tabs.getBoundingClientRect();if(a.left<b.left)tabs.scrollLeft-=b.left-a.left;if(a.right>b.right)tabs.scrollLeft+=a.right-b.right;}
-  $("view-title").textContent = project ? ({ map: "Project map", work: "Work", sessions: "Sessions", repository: "Branches & files", tickets: "Tickets", meetings: "Meetings", portfolio: "Portfolio" })[view] || "Work" : "Projects";
-  $("project-description").textContent = view === "map" && project ? "See who is building what, and where the next person can pick up." : view === "sessions" ? "What changed, what was decided, and where to continue." : view === "repository" ? "The latest repository snapshot shared by your coding agent." : project ? "Features and tasks for " + project.name + "." : "Add a repository to start planning with your team.";
+  $("view-title").textContent = project ? ({ map: "Project map", work: "Work", sessions: "Sessions", tickets: "Tickets", meetings: "Meetings", portfolio: "Portfolio" })[view] || "Work" : "Projects";
+  $("project-description").textContent = view === "map" && project ? "See who is building what, and where the next person can pick up." : view === "sessions" ? "What changed, what was decided, and where to continue." : project ? "Features and tasks for " + project.name + "." : "Add a repository to start planning with your team.";
   $("work-count").textContent = currentFeatures().filter((item) => !item.archivedAt).length;
   $("session-count").textContent = currentSessions().length;
-  $("new-feature").hidden = !["work", "map"].includes(view) || !project;
   $("export-project").disabled = !project;
   $("export-project").hidden = !project;
-  $("new-feature").disabled = demo || !!project?.archivedAt;
   $("work-options").hidden = !["work", "map"].includes(view) || !project;
   $("sidebar-add-project").disabled = demo;
   $("add-team").disabled = demo;
   $("project-tools").hidden = !project;
-  document.querySelector(".view-tabs").hidden = !project;
+  document.querySelector(".view-tabs").hidden = !project || view === "team";
   $("status-filter").hidden = !["work", "map"].includes(view);
-  $("owner-filter").hidden = view === "repository";
-  $("sort").hidden = view === "repository";
+  $("owner-filter").hidden = false;
+  $("sort").hidden = false;
   for (const option of $("sort").options) if (["priority", "due"].includes(option.value)) option.hidden = !["work", "map"].includes(view);
-  $("search").placeholder = view === "repository" ? "Search branches and files…" : "Search features, people, decisions…";
+  $("search").placeholder = "Search features, people, decisions…";
   const owner = $("owner-filter").value;
   const directory = buildProjectMap({ projectId, features: data.features, sessions: data.sessions }).people;
   const visiblePeople = new Set(view === "sessions" ? currentSessions().map(sessionContributorKey) : currentFeatures().map(featureOwnerKey));
@@ -320,7 +316,6 @@ function renderContent() {
     content.innerHTML = empty("Add your first project", "Enter your Git repository URL, then plan features or connect a coding agent to bring in the current work.", '<button type="button" class="button primary" data-action="add-project">+ Add project</button><button type="button" class="button" data-action="connect-agent">Connect agent</button>');
     $("detail-pane").hidden = true; return;
   }
-  if (view === "repository") { renderRepository(project, query); $("detail-pane").hidden = true; return; }
   if (view === "tickets") {
     $("detail-pane").hidden = true;
     if (demo) { content.innerHTML = empty("Tickets belong to your team", "Sign in to plan work and review agent suggestions."); return; }
@@ -356,7 +351,7 @@ function renderContent() {
       const features = filtered.filter((item) => item.status === status);
       if (!features.length) return "";
       return `<div class="work-group-heading">${dot(status)}${label}<small>${features.length}</small></div>` + features.map((item) => `<button type="button" class="work-row ${selected("feature", item.id) ? "selected" : ""}" data-feature="${e(item.id)}"><span class="work-main"><strong>${e(item.title)}</strong><small>${e(item.description || "No description")}</small><span class="feature-labels"><span class="priority ${e(item.priority || "normal")}">${e(priorities[item.priority || "normal"])}</span>${item.dueDate ? '<span class="' + (isOverdue(item) ? 'overdue' : '') + '">Due ' + e(dueLabel(item.dueDate)) + '</span>' : ''}${item.comments?.length ? '<span>' + item.comments.length + ' comments</span>' : ''}${item.archivedAt ? '<span>Archived</span>' : ''}</span></span><span class="work-meta"><code>${e(item.branch)}</code><span title="Checklist">${item.checklist.filter((check) => check.done).length}/${item.checklist.length}</span><span class="avatar" title="${e(item.owner || "Unassigned")}">${e(item.owner ? initial(item.owner) : "–")}</span></span></button>`).join("");
-    }).join("") + `<p class="count-summary">${filtered.length} of ${scope.length} ${$("show-archived").checked ? "archived " : ""}features · ${scope.filter((item) => item.status === "done").length} done</p>` : empty(scope.length ? "No matching features" : $("show-archived").checked ? "Nothing archived" : "What needs to be built?", scope.length ? "Try a different search, priority, status, or owner." : $("show-archived").checked ? "Archived features will appear here. Their checklists, discussions, and session history are kept." : "Add a feature with a checklist. Your teammates and coding agents will see it when they start working.", $("show-archived").checked ? '<button type="button" class="button" data-action="show-active">Back to active features</button>' : '<button type="button" class="button primary" data-action="new-feature"' + (demo || project.archivedAt ? " disabled" : "") + '>+ New feature</button>');
+    }).join("") + `<p class="count-summary">${filtered.length} of ${scope.length} ${$("show-archived").checked ? "archived " : ""}features · ${scope.filter((item) => item.status === "done").length} done</p>` : empty(scope.length ? "No matching features" : $("show-archived").checked ? "Nothing archived" : "What needs to be built?", scope.length ? "Try a different search, priority, status, or owner." : $("show-archived").checked ? "Archived features will appear here. Their checklists, discussions, and session history are kept." : "Start a Collavibe session in your coding agent and choose what to build. Its features and handoffs will appear here.", $("show-archived").checked ? '<button type="button" class="button" data-action="show-active">Back to active features</button>' : '<button type="button" class="button primary" data-action="connect-agent">Connect agent</button>');
   }
   renderDetail();
 }
@@ -385,10 +380,10 @@ function renderMap(project, query) {
   for (const group of model.groups) group.entries.sort((a, b) => compare(a.feature, b.feature));
   const summary = model.summary;
   const root = `<div class="map-root"><span class="map-root-icon" aria-hidden="true">${icon("git-branch")}</span><div><p class="map-eyebrow">${demo ? "Sample project" : "Project"}</p><h2>${e(project.name)}</h2></div><dl class="map-stats"><div><dt>Features</dt><dd>${summary.features}</dd></div><div><dt>People</dt><dd>${summary.people}</dd></div><div><dt>Saved handoffs</dt><dd>${summary.handoffs}</dd></div><div><dt>Recorded commits</dt><dd>${summary.commits}</dd></div></dl></div>`;
-  const controls = `<div class="map-controls"><div class="map-grouping" role="group" aria-label="Map display"><button class="button compact" type="button" data-map-presentation="tree" aria-pressed="${mapPresentation === "tree"}">${icon("network")} Tree</button><button class="button compact" type="button" data-map-presentation="outline" aria-pressed="${mapPresentation === "outline"}">Outline</button></div><div class="map-grouping" role="group" aria-label="Group project map"><button class="button compact" type="button" data-map-group="features" aria-pressed="${mapGrouping === "features"}">By feature</button><button class="button compact" type="button" data-map-group="people" aria-pressed="${mapGrouping === "people"}">By contributor</button></div><div class="map-expansion"><button class="text-button" type="button" data-map-expand="all">Expand all</button><button class="text-button" type="button" data-map-expand="none">Collapse all</button></div></div>`;
+  const controls = `<div class="map-controls"><p class="menu-label">Display</p><div class="map-grouping" role="group" aria-label="Map display"><button class="button compact" type="button" data-map-presentation="tree" aria-pressed="${mapPresentation === "tree"}">${icon("network")} Tree</button><button class="button compact" type="button" data-map-presentation="outline" aria-pressed="${mapPresentation === "outline"}">Outline</button></div><p class="menu-label">Group by</p><div class="map-grouping" role="group" aria-label="Group project map"><button class="button compact" type="button" data-map-group="features" aria-pressed="${mapGrouping === "features"}">By feature</button><button class="button compact" type="button" data-map-group="people" aria-pressed="${mapGrouping === "people"}">By contributor</button></div><div class="map-expansion"><button class="text-button" type="button" data-map-expand="all">Expand all</button><button class="text-button" type="button" data-map-expand="none">Collapse all</button></div></div>`;
   if (mapPresentation === "tree") {
-    $("work-content").innerHTML = `<div class="project-map visual-map">${controls}${!model.entries.length && !model.unlinkedSessions.length ? '<p class="tree-empty-notice" role="status">' + (filterCount ? 'No matching work. Clear the filters to see the whole project.' : 'Add a feature to start this project tree. Sessions will appear as your team builds.') + '</p>' : ''}<div id="tree-host"></div><p class="map-footnote">Connections show recorded project relationships, not Git merges or individual effort.${filterCount ? ' Filters are active. <button class="text-button" data-action="reset-map-filters">Clear filters</button>' : ''}</p></div>`;
-    treeCanvas = mountTreeCanvas($("tree-host"), { model, project, grouping: mapGrouping, selection, sample: demo,
+    $("work-content").innerHTML = `<div class="project-map visual-map">${!model.entries.length && !model.unlinkedSessions.length ? '<p class="tree-empty-notice" role="status">' + (filterCount ? 'No matching work. Clear the filters to see the whole project.' : 'Start a session in your coding agent. Your project tree grows as the team saves handoffs.') + '</p>' : ''}<div id="tree-host"></div><p class="map-footnote">Connections show recorded project relationships, not Git merges or individual effort.${filterCount ? ' Filters are active. <button class="text-button" data-action="reset-map-filters">Clear filters</button>' : ''}</p></div>`;
+    treeCanvas = mountTreeCanvas($("tree-host"), { model, project, grouping: mapGrouping, selection, sample: demo, controls,
       onOpen: (kind, id) => { selection = {kind, id}; detailTarget = null; renderContent(); updateHash(true); $("close-detail").focus({preventScroll:true}); },
       onComments: openDiscussion,
       onFilter: key => { $("owner-filter").value = key; renderContent(); },
@@ -406,17 +401,9 @@ function renderMap(project, query) {
   }).join("");
   if (mapGrouping === "features" && model.unlinkedSessions.length) branches += `<li class="map-unlinked"><h3>Sessions without a feature</h3><p class="subtle">Started sessions that have not been linked to a feature.</p><ul class="map-session-list">${model.unlinkedSessions.map(mapSessionNode).join("")}</ul></li>`;
   const blank = !summary.features && !summary.sessions;
-  $("work-content").innerHTML = `<div class="project-map ${mapGrouping === "people" ? "map-by-people" : "map-by-features"}">${controls}<button type="button" class="button compact outline-focus" data-tree-focus>Focus tree</button><p class="map-help">${mapGrouping === "features" ? "Project → features → people’s sessions. Open a feature for its checklist, or a session for the handoff." : "Project → contributors → features → sessions. Shared features appear in each contributor’s lane."}</p><div class="map-canvas">${root}${branches ? '<ul class="map-branches map-trunk" aria-label="Project relationships">' + branches + '</ul>' : empty(blank ? "Your project map starts here" : "No matching work", blank ? "Add a feature, then connect an agent. Each session will appear under the feature and person who worked on it." : "Try changing the search, person, status, or archive filters.", blank ? '<button class="button primary" type="button" data-action="new-feature"' + (demo || project.archivedAt ? ' disabled' : '') + '>+ New feature</button><button class="button" type="button" data-action="connect-agent">Connect agent</button>' : '<button class="button" type="button" data-action="reset-map-filters">Clear filters</button>')}</div><p class="map-footnote">${model.entries.length} shown · People are assigned owners or recorded participants, not every team member. Connections show recorded work relationships, not Git merges.</p></div>`;
+  $("work-content").innerHTML = `<div class="project-map ${mapGrouping === "people" ? "map-by-people" : "map-by-features"}"><div class="outline-tools"><details class="workspace-menu tree-view-menu"><summary>View <span aria-hidden="true">⌄</span></summary><div class="menu-panel">${controls}</div></details><button type="button" class="button compact" data-tree-focus>Focus tree</button></div><p class="map-help">${mapGrouping === "features" ? "Project → features → people’s sessions. Open a feature for its checklist, or a session for the handoff." : "Project → contributors → features → sessions. Shared features appear in each contributor’s lane."}</p><div class="map-canvas">${root}${branches ? '<ul class="map-branches map-trunk" aria-label="Project relationships">' + branches + '</ul>' : empty(blank ? "Your project map starts here" : "No matching work", blank ? "Connect your coding agent and start a session. Each handoff appears under its feature and contributor." : "Try changing the search, person, status, or archive filters.", blank ? '<button class="button primary" type="button" data-action="connect-agent">Connect agent</button>' : '<button class="button" type="button" data-action="reset-map-filters">Clear filters</button>')}</div><p class="map-footnote">${model.entries.length} shown · People are assigned owners or recorded participants, not every team member. Connections show recorded work relationships, not Git merges.</p></div>`;
 }
-function renderRepository(project, query) {
-  const git = project.latestGit || {};
-  const files = (git.trackedFiles || []).filter((file) => !query || file.toLowerCase().includes(query));
-  const branches = (git.branches || []).filter((branch) => !query || branch.name.toLowerCase().includes(query));
-  if (!git.head) {
-    $("work-content").innerHTML = empty("Repository linked. No snapshot yet.", "The link above opens your repository. To see branches and files here, connect your coding agent, open that repository, and ask the agent to share its current Git snapshot with Collavibe.", '<button class="button" data-action="connect-agent" type="button">Connect agent</button>'); return;
-  }
-  $("work-content").innerHTML = `<div class="repo-content"><p class="subtle">Last snapshot: ${e(date(git.capturedAt))}. Supplied by the coding agent.</p><section class="team-section"><h2>Branches <span class="subtle">${branches.length}</span></h2>${branches.map((branch) => `<div class="branch-row"><code>${e(branch.name)} ${branch.current ? '<small>current</small>' : ""}</code><code>${e(branch.head.slice(0,7))}</code></div>`).join("") || '<p class="subtle">No matching branches.</p>'}</section><section class="team-section"><h2>Tracked files <span class="subtle">${files.length}</span></h2><ul class="repo-files">${files.map((file) => "<li>" + e(file) + "</li>").join("") || '<li>No matching files.</li>'}</ul></section></div>`;
-}
+
 function detailSection(title, items) {
   if (!items?.length) return "";
   return `<section class="detail-section"><h3>${e(title)}</h3><ul>${items.map((item) => "<li>" + e(item) + "</li>").join("")}</ul></section>`;
@@ -504,6 +491,7 @@ function renderTeam() {
 }
 function switchView(next) {
   if (next === "team" && data.selectedTeam?.access === "project") next = "map";
+  closeWorkspaceMenus();
   view = next; selection = null; setMobileNav(false); updateHash(true);
   if (!["work", "map"].includes(next) && ["priority", "due"].includes($("sort").value)) $("sort").value = "updated";
   $("owner-filter").value = "all"; $("status-filter").value = "all";
@@ -533,10 +521,10 @@ function openProject() {
   $("project-dialog").showModal();
 }
 function openFeature(item = null) {
-  if (!canWrite() || !currentProject() || currentProject().archivedAt || item?.archivedAt) return;
+  if (!item || !canWrite() || !currentProject() || currentProject().archivedAt || item.archivedAt) return;
   editingFeature = item ? structuredClone(item) : null;
   const form = $("feature-form"); form.reset(); form.querySelector(".form-error").textContent = "";
-  $("feature-dialog-title").textContent = item ? "Edit feature" : "New feature";
+  $("feature-dialog-title").textContent = "Edit feature";
   for (const name of ["title", "description", "status", "owner", "branch", "priority", "dueDate"]) form.elements[name].value = item?.[name] || (name === "status" ? "planned" : name === "priority" ? "normal" : "");
   form.elements.checklist.value = item?.checklist.map((check) => check.text).join("\n") || "";
   $("feature-dialog").showModal();
@@ -677,10 +665,10 @@ document.addEventListener("click", async (event) => {
     if (button.dataset.discussFeature) { openDiscussion("feature", button.dataset.discussFeature); return; }
     if (button.dataset.discussSession) { openDiscussion("session", button.dataset.discussSession); return; }
     if (button.dataset.jumpDiscussion !== undefined) { detailTarget = "discussion"; focusDiscussion(); return; }
-    if (["tree", "outline"].includes(button.dataset.mapPresentation)) { mapPresentation = button.dataset.mapPresentation; renderContent(); workspaceLayout.sync(); document.querySelector('[data-map-presentation="'+mapPresentation+'"]').focus({preventScroll:true}); return; }
+    if (["tree", "outline"].includes(button.dataset.mapPresentation)) { mapPresentation = button.dataset.mapPresentation; renderContent(); workspaceLayout.sync(); document.querySelector('.tree-view-menu summary')?.focus({preventScroll:true}); return; }
     if (button.dataset.feature) { detailTarget = null; selection = { kind: "feature", id: button.dataset.feature }; renderContent(); updateHash(true); if (matchMedia("(max-width: 1250px)").matches) $("close-detail").focus(); return; }
     if (button.dataset.session) { selection = { kind: "session", id: button.dataset.session }; if (view !== "map") view = "sessions"; updateHash(true); render(); if (matchMedia("(max-width: 1250px)").matches) $("close-detail").focus(); return; }
-    if (["features", "people"].includes(button.dataset.mapGroup)) { mapGrouping = button.dataset.mapGroup; renderContent(); document.querySelector('[data-map-group="' + mapGrouping + '"]').focus({ preventScroll: true }); return; }
+    if (["features", "people"].includes(button.dataset.mapGroup)) { mapGrouping = button.dataset.mapGroup; renderContent(); document.querySelector('.tree-view-menu summary')?.focus({ preventScroll: true }); return; }
     if (button.dataset.mapExpand) { if (treeCanvas) { treeCanvas.expandAll(button.dataset.mapExpand === "all"); return; } $("work-content").querySelectorAll("details[data-map-node]").forEach((node) => { node.open = button.dataset.mapExpand === "all"; if (node.open) collapsedMapNodes.delete(node.dataset.mapNode); else collapsedMapNodes.add(node.dataset.mapNode); }); return; }
     if (button.dataset.copySetup) { await copy(setupValues()[button.dataset.copySetup]); return; }
     if (button.dataset.removeComment && canWrite()) {
@@ -702,7 +690,6 @@ document.addEventListener("click", async (event) => {
     const action = button.dataset.action;
     if (action === "reset-map-filters") { $("search").value = ""; for (const id of ["owner-filter", "status-filter", "priority-filter"]) $(id).value = "all"; $("show-archived").checked = false; renderContent(); }
     if (action === "add-project") openProject();
-    if (action === "new-feature") openFeature();
     if (action === "show-active") { $("show-archived").checked = false; renderContent(); }
     if (action === "connect-agent") openAgent();
     if (action === "edit-feature") openFeature(data.features.find((item) => item.id === selection?.id));
@@ -836,7 +823,6 @@ function closeDetail() {
 }
 $("close-detail").addEventListener("click", closeDetail);
 $("sidebar-add-project").addEventListener("click", openProject);
-$("new-feature").addEventListener("click", () => openFeature());
 $("export-project").addEventListener("click", exportProject);
 $("open-agent-setup").addEventListener("click", openAgent);
 $("copy-repository").addEventListener("click", () => {
@@ -868,7 +854,7 @@ $("refresh").addEventListener("click", () => demo ? toast("This workspace contai
 $("team-select").addEventListener("change", async () => {
   teamId = $("team-select").value; members = []; selection = null; fingerprint = "";
   $("work-content").innerHTML = '<p class="count-summary">Loading team…</p>';
-  $("detail-pane").hidden = true; $("team-content").innerHTML = ""; $("new-feature").disabled = true;
+  $("detail-pane").hidden = true; $("team-content").innerHTML = "";
   await load();
 });
 $("add-team").addEventListener("click", () => { if (!canWrite()) return; $("back-workspace").hidden = false; setTeamMode("create"); showGate("team"); });
@@ -970,3 +956,19 @@ $("project-invite-form").addEventListener("submit", event => {
 });
 $("cancel-project-invite").addEventListener("click",()=>{projectInvitation="";const url=new URL(location.href);url.searchParams.delete("projectInvite");history.replaceState(null,"",url);load();});
 $("project-invite-logout").addEventListener("click",async()=>{await logout();const url=new URL(location.href);if(projectInvitation)url.searchParams.set("projectInvite",projectInvitation);history.replaceState(null,"",url);});
+
+function closeWorkspaceMenus(except = null) {
+  document.querySelectorAll('.workspace-menu[open]').forEach(menu => { if (menu !== except) menu.open = false; });
+}
+document.addEventListener('toggle', event => {
+  if (event.target.matches?.('.workspace-menu') && event.target.open) closeWorkspaceMenus(event.target);
+}, true);
+document.addEventListener('click', event => {
+  if (!event.target.closest('.workspace-menu')) closeWorkspaceMenus();
+  if (event.target.closest('.project-menu-actions button, .project-menu-panel [data-action="connect-agent"]')) closeWorkspaceMenus();
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+  const open = document.querySelector('.workspace-menu[open]');
+  if (open) { event.preventDefault(); open.open = false; open.querySelector('summary').focus(); }
+});

@@ -20,8 +20,8 @@ export function repositoryPresentation(project, sample = false) {
     description: sample
       ? "This is an example, not your repository. Sign in to add your own project."
       : hasSnapshot
-        ? "Branches and files come from your agent’s last snapshot, not a live GitHub sync."
-        : "Repository URL saved. Start an agent session to share branches and files. Pushes are not imported automatically.",
+        ? "Repository activity comes from your agent’s saved sessions, not a live GitHub sync."
+        : "Repository URL saved. Start an agent session to share your work and record commits. Pushes are not imported automatically.",
     hasSnapshot,
     branch: hasSnapshot ? git.branch || "" : "",
     capturedAt: hasSnapshot ? git.capturedAt || "" : "",

@@ -1,4 +1,4 @@
-const views = new Set(["map", "work", "sessions", "repository", "team", "tickets", "meetings", "portfolio"]);
+const views = new Set(["map", "work", "sessions", "team", "tickets", "meetings", "portfolio"]);
 
 export function hasWorkspaceRoute(hash) {
   const params = new URLSearchParams(String(hash || "").replace(/^#/, ""));

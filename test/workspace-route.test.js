@@ -20,6 +20,10 @@ describe("workspace routes", () => {
   it("restores explicit team/project/portfolio ahead of another tab's saved selection", () => {
     expect(readWorkspaceRoute("#team=papi&project=study-sprint&view=portfolio", { teamId: "course-team", projectId: "pantry-pair" })).toEqual({ teamId: "papi", projectId: "study-sprint", view: "portfolio", selection: null });
   });
+  it("opens the tree for retired repository links without losing the project or selected handoff", () => {
+    expect(readWorkspaceRoute("#team=t&project=p&view=repository")).toEqual({teamId:"t",projectId:"p",view:"map",selection:null});
+    expect(readWorkspaceRoute("#team=t&project=p&view=repository&session=s")).toMatchObject({projectId:"p",view:"map",selection:{kind:"session",id:"s"}});
+  });
   it("uses saved workspace selection only for a bare link", () => {
     expect(readWorkspaceRoute("", { teamId: "papi", projectId: "study-sprint" })).toEqual({ teamId: "papi", projectId: "study-sprint", view: "map", selection: null });
     expect(hasWorkspaceRoute("#account")).toBe(false);
