@@ -79,3 +79,12 @@ function layoutDown(root, isOpen, compact) {
   place(tree,padding,padding);
   return {nodes,edges,width:tree.span+padding*2,height:tree.depthHeight+padding*2};
 }
+
+// Scroll within the diagram, then hand scrolling back to the page at its edges.
+export function scrollCamera(camera, layout, viewport, dx, dy) {
+  const bound = (value, size, space, original) => size <= space - 48 ? original : Math.max(space - size - 24, Math.min(24, value));
+  return { ...camera,
+    x: bound(camera.x - dx, layout.width * camera.scale, viewport.width, camera.x),
+    y: bound(camera.y - dy, layout.height * camera.scale, viewport.height, camera.y),
+  };
+}
