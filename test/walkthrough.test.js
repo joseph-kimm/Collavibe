@@ -38,6 +38,12 @@ describe('walkthrough navigation', () => {
    expect(await seekToChapter(video,10)).toBe(false);expect(video.play).not.toHaveBeenCalled();
   } finally {vi.unstubAllGlobals();}
  });
+ it('does not report an interrupted play request as a broken media file', async () => {
+  const error=new Error('Playback interrupted');error.name='AbortError';
+  const video={readyState:4,duration:90,closest:()=>null,play:vi.fn().mockRejectedValue(error)};
+  await expect(seekToChapter(video,20)).resolves.toBe(false);
+  expect(video.currentTime).toBe(20);
+ });
  it('cleans up listeners and reports a failed media load', async () => {
   const events=new Map();
   const video={readyState:0,addEventListener:(k,f)=>events.set(k,f),removeEventListener:k=>events.delete(k),load:()=>queueMicrotask(()=>events.get('error')())};

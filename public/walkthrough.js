@@ -17,7 +17,13 @@ export async function seekToChapter(video, seconds) {
   }
   if (video.closest?.('[hidden]') || (typeof document !== 'undefined' && document.hidden)) return false;
   video.currentTime = Math.min(seconds, Math.max(0, video.duration - .1));
-  await video.play();
+  try { await video.play(); }
+  catch (error) {
+    // A pause, navigation, or new load can cancel playback while buffering.
+    // That is an interrupted request, not a failed media file.
+    if (error?.name === 'AbortError') return false;
+    throw error;
+  }
   return true;
 }
 export function pauseHiddenVideos(root = document) {
