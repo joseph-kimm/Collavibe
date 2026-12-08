@@ -1,0 +1,91 @@
+{
+  "title": "Collavibe",
+  "duration": 168.125,
+  "voice": "AI-generated narration using Shayan Ahmad’s voice, with permission",
+  "chapters": [
+    {
+      "id": "context",
+      "title": "Pick up where the team left off",
+      "start": 0,
+      "end": 10.958,
+      "narration": "You're building with an AI coding agent. Your teammate is doing the same in a different chat. How do you know what they changed, why they changed it, and where to pick up? That's what Collavibe is for. Here's the workflow, using a fictional course-planner team."
+    },
+    {
+      "id": "team",
+      "title": "Get the team into one workspace",
+      "start": 10.958,
+      "end": 26.583,
+      "narration": "Create an account and a team, or join with an invitation code. Add your GitHub repository and give the project a name. A team can contain several projects. If someone needs only one project, use Project access to invite them to that project. The repository link identifies the project; it does not import your code or automatically watch every push."
+    },
+    {
+      "id": "agent",
+      "title": "Connect the agent you already use",
+      "start": 26.583,
+      "end": 40.167,
+      "narration": "Open Connect agent, choose your client, and add the hosted MCP address. Authorize the team you want to use. The setup includes instructions for Codex, Claude, Cursor, and other compatible clients. Availability depends on the client. You connect once, then keep working in your normal conversation."
+    },
+    {
+      "id": "start",
+      "title": "Start with context. Choose the work.",
+      "start": 40.167,
+      "end": 54.208,
+      "narration": "At the beginning, ask your agent to start a Collavibe session. It inspects the repository, loads recent teammate handoffs, and offers work to continue. You choose the feature. Then build, ask questions, change direction, and test. A session can contain many prompts, and a feature can span several sessions."
+    },
+    {
+      "id": "features",
+      "title": "Make the work specific",
+      "start": 54.208,
+      "end": 68.75,
+      "narration": "Each feature has an owner, status, priority, branch, and completion checklist. Open it to see the work underneath and leave a comment where the question belongs. Search and filters help you find a person's work or a blocked feature. Copying a feature brief gives context; it doesn't start or finish a session."
+    },
+    {
+      "id": "sync",
+      "title": "Save the useful part of the session",
+      "start": 68.75,
+      "end": 84.542,
+      "narration": "When you're ready to stop, ask the agent to sync. It summarizes what happened, records decisions, blockers, and next steps, and supplies changed files and commit information. Open the saved session to read the handoff or follow a recorded commit link. This evidence comes from the agent. Syncing itself does not commit or push code."
+    },
+    {
+      "id": "tree",
+      "title": "Explore how the project developed",
+      "start": 84.542,
+      "end": 98.583,
+      "narration": "The project tree connects that history. Expand a feature, open a person's session, or switch to a contributor view. Pan, zoom, focus on a branch, or hide the sidebar for more room. These connections show recorded work relationships, not Git merges or a measurement of someone's effort."
+    },
+    {
+      "id": "tickets",
+      "title": "Turn next steps into reviewed tasks",
+      "start": 98.583,
+      "end": 111.5,
+      "narration": "Tickets separate intended work from completed history. Create and assign tasks, or ask the agent to propose them from a session or meeting. Suggestions remain unassigned until someone reviews and approves them. That keeps an AI suggestion from quietly becoming a commitment for your teammate."
+    },
+    {
+      "id": "meetings",
+      "title": "Keep the reasoning from meetings",
+      "start": 111.5,
+      "end": 129.042,
+      "narration": "In Meetings, paste a transcript, or record and transcribe a short clip with consent when transcription is configured. Review the speaker labels and the agent's summary draft. Then turn useful ideas into proposed tickets. Speaker labeling is not voice isolation, and raw meeting audio is not stored by Collavibe."
+    },
+    {
+      "id": "journal",
+      "title": "Add your own reflection",
+      "start": 129.042,
+      "end": 141.292,
+      "narration": "A learning journal sits beside each session, separate from the agent's summary. Write what you learned or questioned, label any AI assistance or demonstration content, and reply to teammates. Session discussions also give the team a place to ask questions about a handoff."
+    },
+    {
+      "id": "sharing",
+      "title": "Choose what becomes public",
+      "start": 141.292,
+      "end": 158.208,
+      "narration": "When you want to share, the team owner selects features and sessions, reviews a portfolio preview, and explicitly publishes it. Reflections need their author's permission. Only the selected material belongs in the public portfolio. Review the preview before publishing. Keep private notes, meeting transcripts, and credentials out of the material you share."
+    },
+    {
+      "id": "finish",
+      "title": "Start with context. End with a handoff.",
+      "start": 158.208,
+      "end": 168.125,
+      "narration": "So the habit is simple: connect your team, start with shared context, do the work in your agent, and save a useful handoff. The next person can see what happened and keep building. That's Collavibe."
+    }
+  ]
+}

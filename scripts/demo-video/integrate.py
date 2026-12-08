@@ -6,11 +6,16 @@ import argparse,json,re
 ROOT=Path(__file__).resolve().parents[2]
 parser=argparse.ArgumentParser()
 parser.add_argument('--public-dir',type=Path,default=ROOT/'public',help='An isolated preview directory may be used for player testing.')
-PUBLIC=parser.parse_args().public_dir.absolute()
-for kind,file,anchor in [('product','index.html','<section id="how-it-works"'),('course','course.html','<section id="overview"')]:
- manifest=json.loads((PUBLIC/f'media/demos/{kind}-v1.json').read_text())
+parser.add_argument('--kind', choices=['product','course'], required=True)
+parser.add_argument('--version', default='v2')
+args=parser.parse_args()
+PUBLIC=args.public_dir.absolute()
+VERSION=args.version
+if not re.fullmatch(r'v[0-9]+',VERSION):raise ValueError('Use a numeric media version')
+for kind,file,anchor in [(args.kind, 'index.html' if args.kind=='product' else 'course.html', '<section id="how-it-works"' if args.kind=='product' else '<section id="overview"')]:
+ manifest=json.loads((PUBLIC/f'media/demos/{kind}-{VERSION}.json').read_text())
  for suffix in ['mp4','jpg','en.vtt','chapters.vtt']:
-  if not (PUBLIC/f'media/demos/{kind}-v1.{suffix}').is_file():raise FileNotFoundError(f'Missing {kind} {suffix}; render all media before integrating.')
+  if not (PUBLIC/f'media/demos/{kind}-{VERSION}.{suffix}').is_file():raise FileNotFoundError(f'Missing {kind} {suffix}; render all media before integrating.')
  n=round(manifest['duration']);runtime=f'{n//60}:{n%60:02}'
  title='Watch a project take shape.' if kind=='product' else 'What you’ll build in this course'
  desc='A walkthrough of setup, building with an agent, and handing work to your team.' if kind=='product' else 'The projects, tools, and collaboration you’ll work through, session by session.'
@@ -24,8 +29,8 @@ for kind,file,anchor in [('product','index.html','<section id="how-it-works"'),(
  snippet=f'''<!-- BEGIN {kind.upper()} WALKTHROUGH -->
 <section id="{ident}" class="walkthrough {'landing' if kind=='product' else 'course'}-walkthrough" aria-labelledby="{ident}-title"{attrs}>
 <div class="walkthrough-heading"><div><p class="overline">{label}</p><h2 id="{ident}-title">{title}</h2><p>{desc}</p></div><span class="walkthrough-runtime">{runtime} · Captions available</span></div>
-<div class="walkthrough-frame"><video id="{kind}-video" controls playsinline preload="none" width="1600" height="900" poster="/media/demos/{kind}-v1.jpg" aria-label="{label}" aria-describedby="{ident}-note" tabindex="0"><source src="/media/demos/{kind}-v1.mp4" type="video/mp4"/><track kind="captions" src="/media/demos/{kind}-v1.en.vtt" srclang="en" label="English"/><track kind="chapters" src="/media/demos/{kind}-v1.chapters.vtt" srclang="en" label="Chapters"/><p>Your browser cannot play this video. <a href="/media/demos/{kind}-v1.mp4">Open the MP4</a> or read the transcript below.</p></video></div>
-<div class="walkthrough-meta"><p id="{ident}-note">{escape(manifest['voice'])}.{' Recorded interface with fictional project data.' if kind=='product' else ''}</p><a href="/media/demos/{kind}-v1.mp4" download>Download video ↗</a></div>
+<div class="walkthrough-frame"><video id="{kind}-video" controls playsinline preload="none" width="1600" height="900" poster="/media/demos/{kind}-{VERSION}.jpg" aria-label="{label}" aria-describedby="{ident}-note" tabindex="0"><source src="/media/demos/{kind}-{VERSION}.mp4" type="video/mp4"/><track kind="captions" src="/media/demos/{kind}-{VERSION}.en.vtt" srclang="en" label="English"/><track kind="chapters" src="/media/demos/{kind}-{VERSION}.chapters.vtt" srclang="en" label="Chapters"/><p>Your browser cannot play this video. <a href="/media/demos/{kind}-{VERSION}.mp4">Open the MP4</a> or read the transcript below.</p></video></div>
+<div class="walkthrough-meta"><p id="{ident}-note">{escape(manifest['voice'])}. Recorded interface with fictional demonstration data.</p><a href="/media/demos/{kind}-{VERSION}.mp4" download>Download video ↗</a></div>
 <p class="walkthrough-error" role="status" hidden>The video couldn’t load. Try the download link, or read the transcript below.</p>
 <details><summary>Chapters &amp; full transcript</summary><ol class="walkthrough-transcript">{''.join(rows)}</ol></details>
 </section>

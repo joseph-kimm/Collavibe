@@ -17,15 +17,15 @@
         "kicker": "01 / SET UP",
         "image": "team.jpg",
         "callout": "Create a team · invite people · add a repository",
-        "narration": "Create an account and a team, or join with an invitation code. Add your GitHub repository and give the project a name. You can keep several projects in the same team. The repository link identifies the project; it does not import your code or automatically watch every push."
+        "narration": "Create an account and a team, or join with an invitation code. Add your GitHub repository and give the project a name. A team can contain several projects. If someone needs only one project, use Project access to invite them to that project. The repository link identifies the project; it does not import your code or automatically watch every push."
       },
       {
         "id": "agent",
         "title": "Connect the agent you already use",
         "kicker": "02 / CONNECT",
-        "diagram": "agent",
         "callout": "Hosted MCP · collavibe.vercel.app/mcp",
-        "narration": "Open Connect agent, choose your client, and add the hosted MCP address. Authorize the team you want to use. The setup includes instructions for Codex, Claude, Cursor, and other compatible clients. Availability depends on the client. You connect once, then keep working in your normal conversation."
+        "narration": "Open Connect agent, choose your client, and add the hosted MCP address. Authorize the team you want to use. The setup includes instructions for Codex, Claude, Cursor, and other compatible clients. Availability depends on the client. You connect once, then keep working in your normal conversation.",
+        "image": "connect-agent.jpg"
       },
       {
         "id": "start",
@@ -92,11 +92,8 @@
         "title": "Choose what becomes public",
         "kicker": "10 / SHARE",
         "image": "portfolio.jpg",
-        "image2": "examples.jpg",
         "callout": "Select · preview · publish",
-        "narration": "When you want to share, the team owner selects features and sessions, reviews a portfolio preview, and explicitly publishes it. Reflections need their author's permission. The public forum, blog, and example projects can be read without logging in. Posting requires an account. Your private workspace stays separate.",
-        "image3": "public-forum.jpg",
-        "image4": "blog.jpg"
+        "narration": "When you want to share, the team owner selects features and sessions, reviews a portfolio preview, and explicitly publishes it. Reflections need their author's permission. Only the selected material belongs in the public portfolio. Review the preview before publishing. Keep private notes, meeting transcripts, and credentials out of the material you share."
       },
       {
         "id": "finish",
@@ -181,11 +178,33 @@
       },
       {
         "id": "feedback",
-        "title": "Keep evidence of how you learned",
-        "kicker": "BUILD · REFLECT · REVISE",
+        "title": "Join your cohort and find your team",
+        "kicker": "YOUR COURSE",
+        "image": "course-account.jpg",
+        "callout": "Sign in · Enrollment code · Cohort · Assignment team",
+        "narration": "For your course workspace, sign in and enter the enrollment code from your instructor. Choose your cohort, then complete the intake so the instructor understands your experience and goals. Small groups for the early assignments are assigned by the instructor. For the final project, create or join your team's group using its code.",
+        "image2": "course-teams.jpg"
+      },
+      {
+        "id": "submit",
+        "title": "Submit the work and the reasoning",
+        "kicker": "ASSIGNMENTS & FEEDBACK",
         "image": "course-work.jpg",
-        "callout": "Private drafts · submit for feedback · revise",
-        "narration": "Save assignment drafts privately, then submit when you're ready for organizer feedback. Use the cohort forum to discuss real experiences and trade-offs, and collect your projects in a portfolio. Start with session one, bring your laptop, and be ready to build, test, and explain what you made."
+        "image2": "course-assignment.jpg",
+        "callout": "Project link · Presentation link · Reflection · Feedback",
+        "narration": "Open My work and choose the assignment. Add the project link, presentation link, what you built, and what you learned. Explain how you used AI and select the correct assignment team. Save a private draft while you are working, then submit it when ready for instructor feedback. Your instructor sets the cohort's dates and reviews submitted work. Check the response, revise, and keep evidence of what changed.",
+        "image3": "course-feedback.jpg"
+      },
+      {
+        "id": "community",
+        "title": "Learn from other people’s projects",
+        "kicker": "COMMUNITY & PORTFOLIO",
+        "image": "course-forum.jpg",
+        "image2": "course-blog.jpg",
+        "image3": "course-examples.jpg",
+        "callout": "Discuss your process · Read examples · Collect your projects",
+        "narration": "Use the cohort forum for your class discussions. The public forum, blog, and example projects can also be read without signing in; posting needs an account. The examples marked synthetic are demonstrations, not real student results. Collect your own projects and decisions in a portfolio. Start with session one, bring your laptop, and be ready to build, test, and explain what you made.",
+        "image4": "course-public-forum.jpg"
       }
     ]
   }

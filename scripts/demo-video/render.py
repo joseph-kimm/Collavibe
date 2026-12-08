@@ -2,7 +2,7 @@
 """Render the two narrated walkthroughs from verified captures and aligned speech.
 
 Input: ignored output/demo-production/screens, narration WAVs and alignment.json.
-Output: public/media/demos/{product,course}-v1.*. No credentials or voice samples
+Output: public/media/demos/{product,course}-v2.*. No credentials or voice samples
 are copied into the public directory. Requires Pillow, fonttools, FFmpeg.
 """
 from pathlib import Path
@@ -12,19 +12,19 @@ from fontTools.varLib.instancer import instantiateVariableFont
 import argparse, json, math, subprocess, textwrap
 
 ROOT=Path(__file__).resolve().parents[2]
-WORK=ROOT/'output/demo-production'
+WORK=ROOT/'output/demo-production-v2'
 OUT=ROOT/'public/media/demos'
 W,H,FPS=1600,900,24
-BG='#f2f4ef'; GREEN='#183e32'; INK='#142d25'; MUTED='#53665b'; LINE='#cdd8ce'; PALE='#dce8de'
+BG='#f4f7f6'; GREEN='#183e32'; INK='#142d25'; MUTED='#53665b'; LINE='#cdd8ce'; PALE='#dce8de'
 STORY=json.loads((ROOT/'scripts/demo-video/storyboard.json').read_text())
 FONTS={}
 
 def font(size,weight=400):
  key=(size,weight)
  if key not in FONTS:
-  dest=WORK/f'inter-{weight}.ttf'
+  dest=WORK/f'public-sans-{weight}.ttf'
   if not dest.exists():
-   f=TTFont(ROOT/'public/fonts/inter-latin-variable.woff2');f.flavor=None
+   f=TTFont(ROOT/'public/fonts/public-sans-latin-variable-normal.woff2');f.flavor=None
    instantiateVariableFont(f,{'wght':weight},inplace=True);f.save(dest)
   FONTS[key]=ImageFont.truetype(str(dest),size)
  return FONTS[key]
@@ -140,7 +140,7 @@ def render(kind,preview=False,selected=None):
    wrapped(d,(132,329),'See the team workflow.' if kind=='product' else 'See what you’ll build.',670,62,'white',600,1.14)
    d.ellipse((132,498,198,564),fill='white');d.polygon([(158,517),(158,545),(179,531)],fill=GREEN)
    total=round(timing['duration']);text(d,(218,516),f'{total//60}:{total%60:02}  ·  Narrated by Shayan’s AI voice',23,'white')
-   poster.save(OUT/f'{kind}-v1.jpg',quality=88)
+   poster.save(OUT/f'{kind}-v2.jpg',quality=88)
   if preview:continue
   clip=folder/f'{i+1:02}.mp4';clips.append(clip)
   if selected is None or scene['id'] in selected or not clip.exists():
@@ -155,17 +155,17 @@ def render(kind,preview=False,selected=None):
   print(f'{kind} {i+1}/{len(film["scenes"])} {length:.1f}s',flush=True)
  if preview:return
  concat=folder/'concat.txt';concat.write_text('\n'.join(f"file '{p}'" for p in clips))
- subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','concat','-safe','0','-i',str(concat),'-c','copy','-movflags','+faststart',str(OUT/f'{kind}-v1.mp4')],check=True)
+ subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','concat','-safe','0','-i',str(concat),'-c','copy','-movflags','+faststart',str(OUT/f'{kind}-v2.mp4')],check=True)
  captions=['WEBVTT',''];cvtt=['WEBVTT','']
  for scene,times,ch in zip(film['scenes'],timing['scenes'],chapters):
   cvtt.extend([f'{stamp(ch["start"])} --> {stamp(ch["end"])}',ch['title'],''])
   for cue in times['captions']:
    start=max(ch['start'],cue['start']+scene['renderOffset']);end=min(ch['end'],cue['end']+scene['renderOffset'])
    if end>start:captions.extend([f'{stamp(start)} --> {stamp(end)}','\n'.join(textwrap.wrap(cue['text'],width=46)),''])
- (OUT/f'{kind}-v1.en.vtt').write_text('\n'.join(captions))
- (OUT/f'{kind}-v1.chapters.vtt').write_text('\n'.join(cvtt))
+ (OUT/f'{kind}-v2.en.vtt').write_text('\n'.join(captions))
+ (OUT/f'{kind}-v2.chapters.vtt').write_text('\n'.join(cvtt))
  manifest={'title':film['title'],'duration':round(offset,3),'voice':'AI-generated narration using Shayan Ahmad’s voice, with permission','chapters':chapters}
- (OUT/f'{kind}-v1.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+ (OUT/f'{kind}-v2.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
  print(f'Completed {kind}: {offset:.1f}s',flush=True)
 
 if __name__=='__main__':

@@ -14,7 +14,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WORK = ROOT / 'output/demo-production'
+WORK = ROOT / 'output/demo-production-v2'
 
 def norm(word):
     return re.sub(r'[^a-z0-9]', '', word.lower())

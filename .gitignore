@@ -15,3 +15,5 @@ output/playwright/
 !.env.example
 
 output/demo-production/
+
+output/demo-production-v2/

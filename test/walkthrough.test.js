@@ -55,15 +55,15 @@ describe('walkthrough navigation', () => {
 describe('published walkthrough assets', () => {
  for (const kind of ['product']) {
   it(`${kind}: complete, accessible media with ordered chapter and caption timings`, () => {
-   const manifest=JSON.parse(read(`public/media/demos/${kind}-v1.json`));
+   const manifest=JSON.parse(read(`public/media/demos/${kind}-v2.json`));
    const html=read(kind==='product'?'public/index.html':'public/course.html');
    const video=html.match(new RegExp(`<video id="${kind}-video"[\\s\\S]*?</video>`))[0];
    expect(video).toContain('preload="none"');expect(video).toContain('playsinline');expect(video).toContain('controls');expect(video).not.toContain('autoplay');
-   for(const suffix of ['mp4','jpg','en.vtt','chapters.vtt'])expect(existsSync(new URL(`public/media/demos/${kind}-v1.${suffix}`,root))).toBe(true);
-   expect(video).toContain('kind="captions"');expect(html).toContain('AI-generated narration');
-   expect(manifest.chapters.length).toBe(kind==='product'?12:9);
+   for(const suffix of ['mp4','jpg','en.vtt','chapters.vtt'])expect(existsSync(new URL(`public/media/demos/${kind}-v2.${suffix}`,root))).toBe(true);
+   expect(video).toContain(`${kind}-v2.mp4`);expect(video).toContain(`${kind}-v2.en.vtt`);expect(video).toContain('kind="captions"');expect(html).toContain('AI-generated narration');
+   expect(manifest.chapters.length).toBe(kind==='product'?12:11);
    let last=0;for(const c of manifest.chapters){expect(c.start).toBeGreaterThanOrEqual(last-.001);expect(c.end).toBeGreaterThan(c.start);expect([...html.matchAll(/data-video-seek="([^"]+)"/g)].map(m=>Number(m[1]))).toContain(c.start);last=c.end;}
-   const vtt=read(`public/media/demos/${kind}-v1.en.vtt`);expect(vtt.startsWith('WEBVTT')).toBe(true);
+   const vtt=read(`public/media/demos/${kind}-v2.en.vtt`);expect(vtt.startsWith('WEBVTT')).toBe(true);
    const secs=s=>s.split(':').reduce((a,n)=>a*60+Number(n),0);
    const cues=[...vtt.matchAll(/(\d\d:\d\d:\d\d\.\d{3}) --> (\d\d:\d\d:\d\d\.\d{3})/g)];expect(cues.length).toBeGreaterThan(35);
    last=0;for(const [,start,end] of cues){const a=secs(start),b=secs(end);expect(a).toBeGreaterThanOrEqual(last-.002);expect(b).toBeGreaterThan(a);expect(b).toBeLessThanOrEqual(manifest.duration+.05);last=b;}
