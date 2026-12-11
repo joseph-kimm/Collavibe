@@ -8,6 +8,7 @@
 .walkthrough-heading .overline { font-size: 12px; letter-spacing: .1em; }
 .walkthrough-runtime { flex: none; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--walkthrough-muted); padding-bottom: 4px; }
 .walkthrough-frame { position: relative; background: var(--walkthrough-deep); border: 1px solid var(--accent-line); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgb(var(--shadow-rgb) / 0.051); }
+.landing-walkthrough .walkthrough-frame { max-width: 800px; margin-inline: auto; }
 .walkthrough video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--walkthrough-deep); }
 .walkthrough video:focus-visible { outline: 3px solid var(--on-accent-muted); outline-offset: -4px; }
 .walkthrough-meta { display: flex; justify-content: space-between; gap: 16px; align-items: start; margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--walkthrough-muted); }
